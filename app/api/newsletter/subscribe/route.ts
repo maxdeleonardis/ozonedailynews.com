@@ -10,9 +10,16 @@ export async function POST(req: NextRequest) {
   }
 
   let email: string;
+  let firstName = '';
+  let lastName = '';
+  let company = '';
+
   try {
     const body = await req.json();
-    email = (body.email ?? '').toString().trim().toLowerCase();
+    email     = (body.email ?? '').toString().trim().toLowerCase();
+    firstName = (body.firstName ?? body.first_name ?? '').toString().trim().slice(0, 80);
+    lastName  = (body.lastName ?? body.last_name ?? '').toString().trim().slice(0, 80);
+    company   = (body.company ?? '').toString().trim().slice(0, 120);
   } catch {
     return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 });
   }
@@ -21,9 +28,19 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 422 });
   }
 
+  const referer = req.headers.get('referer') ?? '';
   const utmSource   = 'ozonedailynews.com';
-  const utmMedium   = req.headers.get('referer')?.includes('/newsletter') ? 'newsletter_page' : 'footer';
+  const utmMedium   = referer.includes('/newsletter')
+    ? 'newsletter_page'
+    : referer.includes('/account')
+      ? 'account_page'
+      : 'footer';
   const utmCampaign = 'ozone_dispatch_signup';
+
+  const customFields: Array<{ name: string; value: string }> = [];
+  if (firstName) customFields.push({ name: 'First Name', value: firstName });
+  if (lastName)  customFields.push({ name: 'Last Name',  value: lastName });
+  if (company)   customFields.push({ name: 'Company',    value: company });
 
   try {
     const res = await fetch(
@@ -36,11 +53,12 @@ export async function POST(req: NextRequest) {
         },
         body: JSON.stringify({
           email,
-          utm_source:           utmSource,
-          utm_medium:           utmMedium,
-          utm_campaign:         utmCampaign,
-          reactivate_existing:  true,
-          send_welcome_email:   true,
+          utm_source:          utmSource,
+          utm_medium:          utmMedium,
+          utm_campaign:        utmCampaign,
+          reactivate_existing: true,
+          send_welcome_email:  true,
+          ...(customFields.length > 0 && { custom_fields: customFields }),
         }),
       }
     );

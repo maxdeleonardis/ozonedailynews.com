@@ -14,6 +14,7 @@
 
 import fs from 'fs';
 import path from 'path';
+import { KNOWN_AUTHOR_SLUGS as AUTHOR_SLUG_LIST } from '../lib/authors';
 
 // ── Configuration ─────────────────────────────────────────────────────────────
 
@@ -47,13 +48,7 @@ const BANNED_PHRASES = [
 ];
 
 /** Valid author slugs from lib/authors.ts — single source of truth */
-const KNOWN_AUTHOR_SLUGS = new Set([
-  'max-deleonardis',
-  'simon-minter',
-  'ozonedailynews-editorial-team',
-  'kaustubh-madiraju',
-  'josh-donnelly',
-]);
+const KNOWN_AUTHOR_SLUGS = new Set(AUTHOR_SLUG_LIST);
 
 const BANNED_EM_DASH = /[—–]/;
 

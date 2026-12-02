@@ -100,6 +100,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
         <link rel="alternate" type="application/rss+xml" title={`${SITE_CONFIG.name} RSS Feed`} href="/rss.xml" />
+        {/* Google AdSense */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1493508663581516"
+          crossOrigin="anonymous"
+        />
       </head>
       <body className="min-h-full flex flex-col ozone-canvas ozone-ink">
         <SiteChrome>{children}</SiteChrome>

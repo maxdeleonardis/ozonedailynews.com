@@ -18,6 +18,8 @@ interface SessionEntry {
   eeaGrade?: string;
   sentinelPassed?: boolean;
   skippedSentinel?: boolean;
+  gatePassed?: boolean;
+  skippedGate?: boolean;
   warnings?: number;
 }
 
@@ -49,7 +51,11 @@ if (recent.length > 0) {
   for (const entry of recent) {
     const date = new Date(entry.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     const grade = entry.eeaGrade ?? '?';
-    const passed = entry.sentinelPassed ? '✔' : entry.skippedSentinel ? '⚠ BYPASS' : '✖';
+    const passed = (entry.gatePassed ?? entry.sentinelPassed)
+      ? '✔'
+      : (entry.skippedGate ?? entry.skippedSentinel)
+        ? '⚠ BYPASS'
+        : '✖';
     const warns = entry.warnings ?? 0;
     console.log(`    ${passed}  ${date}  Grade:${grade}  Warnings:${warns}  ${entry.slug}`);
   }

@@ -19,12 +19,12 @@ const DEFAULTS: Record<Variant, { heading: string; subtext: string }> = {
   },
   inline: {
     heading: 'Stay current with the science.',
-    subtext: 'The Ozone Dispatch lands every Friday with the week\'s most important findings.',
+    subtext: "The Ozone Dispatch lands every Friday with the week's most important findings.",
   },
   page: {
     heading: 'Subscribe to the Ozone Dispatch',
     subtext:
-      'Every Friday: space exploration updates, climate data, atmospheric science, and the week\'s most important science findings. Free, no spam.',
+      "Every Friday: space exploration updates, climate data, atmospheric science, and the week's most important science findings. Free, no spam.",
   },
 };
 
@@ -33,10 +33,13 @@ export function BeehiivSignup({
   heading,
   subtext,
 }: BeehiivSignupProps) {
-  const inputId              = useId();
-  const [email, setEmail]    = useState('');
-  const [status, setStatus]  = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-  const [message, setMessage] = useState('');
+  const inputId                     = useId();
+  const [email, setEmail]           = useState('');
+  const [firstName, setFirstName]   = useState('');
+  const [lastName, setLastName]     = useState('');
+  const [company, setCompany]       = useState('');
+  const [status, setStatus]         = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [message, setMessage]       = useState('');
 
   const h = heading ?? DEFAULTS[variant].heading;
   const s = subtext  ?? DEFAULTS[variant].subtext;
@@ -52,15 +55,18 @@ export function BeehiivSignup({
       const res = await fetch('/api/newsletter/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, firstName, lastName, company }),
       });
 
       const data: { success?: boolean; error?: string } = await res.json();
 
       if (res.ok && data.success) {
         setStatus('success');
-        setMessage('You\'re subscribed. Check your inbox for a confirmation.');
+        setMessage("You're subscribed. Check your inbox for a confirmation.");
         setEmail('');
+        setFirstName('');
+        setLastName('');
+        setCompany('');
       } else {
         setStatus('error');
         setMessage(data.error ?? 'Something went wrong. Please try again.');
@@ -81,24 +87,63 @@ export function BeehiivSignup({
             {message}
           </p>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-6 flex flex-col sm:flex-row gap-3">
-            <label htmlFor={inputId} className="sr-only">Email address</label>
-            <input
-              id={inputId}
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="your@email.com"
-              className="flex-1 rounded-lg border border-slate-300 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
-            />
-            <button
-              type="submit"
-              disabled={status === 'loading'}
-              className="rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-700 disabled:opacity-60 transition-colors whitespace-nowrap"
-            >
-              {status === 'loading' ? 'Subscribing...' : 'Subscribe Free'}
-            </button>
+          <form onSubmit={handleSubmit} className="mt-6 space-y-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label htmlFor={`${inputId}-first`} className="sr-only">First name</label>
+                <input
+                  id={`${inputId}-first`}
+                  type="text"
+                  required
+                  value={firstName}
+                  onChange={(e) => setFirstName(e.target.value)}
+                  placeholder="First name"
+                  className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                />
+              </div>
+              <div>
+                <label htmlFor={`${inputId}-last`} className="sr-only">Last name</label>
+                <input
+                  id={`${inputId}-last`}
+                  type="text"
+                  required
+                  value={lastName}
+                  onChange={(e) => setLastName(e.target.value)}
+                  placeholder="Last name"
+                  className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                />
+              </div>
+            </div>
+            <div>
+              <label htmlFor={`${inputId}-company`} className="sr-only">Company or institution</label>
+              <input
+                id={`${inputId}-company`}
+                type="text"
+                value={company}
+                onChange={(e) => setCompany(e.target.value)}
+                placeholder="Company / Institution (optional)"
+                className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+              />
+            </div>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <label htmlFor={inputId} className="sr-only">Email address</label>
+              <input
+                id={inputId}
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="your@email.com"
+                className="flex-1 rounded-lg border border-slate-300 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+              />
+              <button
+                type="submit"
+                disabled={status === 'loading'}
+                className="rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-700 disabled:opacity-60 transition-colors whitespace-nowrap"
+              >
+                {status === 'loading' ? 'Subscribing...' : 'Subscribe Free'}
+              </button>
+            </div>
           </form>
         )}
         {status === 'error' && (
@@ -116,24 +161,57 @@ export function BeehiivSignup({
         {status === 'success' ? (
           <p className="mt-3 text-sm font-medium text-green-700">{message}</p>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-3 flex gap-2">
-            <label htmlFor={inputId} className="sr-only">Email address</label>
-            <input
-              id={inputId}
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="your@email.com"
-              className="flex-1 rounded-lg border border-blue-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 min-w-0"
-            />
-            <button
-              type="submit"
-              disabled={status === 'loading'}
-              className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60 transition-colors whitespace-nowrap"
-            >
-              {status === 'loading' ? '...' : 'Subscribe'}
-            </button>
+          <form onSubmit={handleSubmit} className="mt-3 space-y-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <label htmlFor={`${inputId}-first`} className="sr-only">First name</label>
+              <input
+                id={`${inputId}-first`}
+                type="text"
+                required
+                value={firstName}
+                onChange={(e) => setFirstName(e.target.value)}
+                placeholder="First name"
+                className="rounded-lg border border-blue-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 min-w-0"
+              />
+              <label htmlFor={`${inputId}-last`} className="sr-only">Last name</label>
+              <input
+                id={`${inputId}-last`}
+                type="text"
+                required
+                value={lastName}
+                onChange={(e) => setLastName(e.target.value)}
+                placeholder="Last name"
+                className="rounded-lg border border-blue-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 min-w-0"
+              />
+              <label htmlFor={`${inputId}-company`} className="sr-only">Company</label>
+              <input
+                id={`${inputId}-company`}
+                type="text"
+                value={company}
+                onChange={(e) => setCompany(e.target.value)}
+                placeholder="Company (optional)"
+                className="rounded-lg border border-blue-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 min-w-0"
+              />
+            </div>
+            <div className="flex gap-2">
+              <label htmlFor={inputId} className="sr-only">Email address</label>
+              <input
+                id={inputId}
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="your@email.com"
+                className="flex-1 rounded-lg border border-blue-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 min-w-0"
+              />
+              <button
+                type="submit"
+                disabled={status === 'loading'}
+                className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60 transition-colors whitespace-nowrap"
+              >
+                {status === 'loading' ? '...' : 'Subscribe'}
+              </button>
+            </div>
           </form>
         )}
         {status === 'error' && (
@@ -151,24 +229,57 @@ export function BeehiivSignup({
       {status === 'success' ? (
         <p className="mt-3 text-xs font-medium text-green-400">{message}</p>
       ) : (
-        <form onSubmit={handleSubmit} className="mt-3 flex gap-2">
-          <label htmlFor={inputId} className="sr-only">Email address</label>
+        <form onSubmit={handleSubmit} className="mt-3 space-y-2">
+          <div className="grid grid-cols-2 gap-2">
+            <label htmlFor={`${inputId}-first`} className="sr-only">First name</label>
+            <input
+              id={`${inputId}-first`}
+              type="text"
+              required
+              value={firstName}
+              onChange={(e) => setFirstName(e.target.value)}
+              placeholder="First name"
+              className="w-full rounded-lg border border-slate-600 bg-slate-800 px-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-400 min-w-0"
+            />
+            <label htmlFor={`${inputId}-last`} className="sr-only">Last name</label>
+            <input
+              id={`${inputId}-last`}
+              type="text"
+              required
+              value={lastName}
+              onChange={(e) => setLastName(e.target.value)}
+              placeholder="Last name"
+              className="w-full rounded-lg border border-slate-600 bg-slate-800 px-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-400 min-w-0"
+            />
+          </div>
+          <label htmlFor={`${inputId}-company`} className="sr-only">Company</label>
           <input
-            id={inputId}
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="your@email.com"
-            className="flex-1 rounded-lg border border-slate-600 bg-slate-800 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-400 min-w-0"
+            id={`${inputId}-company`}
+            type="text"
+            value={company}
+            onChange={(e) => setCompany(e.target.value)}
+            placeholder="Company / Institution (optional)"
+            className="w-full rounded-lg border border-slate-600 bg-slate-800 px-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-400 min-w-0"
           />
-          <button
-            type="submit"
-            disabled={status === 'loading'}
-            className="rounded-lg bg-white px-3 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-100 disabled:opacity-60 transition-colors whitespace-nowrap"
-          >
-            {status === 'loading' ? '...' : 'Join'}
-          </button>
+          <div className="flex gap-2">
+            <label htmlFor={inputId} className="sr-only">Email address</label>
+            <input
+              id={inputId}
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="your@email.com"
+              className="flex-1 rounded-lg border border-slate-600 bg-slate-800 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-400 min-w-0"
+            />
+            <button
+              type="submit"
+              disabled={status === 'loading'}
+              className="rounded-lg bg-white px-3 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-100 disabled:opacity-60 transition-colors whitespace-nowrap"
+            >
+              {status === 'loading' ? '...' : 'Join'}
+            </button>
+          </div>
         </form>
       )}
       {status === 'error' && (

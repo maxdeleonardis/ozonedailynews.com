@@ -1,5 +1,104 @@
 [
   {
+    "slug": "/science-p38-protein-oscillations-cellular-signaling-nature-2026",
+    "filePath": "articles/2026/12/science-p38-protein-oscillations-cellular-signaling-nature-2026.json",
+    "title": "Human Cells Use p38 Protein Oscillations Like Radio Frequencies",
+    "description": "A Nature study by UCLA and UC Riverside shows human cells use rhythmic p38 protein oscillations to transmit specific stress and survival signals.",
+    "publishDate": "2026-12-08",
+    "modifiedDate": "2026-12-08",
+    "category": "Science",
+    "tags": [
+      "p38 MAPK",
+      "Cellular Signaling",
+      "Biochemical Resonance",
+      "UCLA",
+      "UC Riverside",
+      "Nature",
+      "Cell Biology"
+    ],
+    "author": "Teagen Salty",
+    "authorSlug": "teagen-salty",
+    "priority": 0.7,
+    "changeFrequency": "daily",
+    "articleType": "NewsArticle",
+    "lifecycle": "news",
+    "breaking": false
+  },
+  {
+    "slug": "/space-geminid-meteor-shower-peak-december-2026",
+    "filePath": "articles/2026/12/space-geminid-meteor-shower-peak-december-2026.json",
+    "title": "Geminid Meteor Shower Peaks December 13 and 14 Under Dark Skies",
+    "description": "The 2026 Geminid meteor shower peaks December 13 to 14 with up to 150 meteors per hour and dark skies after a thin crescent Moon sets early.",
+    "publishDate": "2026-12-08",
+    "modifiedDate": "2026-12-08",
+    "category": "Space",
+    "tags": [
+      "Geminid Meteor Shower",
+      "3200 Phaethon",
+      "American Meteor Society",
+      "NASA",
+      "Astronomy",
+      "December 2026"
+    ],
+    "author": "Max DeLeonardis",
+    "authorSlug": "max-deleonardis",
+    "priority": 0.7,
+    "changeFrequency": "daily",
+    "articleType": "NewsArticle",
+    "lifecycle": "news",
+    "breaking": false
+  },
+  {
+    "slug": "/space-tianwen-2-collects-samples-asteroid-kamooalewa-2026",
+    "filePath": "articles/2026/12/space-tianwen-2-collects-samples-asteroid-kamooalewa-2026.json",
+    "title": "China's Tianwen-2 Probe Collects Samples From Asteroid Kamo'oalewa",
+    "description": "China's Tianwen-2 spacecraft touched down on Earth's quasi-satellite asteroid Kamo'oalewa in December 2026 to collect regolith samples for return.",
+    "publishDate": "2026-12-08",
+    "modifiedDate": "2026-12-08",
+    "category": "Space",
+    "tags": [
+      "Tianwen-2",
+      "Kamo'oalewa",
+      "CNSA",
+      "Asteroid Sample Return",
+      "Planetary Science",
+      "311P/PANSTARRS",
+      "December 2026"
+    ],
+    "author": "Max DeLeonardis",
+    "authorSlug": "max-deleonardis",
+    "priority": 0.7,
+    "changeFrequency": "daily",
+    "articleType": "NewsArticle",
+    "lifecycle": "news",
+    "breaking": false
+  },
+  {
+    "slug": "/space-esa-gaia-dr4-3d-map-28-billion-stars-black-holes-2026",
+    "filePath": "articles/2026/12/space-esa-gaia-dr4-3d-map-28-billion-stars-black-holes-2026.json",
+    "title": "ESA's Gaia Releases 3D Map of 2.8 Billion Stars and 23 Black Holes",
+    "description": "ESA's Gaia Data Release 4 charts 2.8 billion celestial objects, thousands of candidate exoplanets, and 23 dormant black holes in a 3D Milky Way map.",
+    "publishDate": "2026-12-08",
+    "modifiedDate": "2026-12-08",
+    "category": "Space",
+    "tags": [
+      "Gaia DR4",
+      "European Space Agency",
+      "Milky Way",
+      "Dormant Black Holes",
+      "Astrometry",
+      "Exoplanets",
+      "December 2026"
+    ],
+    "author": "Max DeLeonardis",
+    "authorSlug": "max-deleonardis",
+    "priority": 0.7,
+    "changeFrequency": "daily",
+    "articleType": "NewsArticle",
+    "lifecycle": "news",
+    "breaking": false
+  },
+  {
     "slug": "/nasa/voyager-1-one-light-day-milestone-2026",
     "filePath": "articles/2026/11/voyager-1-one-light-day-milestone-2026.json",
     "title": "Voyager 1 hits one light-day milestone 16.1 billion miles out",
@@ -4673,7 +4772,7 @@
   {
     "slug": "/nasa/artemis-3-timeline-leo-demonstration-2026",
     "url": "https://www.ozonedailynews.com/nasa/artemis-3-timeline-leo-demonstration-2026",
-    "title": "NASA Artemis 3 | x",
+    "title": "NASA Artemis III | Revised Timeline and LEO Demonstration",
     "subtitle": "Following the Artemis II crewed lunar flyaround, NASA has locked Artemis III into a late 2027 launch window targeting a 463-kilometer low Earth orbit crewed demonstration with dual Human Landing Systems rather than a direct lunar surface attempt.",
     "category": "Science",
     "author": "Max DeLeonardis",
@@ -4954,7 +5053,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "May 28, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/arctic-sea-ice-minimum-2026-measured-extent.jpg",
     "filePath": "articles/2026/05/arctic-sea-ice-minimum-2026-measured-extent.json",
     "thumbnail_src": "/thumbnails/arctic-sea-ice-minimum-2026-measured-extent.jpg"
@@ -4969,7 +5068,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "May 28, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/great-barrier-reef-bleaching-data-2026.jpg",
     "filePath": "articles/2026/05/great-barrier-reef-bleaching-data-2026.json",
     "thumbnail_src": "/thumbnails/great-barrier-reef-bleaching-data-2026.jpg"
@@ -4984,7 +5083,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "May 29, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/keeling-curve-co2-annual-peak-mauna-loa-2026.jpg",
     "filePath": "articles/2026/05/keeling-curve-co2-annual-peak-mauna-loa-2026.json",
     "thumbnail_src": "/thumbnails/keeling-curve-co2-annual-peak-mauna-loa-2026.jpg"
@@ -4999,7 +5098,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "May 28, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/nasa-artemis-3-mission-status-launch-window-2026.jpg",
     "filePath": "articles/2026/05/nasa-artemis-3-mission-status-launch-window-2026.json",
     "thumbnail_src": "/thumbnails/nasa-artemis-3-mission-status-launch-window-2026.jpg"
@@ -5007,14 +5106,14 @@
   {
     "slug": "/nasa-artemis-3-timeline-leo-demonstration-2026",
     "url": "https://www.ozonedailynews.com/nasa/artemis-3-timeline-leo-demonstration-2026",
-    "title": "NASA Artemis 3 | x",
+    "title": "NASA Artemis III | Revised Timeline and LEO Demonstration",
     "subtitle": "Following the Artemis II crewed lunar flyaround, NASA has locked Artemis III into a late 2027 launch window targeting a 463-kilometer low Earth orbit crewed demonstration with dual Human Landing Systems rather than a direct lunar surface attempt.",
     "category": "Science",
     "author": "Max DeLeonardis",
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "May 30, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/nasa-artemis-3-timeline-leo-demonstration-2026.jpg",
     "filePath": "articles/2026/05/nasa-artemis-3-timeline-leo-demonstration-2026.json",
     "thumbnail_src": "/thumbnails/nasa-artemis-3-timeline-leo-demonstration-2026.jpg"
@@ -5029,7 +5128,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "May 29, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/pigeon-magnetic-navigation-liver-macropheons-science-2026.jpg",
     "filePath": "articles/2026/05/pigeon-magnetic-navigation-liver-macrophages-science-2026.json",
     "thumbnail_src": "/thumbnails/pigeon-magnetic-navigation-liver-macropheons-science-2026.jpg"
@@ -5044,7 +5143,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "May 28, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/spacex-starship-orbital-flight-record-reuse-milestones-2026.jpg",
     "filePath": "articles/2026/05/spacex-starship-orbital-flight-record-reuse-milestones-2026.json",
     "thumbnail_src": "/thumbnails/spacex-starship-orbital-flight-record-reuse-milestones-2026.jpg"
@@ -5059,7 +5158,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "June 20, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/blue-origin-new-glenn-pad-rebuild-lc36-2026.jpg",
     "filePath": "articles/2026/06/blue-origin-new-glenn-pad-rebuild-lc36-2026.json",
     "thumbnail_src": "/thumbnails/blue-origin-new-glenn-pad-rebuild-lc36-2026.jpg"
@@ -5074,7 +5173,7 @@
     "author_slug": "tina-boyle",
     "articleType": "NewsArticle",
     "publishDate": "June 30, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "https://www.ozonedailynews.com/api/og?slug=environment-amazon-spekboom-south-africa-carbon-removal-2026",
     "filePath": "articles/2026/06/environment-amazon-spekboom-south-africa-carbon-removal-2026.json",
     "thumbnail_src": "https://www.ozonedailynews.com/api/og?slug=environment-amazon-spekboom-south-africa-carbon-removal-2026"
@@ -5089,7 +5188,7 @@
     "author_slug": "tina-boyle",
     "articleType": "NewsArticle",
     "publishDate": "June 21, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "https://images.unsplash.com/photo-1605201100110-1e5dc8a84e5d?w=1200&h=675&fit=crop",
     "filePath": "articles/2026/06/fda-red-dye-3-ban-compliance-2026.json",
     "thumbnail_src": "https://images.unsplash.com/photo-1605201100110-1e5dc8a84e5d?w=1200&h=675&fit=crop"
@@ -5104,7 +5203,7 @@
     "author_slug": "tina-boyle",
     "articleType": "NewsArticle",
     "publishDate": "June 30, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "https://www.ozonedailynews.com/api/og?slug=health-wellness-peptides-amino-acid-science",
     "filePath": "articles/2026/06/health-wellness-peptides-amino-acid-science.json",
     "thumbnail_src": "https://www.ozonedailynews.com/api/og?slug=health-wellness-peptides-amino-acid-science"
@@ -5119,7 +5218,7 @@
     "author_slug": "tina-boyle",
     "articleType": "NewsArticle",
     "publishDate": "June 20, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&h=675&fit=crop",
     "filePath": "articles/2026/06/honeybee-colony-collapse-2026.json",
     "thumbnail_src": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&h=675&fit=crop"
@@ -5134,7 +5233,7 @@
     "author_slug": "tina-boyle",
     "articleType": "NewsArticle",
     "publishDate": "June 23, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "https://images.unsplash.com/photo-1520946518487-e2e1a58a4f8b?w=1200&h=675&fit=crop",
     "filePath": "articles/2026/06/monarch-butterfly-population-2026.json",
     "thumbnail_src": "https://images.unsplash.com/photo-1520946518487-e2e1a58a4f8b?w=1200&h=675&fit=crop"
@@ -5149,7 +5248,7 @@
     "author_slug": "tina-boyle",
     "articleType": "NewsArticle",
     "publishDate": "June 22, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=1200&h=675&fit=crop",
     "filePath": "articles/2026/06/pfas-drinking-water-epa-2026.json",
     "thumbnail_src": "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=1200&h=675&fit=crop"
@@ -5164,7 +5263,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "June 9, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/researchers-find-hidden-damage-to-coral-reefs-by-scuba-divers.jpg",
     "filePath": "articles/2026/06/researchers-find-hidden-damage-to-coral-reefs-by-scuba-divers.json",
     "thumbnail_src": "/thumbnails/researchers-find-hidden-damage-to-coral-reefs-by-scuba-divers.jpg"
@@ -5179,7 +5278,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "June 23, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-aion-atom-interferometer-quantum-sensing-noise-cancellation-dark-matter-gravitational-waves-2026.jpg",
     "filePath": "articles/2026/06/science-aion-atom-interferometer-quantum-sensing-noise-cancellation-dark-matter-gravitational-waves-2026.json",
     "thumbnail_src": "/thumbnails/science-aion-atom-interferometer-quantum-sensing-noise-cancellation-dark-matter-gravitational-waves-2026.jpg"
@@ -5194,7 +5293,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "June 11, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-earth-mycorrhizal-fungi-network-map-spun-2026.jpg",
     "filePath": "articles/2026/06/science-earth-mycorrhizal-fungi-network-map-spun-2026.json",
     "thumbnail_src": "/thumbnails/science-earth-mycorrhizal-fungi-network-map-spun-2026.jpg"
@@ -5209,7 +5308,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "June 23, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-heliconius-butterfly-longevity-aging-pollen-genetics-2026.jpg",
     "filePath": "articles/2026/06/science-heliconius-butterfly-longevity-aging-pollen-genetics-2026.json",
     "thumbnail_src": "/thumbnails/science-heliconius-butterfly-longevity-aging-pollen-genetics-2026.jpg"
@@ -5224,7 +5323,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "June 30, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-iss-canadarm2-wrist-joint-spacewalk-2026.jpg",
     "filePath": "articles/2026/06/science-iss-canadarm2-wrist-joint-spacewalk-2026.json",
     "thumbnail_src": "/thumbnails/science-iss-canadarm2-wrist-joint-spacewalk-2026.jpg"
@@ -5239,7 +5338,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "June 20, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-jwst-gj504b-salty-clouds-pink-planet-2026.jpg",
     "filePath": "articles/2026/06/science-jwst-gj504b-salty-clouds-pink-planet-2026.json",
     "thumbnail_src": "/thumbnails/science-jwst-gj504b-salty-clouds-pink-planet-2026.jpg"
@@ -5254,7 +5353,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "June 30, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-nasa-cold-atom-lab-iss-upgrade-quantum-bec-2026.jpg",
     "filePath": "articles/2026/06/science-nasa-cold-atom-lab-iss-upgrade-quantum-bec-2026.json",
     "thumbnail_src": "/thumbnails/science-nasa-cold-atom-lab-iss-upgrade-quantum-bec-2026.jpg"
@@ -5269,7 +5368,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "June 30, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-nasa-swift-observatory-rescue-boost-mission-2026.jpg",
     "filePath": "articles/2026/06/science-nasa-swift-observatory-rescue-boost-mission-2026.json",
     "thumbnail_src": "/thumbnails/science-nasa-swift-observatory-rescue-boost-mission-2026.jpg"
@@ -5284,7 +5383,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "June 20, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-quantum-entanglement-strange-metal-crystal-2026.jpg",
     "filePath": "articles/2026/06/science-quantum-entanglement-strange-metal-crystal-2026.json",
     "thumbnail_src": "/thumbnails/science-quantum-entanglement-strange-metal-crystal-2026.jpg"
@@ -5299,7 +5398,7 @@
     "author_slug": "tina-boyle",
     "articleType": "NewsArticle",
     "publishDate": "June 30, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "https://www.ozonedailynews.com/api/og?slug=science-rnabpflow-rna-3d-structure-flow-matching-2026",
     "filePath": "articles/2026/06/science-rnabpflow-rna-3d-structure-flow-matching-2026.json",
     "thumbnail_src": "https://www.ozonedailynews.com/api/og?slug=science-rnabpflow-rna-3d-structure-flow-matching-2026"
@@ -5314,7 +5413,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "June 7, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-spain-solar-eclipses-summer-2026.jpg",
     "filePath": "articles/2026/06/science-spain-solar-eclipses-summer-2026.json",
     "thumbnail_src": "/thumbnails/science-spain-solar-eclipses-summer-2026.jpg"
@@ -5329,7 +5428,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "June 20, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-titan-hydrocarbon-resources-nasa-study-2026.jpg",
     "filePath": "articles/2026/06/science-titan-hydrocarbon-resources-nasa-study-2026.json",
     "thumbnail_src": "/thumbnails/science-titan-hydrocarbon-resources-nasa-study-2026.jpg"
@@ -5344,7 +5443,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "June 22, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/spacex-starfall-reentry-capsule-demo-launch-2026.jpg",
     "filePath": "articles/2026/06/spacex-starfall-reentry-capsule-demo-launch-2026.json",
     "thumbnail_src": "/thumbnails/spacex-starfall-reentry-capsule-demo-launch-2026.jpg"
@@ -5359,7 +5458,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "June 22, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/tech-spacex-starfall-reentry-capsule-demo-2026.jpg",
     "filePath": "articles/2026/06/tech-spacex-starfall-reentry-capsule-demo-2026.json",
     "thumbnail_src": "/thumbnails/tech-spacex-starfall-reentry-capsule-demo-2026.jpg"
@@ -5374,7 +5473,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "June 20, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/world-climate-antarctic-ice-sheet-collapse-30-year-warning-2026.jpg",
     "filePath": "articles/2026/06/world-climate-antarctic-ice-sheet-collapse-30-year-warning-2026.json",
     "thumbnail_src": "/thumbnails/world-climate-antarctic-ice-sheet-collapse-30-year-warning-2026.jpg"
@@ -5389,7 +5488,7 @@
     "author_slug": "tina-boyle",
     "articleType": "NewsArticle",
     "publishDate": "July 18, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/animals-red-wolves-baby-boom-north-carolina-2026.jpg",
     "filePath": "articles/2026/07/animals-red-wolves-baby-boom-north-carolina-2026.json",
     "thumbnail_src": "/thumbnails/animals-red-wolves-baby-boom-north-carolina-2026.jpg"
@@ -5404,7 +5503,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "July 9, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/blue-origin-10-billion-funding-round-130-billion-valuation-2026.jpg",
     "filePath": "articles/2026/07/blue-origin-10-billion-funding-round-130-billion-valuation-2026.json",
     "thumbnail_src": "/thumbnails/blue-origin-10-billion-funding-round-130-billion-valuation-2026.jpg"
@@ -5419,7 +5518,7 @@
     "author_slug": "tina-boyle",
     "articleType": "NewsArticle",
     "publishDate": "July 11, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/education-bccc-app-state-health-sciences-transfer-agreement-2026.jpg",
     "filePath": "articles/2026/07/education-bccc-app-state-health-sciences-transfer-agreement-2026.json",
     "thumbnail_src": "/thumbnails/education-bccc-app-state-health-sciences-transfer-agreement-2026.jpg"
@@ -5434,7 +5533,7 @@
     "author_slug": "tina-boyle",
     "articleType": "NewsArticle",
     "publishDate": "July 18, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/environment-canada-wildfires-boreal-forest-logistics-2026.jpg",
     "filePath": "articles/2026/07/environment-canada-wildfires-boreal-forest-logistics-2026.json",
     "thumbnail_src": "/thumbnails/environment-canada-wildfires-boreal-forest-logistics-2026.jpg"
@@ -5449,7 +5548,7 @@
     "author_slug": "tina-boyle",
     "articleType": "NewsArticle",
     "publishDate": "July 11, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/environment-coral-reef-bleaching-migration-2026.jpg",
     "filePath": "articles/2026/07/environment-coral-reef-bleaching-migration-2026.json",
     "thumbnail_src": "/thumbnails/environment-coral-reef-bleaching-migration-2026.jpg"
@@ -5464,7 +5563,7 @@
     "author_slug": "tina-boyle",
     "articleType": "NewsArticle",
     "publishDate": "July 26, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/environment-guatemala-community-logging-maya-biosphere-conservation-2026.jpg",
     "filePath": "articles/2026/07/environment-guatemala-community-logging-maya-biosphere-conservation-2026.json",
     "thumbnail_src": "/thumbnails/environment-guatemala-community-logging-maya-biosphere-conservation-2026.jpg"
@@ -5479,7 +5578,7 @@
     "author_slug": "tina-boyle",
     "articleType": "NewsArticle",
     "publishDate": "July 26, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/environment-indonesia-bantargebang-landfill-methane-open-dumping-ban-2026.jpg",
     "filePath": "articles/2026/07/environment-indonesia-bantargebang-landfill-methane-open-dumping-ban-2026.json",
     "thumbnail_src": "/thumbnails/environment-indonesia-bantargebang-landfill-methane-open-dumping-ban-2026.jpg"
@@ -5494,7 +5593,7 @@
     "author_slug": "tina-boyle",
     "articleType": "NewsArticle",
     "publishDate": "July 11, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/environment-pollinator-paradox-honeybee-wild-bee-population-2026.jpg",
     "filePath": "articles/2026/07/environment-pollinator-paradox-honeybee-wild-bee-population-2026.json",
     "thumbnail_src": "/thumbnails/environment-pollinator-paradox-honeybee-wild-bee-population-2026.jpg"
@@ -5509,7 +5608,7 @@
     "author_slug": "tina-boyle",
     "articleType": "NewsArticle",
     "publishDate": "July 11, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/health-semaglutide-implant-risks-glp1-long-term-safety.jpg",
     "filePath": "articles/2026/07/health-semaglutide-implant-risks-glp1-long-term-safety.json",
     "thumbnail_src": "/thumbnails/health-semaglutide-implant-risks-glp1-long-term-safety.jpg"
@@ -5524,7 +5623,7 @@
     "author_slug": "tina-boyle",
     "articleType": "NewsArticle",
     "publishDate": "July 9, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/influencer-bryan-johnson-autoimmune-gastritis-diagnosis.jpg",
     "filePath": "articles/2026/07/influencer-bryan-johnson-autoimmune-gastritis-diagnosis.json",
     "thumbnail_src": "/thumbnails/influencer-bryan-johnson-autoimmune-gastritis-diagnosis.jpg"
@@ -5539,7 +5638,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "July 28, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/news-faa-commercial-space-launch-approvals-2026.jpg",
     "filePath": "articles/2026/07/news-faa-commercial-space-launch-approvals-2026.json",
     "thumbnail_src": "/thumbnails/news-faa-commercial-space-launch-approvals-2026.jpg"
@@ -5554,7 +5653,7 @@
     "author_slug": "tina-boyle",
     "articleType": "NewsArticle",
     "publishDate": "July 11, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/politics-doe-thermostat-purge-energy-conservation-pages-2026.jpg",
     "filePath": "articles/2026/07/politics-doe-thermostat-purge-energy-conservation-pages-2026.json",
     "thumbnail_src": "/thumbnails/politics-doe-thermostat-purge-energy-conservation-pages-2026.jpg"
@@ -5569,7 +5668,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "July 21, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-aquatic-deoxygenation-planetary-threat-2026.jpg",
     "filePath": "articles/2026/07/science-aquatic-deoxygenation-planetary-threat-2026.json",
     "thumbnail_src": "/thumbnails/science-aquatic-deoxygenation-planetary-threat-2026.jpg"
@@ -5584,7 +5683,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "July 20, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-artemis-iii-nasa-moon-mission-timeline-2026.jpg",
     "filePath": "articles/2026/07/science-artemis-iii-nasa-moon-mission-timeline-2026.json",
     "thumbnail_src": "/thumbnails/science-artemis-iii-nasa-moon-mission-timeline-2026.jpg"
@@ -5599,7 +5698,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "July 13, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-cuny-penrose-zeldovich-black-hole-energy-lab-2026.jpg",
     "filePath": "articles/2026/07/science-cuny-penrose-zeldovich-black-hole-energy-lab-2026.json",
     "thumbnail_src": "/thumbnails/science-cuny-penrose-zeldovich-black-hole-energy-lab-2026.jpg"
@@ -5614,7 +5713,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "July 17, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-erythrulose-interstellar-true-sugar-2026.jpg",
     "filePath": "articles/2026/07/science-erythrulose-interstellar-true-sugar-2026.json",
     "thumbnail_src": "/thumbnails/science-erythrulose-interstellar-true-sugar-2026.jpg"
@@ -5629,7 +5728,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "July 8, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-euclid-telescope-ancient-quasars-2026.jpg",
     "filePath": "articles/2026/07/science-euclid-telescope-ancient-quasars-2026.json",
     "thumbnail_src": "/thumbnails/science-euclid-telescope-ancient-quasars-2026.jpg"
@@ -5644,7 +5743,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "July 24, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/nasa.jpg",
     "filePath": "articles/2026/07/science-europa-hidden-ocean-ice-shell-2026.json",
     "thumbnail_src": "/thumbnails/nasa.jpg"
@@ -5659,7 +5758,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "July 21, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-gravity-from-entropy-gfe-bianconi-2026.jpg",
     "filePath": "articles/2026/07/science-gravity-from-entropy-gfe-bianconi-2026.json",
     "thumbnail_src": "/thumbnails/science-gravity-from-entropy-gfe-bianconi-2026.jpg"
@@ -5674,7 +5773,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "July 17, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-hillsborough-meteorite-alien-chemistry-2026.jpg",
     "filePath": "articles/2026/07/science-hillsborough-meteorite-alien-chemistry-2026.json",
     "thumbnail_src": "/thumbnails/science-hillsborough-meteorite-alien-chemistry-2026.jpg"
@@ -5689,7 +5788,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "July 21, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-milky-way-disk-flip-gaia-sausage-collision-2026.jpg",
     "filePath": "articles/2026/07/science-milky-way-disk-flip-gaia-sausage-collision-2026.json",
     "thumbnail_src": "/thumbnails/science-milky-way-disk-flip-gaia-sausage-collision-2026.jpg"
@@ -5704,7 +5803,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "July 28, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-artemis-iii-nasa-moon-mission-timeline-2026.jpg",
     "filePath": "articles/2026/07/science-moon-thick-crust-gravitational-wave-amplifier-2026.json",
     "thumbnail_src": "/thumbnails/science-artemis-iii-nasa-moon-mission-timeline-2026.jpg"
@@ -5719,7 +5818,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "July 21, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-nasa-nuclear-mars-mission-budget-2026.jpg",
     "filePath": "articles/2026/07/science-nasa-nuclear-mars-mission-budget-2026.json",
     "thumbnail_src": "/thumbnails/science-nasa-nuclear-mars-mission-budget-2026.jpg"
@@ -5734,7 +5833,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "July 24, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-nasa-roman-space-telescope-arrives-florida-2026.jpg",
     "filePath": "articles/2026/07/science-nasa-roman-space-telescope-launch-2026.json",
     "thumbnail_src": "/thumbnails/science-nasa-roman-space-telescope-arrives-florida-2026.jpg"
@@ -5749,7 +5848,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "July 9, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-neanderthal-homo-sapiens-ucagizli-cave-culture-2026.jpg",
     "filePath": "articles/2026/07/science-neanderthal-homo-sapiens-ucagizli-cave-culture-2026.json",
     "thumbnail_src": "/thumbnails/science-neanderthal-homo-sapiens-ucagizli-cave-culture-2026.jpg"
@@ -5764,7 +5863,7 @@
     "author_slug": "tina-boyle",
     "articleType": "NewsArticle",
     "publishDate": "July 21, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-ocean-acidification-planetary-boundary-breached-2026.jpg",
     "filePath": "articles/2026/07/science-ocean-acidification-planetary-boundary-breached-2026.json",
     "thumbnail_src": "/thumbnails/science-ocean-acidification-planetary-boundary-breached-2026.jpg"
@@ -5779,7 +5878,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "July 17, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-opencrispr1-ai-synthetic-molecular-scissors-2026.jpg",
     "filePath": "articles/2026/07/science-opencrispr1-ai-synthetic-molecular-scissors-2026.json",
     "thumbnail_src": "/thumbnails/science-opencrispr1-ai-synthetic-molecular-scissors-2026.jpg"
@@ -5794,7 +5893,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "July 13, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-reflect-orbital-earendil-1-50000-mirror-fleet-fcc-2026.jpg",
     "filePath": "articles/2026/07/science-reflect-orbital-earendil-1-50000-mirror-fleet-fcc-2026.json",
     "thumbnail_src": "/thumbnails/science-reflect-orbital-earendil-1-50000-mirror-fleet-fcc-2026.jpg"
@@ -5809,7 +5908,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "July 13, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-second-generation-black-holes-ligo-virgo-kagra-2026.jpg",
     "filePath": "articles/2026/07/science-second-generation-black-holes-ligo-virgo-kagra-2026.json",
     "thumbnail_src": "/thumbnails/science-second-generation-black-holes-ligo-virgo-kagra-2026.jpg"
@@ -5824,7 +5923,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "July 24, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/nasa.jpg",
     "filePath": "articles/2026/07/science-sun-silver-abundance-2026.json",
     "thumbnail_src": "/thumbnails/nasa.jpg"
@@ -5839,7 +5938,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "July 28, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-second-generation-black-holes-ligo-virgo-kagra-2026.jpg",
     "filePath": "articles/2026/07/science-swift-ai-wandering-black-hole-tde-2026.json",
     "thumbnail_src": "/thumbnails/science-second-generation-black-holes-ligo-virgo-kagra-2026.jpg"
@@ -5854,7 +5953,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "July 8, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-swift-link-spacecraft-mission-status-july-2026.jpg",
     "filePath": "articles/2026/07/science-swift-link-spacecraft-mission-status-july-2026.json",
     "thumbnail_src": "/thumbnails/science-swift-link-spacecraft-mission-status-july-2026.jpg"
@@ -5869,7 +5968,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "July 25, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-quantum-entanglement-strange-metal-crystal-2026.jpg",
     "filePath": "articles/2026/07/science-truncating-photon-quantum-mess-2026.json",
     "thumbnail_src": "/thumbnails/science-quantum-entanglement-strange-metal-crystal-2026.jpg"
@@ -5884,7 +5983,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "July 9, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/spacex-falcon-9-b1067-36th-flight-starlink-10-42-2026.jpg",
     "filePath": "articles/2026/07/spacex-falcon-9-b1067-36th-flight-starlink-10-42-2026.json",
     "thumbnail_src": "/thumbnails/spacex-falcon-9-b1067-36th-flight-starlink-10-42-2026.jpg"
@@ -5899,7 +5998,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "July 28, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/tech-reflect-orbital-earendil-1-fcc-approval-space-mirror-2026.jpg",
     "filePath": "articles/2026/07/tech-amazon-leo-direct-to-device-satellite-constellation-2026.json",
     "thumbnail_src": "/thumbnails/tech-reflect-orbital-earendil-1-fcc-approval-space-mirror-2026.jpg"
@@ -5914,7 +6013,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "July 8, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/tech-bohr-nuclear-cubesat-betavoltaic-city-labs-2026.jpg",
     "filePath": "articles/2026/07/tech-bohr-nuclear-cubesat-betavoltaic-city-labs-2026.json",
     "thumbnail_src": "/thumbnails/tech-bohr-nuclear-cubesat-betavoltaic-city-labs-2026.jpg"
@@ -5929,7 +6028,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "July 11, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/tech-reflect-orbital-earendil-1-fcc-approval-space-mirror-2026.jpg",
     "filePath": "articles/2026/07/tech-reflect-orbital-earendil-1-fcc-approval-space-mirror-2026.json",
     "thumbnail_src": "/thumbnails/tech-reflect-orbital-earendil-1-fcc-approval-space-mirror-2026.jpg"
@@ -5944,7 +6043,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "July 20, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/world-us-canada-50-percent-tariff-trade-war-2026.jpg",
     "filePath": "articles/2026/07/world-us-canada-50-percent-tariff-trade-war-2026.json",
     "thumbnail_src": "/thumbnails/world-us-canada-50-percent-tariff-trade-war-2026.jpg"
@@ -5959,7 +6058,7 @@
     "author_slug": "teagen-salty",
     "articleType": "NewsArticle",
     "publishDate": "August 29, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/animals-wood-frog-freeze-survival-cryobiology-2026.jpg",
     "filePath": "articles/2026/08/animals-wood-frog-freeze-survival-cryobiology-2026.json",
     "thumbnail_src": "/thumbnails/animals-wood-frog-freeze-survival-cryobiology-2026.jpg"
@@ -5974,7 +6073,7 @@
     "author_slug": "tina-boyle",
     "articleType": "NewsArticle",
     "publishDate": "August 10, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/environment-usda-bee-colony-loss-amitraz-resistance-2026.jpg",
     "filePath": "articles/2026/08/environment-usda-bee-colony-loss-amitraz-resistance-2026.json",
     "thumbnail_src": "/thumbnails/environment-usda-bee-colony-loss-amitraz-resistance-2026.jpg"
@@ -5989,7 +6088,7 @@
     "author_slug": "teagen-salty",
     "articleType": "NewsArticle",
     "publishDate": "August 29, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/health-wisconsin-measles-outbreak-2026.jpg",
     "filePath": "articles/2026/08/health-wisconsin-measles-outbreak-2026.json",
     "thumbnail_src": "/thumbnails/health-wisconsin-measles-outbreak-2026.jpg"
@@ -6004,7 +6103,7 @@
     "author_slug": "tina-boyle",
     "articleType": "NewsArticle",
     "publishDate": "August 10, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-ocean-oxygen-loss-deoxygenation-debate-2026.jpg",
     "filePath": "articles/2026/08/science-ocean-oxygen-loss-deoxygenation-debate-2026.json",
     "thumbnail_src": "/thumbnails/science-ocean-oxygen-loss-deoxygenation-debate-2026.jpg"
@@ -6019,7 +6118,7 @@
     "author_slug": "teagen-salty",
     "articleType": "NewsArticle",
     "publishDate": "August 29, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/world-nepal-china-glacial-collapse-flooding-2026.jpg",
     "filePath": "articles/2026/08/world-nepal-china-glacial-collapse-flooding-2026.json",
     "thumbnail_src": "/thumbnails/world-nepal-china-glacial-collapse-flooding-2026.jpg"
@@ -6034,7 +6133,7 @@
     "author_slug": "teagen-salty",
     "articleType": "NewsArticle",
     "publishDate": "September 4, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/animals-american-cheetah-dna-puma-miracinonyx-2026.jpg",
     "filePath": "articles/2026/09/animals-american-cheetah-dna-puma-miracinonyx-2026.json",
     "thumbnail_src": "/thumbnails/animals-american-cheetah-dna-puma-miracinonyx-2026.jpg"
@@ -6049,7 +6148,7 @@
     "author_slug": "teagen-salty",
     "articleType": "NewsArticle",
     "publishDate": "September 10, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/animals-arctic-sea-ice-polar-bear-populations-2026.jpg",
     "filePath": "articles/2026/09/animals-arctic-sea-ice-polar-bear-populations-2026.json",
     "thumbnail_src": "/thumbnails/animals-arctic-sea-ice-polar-bear-populations-2026.jpg"
@@ -6064,7 +6163,7 @@
     "author_slug": "teagen-salty",
     "articleType": "NewsArticle",
     "publishDate": "September 4, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/animals-catalina-island-deer-culling-judge-ruling-2026.jpg",
     "filePath": "articles/2026/09/animals-catalina-island-deer-culling-judge-ruling-2026.json",
     "thumbnail_src": "/thumbnails/animals-catalina-island-deer-culling-judge-ruling-2026.jpg"
@@ -6079,7 +6178,7 @@
     "author_slug": "teagen-salty",
     "articleType": "NewsArticle",
     "publishDate": "September 4, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/animals-hawaiian-monk-seal-death-noaa-reward-2026.jpg",
     "filePath": "articles/2026/09/animals-hawaiian-monk-seal-death-noaa-reward-2026.json",
     "thumbnail_src": "/thumbnails/animals-hawaiian-monk-seal-death-noaa-reward-2026.jpg"
@@ -6094,7 +6193,7 @@
     "author_slug": "teagen-salty",
     "articleType": "NewsArticle",
     "publishDate": "September 4, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/animals-louisiana-alligator-recreational-hunt-2026.jpg",
     "filePath": "articles/2026/09/animals-louisiana-alligator-recreational-hunt-2026.json",
     "thumbnail_src": "/thumbnails/animals-louisiana-alligator-recreational-hunt-2026.jpg"
@@ -6109,7 +6208,7 @@
     "author_slug": "teagen-salty",
     "articleType": "NewsArticle",
     "publishDate": "September 10, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/animals-sea-turtle-conservation-shellbank-dna-2026.jpg",
     "filePath": "articles/2026/09/animals-sea-turtle-conservation-shellbank-dna-2026.json",
     "thumbnail_src": "/thumbnails/animals-sea-turtle-conservation-shellbank-dna-2026.jpg"
@@ -6124,7 +6223,7 @@
     "author_slug": "simon-minter",
     "articleType": "NewsArticle",
     "publishDate": "September 23, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/archaeology-bats-originated-europe-65-million-years-2026.jpg",
     "filePath": "articles/2026/09/archaeology-bats-originated-europe-65-million-years-2026.json",
     "thumbnail_src": "/thumbnails/archaeology-bats-originated-europe-65-million-years-2026.jpg"
@@ -6139,7 +6238,7 @@
     "author_slug": "teagen-salty",
     "articleType": "NewsArticle",
     "publishDate": "September 26, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/community-cancer-alley-industrial-emissions-environmental-justice-2026.jpg",
     "filePath": "articles/2026/09/community-cancer-alley-industrial-emissions-environmental-justice-2026.json",
     "thumbnail_src": "/thumbnails/community-cancer-alley-industrial-emissions-environmental-justice-2026.jpg"
@@ -6154,7 +6253,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "September 23, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/earth-arctic-sea-ice-melt-season-plateau-2026.jpg",
     "filePath": "articles/2026/09/earth-arctic-sea-ice-melt-season-plateau-2026.json",
     "thumbnail_src": "/thumbnails/earth-arctic-sea-ice-melt-season-plateau-2026.jpg"
@@ -6169,7 +6268,7 @@
     "author_slug": "teagen-salty",
     "articleType": "NewsArticle",
     "publishDate": "September 5, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/environment-nebraska-feedlot-rng-renewable-natural-gas-2026.jpg",
     "filePath": "articles/2026/09/environment-nebraska-feedlot-rng-renewable-natural-gas-2026.json",
     "thumbnail_src": "/thumbnails/environment-nebraska-feedlot-rng-renewable-natural-gas-2026.jpg"
@@ -6184,7 +6283,7 @@
     "author_slug": "teagen-salty",
     "articleType": "NewsArticle",
     "publishDate": "September 27, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/food-gras-loophole-unreviewed-chemicals-fda-2026.jpg",
     "filePath": "articles/2026/09/food-gras-loophole-unreviewed-chemicals-fda-2026.json",
     "thumbnail_src": "/thumbnails/food-gras-loophole-unreviewed-chemicals-fda-2026.jpg"
@@ -6199,7 +6298,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "September 26, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/geology-2-billion-year-old-carbon-isotope-signal-caltech-2026.jpg",
     "filePath": "articles/2026/09/geology-2-billion-year-old-carbon-isotope-signal-caltech-2026.json",
     "thumbnail_src": "/thumbnails/geology-2-billion-year-old-carbon-isotope-signal-caltech-2026.jpg"
@@ -6214,7 +6313,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "September 30, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/geology-tectonic-plate-real-time-discoveries-2026.jpg",
     "filePath": "articles/2026/09/geology-tectonic-plate-real-time-discoveries-2026.json",
     "thumbnail_src": "/thumbnails/geology-tectonic-plate-real-time-discoveries-2026.jpg"
@@ -6229,7 +6328,7 @@
     "author_slug": "teagen-salty",
     "articleType": "NewsArticle",
     "publishDate": "September 5, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/health-collagen-production-skin-aging-ghk-cu-2026.jpg",
     "filePath": "articles/2026/09/health-collagen-production-skin-aging-ghk-cu-2026.json",
     "thumbnail_src": "/thumbnails/health-collagen-production-skin-aging-ghk-cu-2026.jpg"
@@ -6244,7 +6343,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "September 5, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/news-adams-land-cattle-rng-nebraska-biogas-2026.jpg",
     "filePath": "articles/2026/09/news-adams-land-cattle-rng-nebraska-biogas-2026.json",
     "thumbnail_src": "/thumbnails/news-adams-land-cattle-rng-nebraska-biogas-2026.jpg"
@@ -6259,7 +6358,7 @@
     "author_slug": "teagen-salty",
     "articleType": "NewsArticle",
     "publishDate": "September 26, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/news-noreaster-september-coastal-flooding-2026.jpg",
     "filePath": "articles/2026/09/news-noreaster-september-coastal-flooding-2026.json",
     "thumbnail_src": "/thumbnails/news-noreaster-september-coastal-flooding-2026.jpg"
@@ -6274,7 +6373,7 @@
     "author_slug": "teagen-salty",
     "articleType": "NewsArticle",
     "publishDate": "September 10, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/politics-california-sues-trump-endangered-species-act-2026.jpg",
     "filePath": "articles/2026/09/politics-california-sues-trump-endangered-species-act-2026.json",
     "thumbnail_src": "/thumbnails/politics-california-sues-trump-endangered-species-act-2026.jpg"
@@ -6289,7 +6388,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "September 14, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-adult-t-rex-trackway-north-dakota-2026.jpg",
     "filePath": "articles/2026/09/science-adult-t-rex-trackway-north-dakota-2026.json",
     "thumbnail_src": "/thumbnails/science-adult-t-rex-trackway-north-dakota-2026.jpg"
@@ -6304,7 +6403,7 @@
     "author_slug": "teagen-salty",
     "articleType": "NewsArticle",
     "publishDate": "September 26, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-antarctic-krill-hydrothermal-vents-2026.jpg",
     "filePath": "articles/2026/09/science-antarctic-krill-hydrothermal-vents-2026.json",
     "thumbnail_src": "/thumbnails/science-antarctic-krill-hydrothermal-vents-2026.jpg"
@@ -6319,7 +6418,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "September 23, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-antarctic-ozone-hole-recovery-trends-2026.jpg",
     "filePath": "articles/2026/09/science-antarctic-ozone-hole-recovery-trends-2026.json",
     "thumbnail_src": "/thumbnails/science-antarctic-ozone-hole-recovery-trends-2026.jpg"
@@ -6334,7 +6433,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "September 24, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-beta-pictoris-b-exoplanet-radio-signals-2026.jpg",
     "filePath": "articles/2026/09/science-beta-pictoris-b-exoplanet-radio-signals-2026.json",
     "thumbnail_src": "/thumbnails/science-beta-pictoris-b-exoplanet-radio-signals-2026.jpg"
@@ -6349,7 +6448,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "September 29, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-beta-pictoris-b-meerkat-radio-emission-2026.jpg",
     "filePath": "articles/2026/09/science-beta-pictoris-b-meerkat-radio-emission-2026.json",
     "thumbnail_src": "/thumbnails/science-beta-pictoris-b-meerkat-radio-emission-2026.jpg"
@@ -6364,7 +6463,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "September 4, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-centaur-450p-loneos-comet-transformation-jwst-2026.jpg",
     "filePath": "articles/2026/09/science-centaur-450p-loneos-comet-transformation-jwst-2026.json",
     "thumbnail_src": "/thumbnails/science-centaur-450p-loneos-comet-transformation-jwst-2026.jpg"
@@ -6379,7 +6478,7 @@
     "author_slug": "teagen-salty",
     "articleType": "NewsArticle",
     "publishDate": "September 26, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-earth-water-origin-inner-solar-system-2026.jpg",
     "filePath": "articles/2026/09/science-earth-water-origin-inner-solar-system-2026.json",
     "thumbnail_src": "/thumbnails/science-earth-water-origin-inner-solar-system-2026.jpg"
@@ -6394,7 +6493,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "September 23, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-fire-amoeba-incendiamoeba-cascadensis-heat-record-2026.jpg",
     "filePath": "articles/2026/09/science-fire-amoeba-incendiamoeba-cascadensis-heat-record-2026.json",
     "thumbnail_src": "/thumbnails/science-fire-amoeba-incendiamoeba-cascadensis-heat-record-2026.jpg"
@@ -6409,7 +6508,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "September 10, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-fossilized-dinosaur-poop-feather-2026.jpg",
     "filePath": "articles/2026/09/science-fossilized-dinosaur-poop-feather-2026.json",
     "thumbnail_src": "/thumbnails/science-fossilized-dinosaur-poop-feather-2026.jpg"
@@ -6424,7 +6523,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "September 7, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-humpback-whale-migration-great-barrier-reef-2026.jpg",
     "filePath": "articles/2026/09/science-humpback-whale-migration-great-barrier-reef-2026.json",
     "thumbnail_src": "/thumbnails/science-humpback-whale-migration-great-barrier-reef-2026.jpg"
@@ -6439,7 +6538,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "September 3, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-lux-zeplin-dark-matter-signal-2026.jpg",
     "filePath": "articles/2026/09/science-lux-zeplin-dark-matter-signal-2026.json",
     "thumbnail_src": "/thumbnails/science-lux-zeplin-dark-matter-signal-2026.jpg"
@@ -6454,7 +6553,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "September 4, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-nasa-roman-space-telescope-falcon-heavy-launch-2026.jpg",
     "filePath": "articles/2026/09/science-nasa-roman-space-telescope-falcon-heavy-launch-2026.json",
     "thumbnail_src": "/thumbnails/science-nasa-roman-space-telescope-falcon-heavy-launch-2026.jpg"
@@ -6469,7 +6568,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "September 7, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-pets-monkeys-keep-animal-kingdom-evolution-2026.jpg",
     "filePath": "articles/2026/09/science-pets-monkeys-keep-animal-kingdom-evolution-2026.json",
     "thumbnail_src": "/thumbnails/science-pets-monkeys-keep-animal-kingdom-evolution-2026.jpg"
@@ -6484,7 +6583,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "September 30, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-puget-sound-4-2-earthquake-kitsap-2026.jpg",
     "filePath": "articles/2026/09/science-puget-sound-4-2-earthquake-kitsap-2026.json",
     "thumbnail_src": "/thumbnails/science-puget-sound-4-2-earthquake-kitsap-2026.jpg"
@@ -6499,7 +6598,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "September 4, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-quantum-equivalence-principle-free-fall-test-2026.jpg",
     "filePath": "articles/2026/09/science-quantum-equivalence-principle-free-fall-test-2026.json",
     "thumbnail_src": "/thumbnails/science-quantum-equivalence-principle-free-fall-test-2026.jpg"
@@ -6514,7 +6613,7 @@
     "author_slug": "teagen-salty",
     "articleType": "NewsArticle",
     "publishDate": "September 10, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-queen-bumblebees-survive-underwater-physical-gill-2026.jpg",
     "filePath": "articles/2026/09/science-queen-bumblebees-survive-underwater-physical-gill-2026.json",
     "thumbnail_src": "/thumbnails/science-queen-bumblebees-survive-underwater-physical-gill-2026.jpg"
@@ -6529,7 +6628,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "September 5, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-solar-storm-us-power-grid-risk-2026.jpg",
     "filePath": "articles/2026/09/science-solar-storm-us-power-grid-risk-2026.json",
     "thumbnail_src": "/thumbnails/science-solar-storm-us-power-grid-risk-2026.jpg"
@@ -6544,7 +6643,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "September 8, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-vesuvius-scrolls-herculaneum-ai-decipherment-2026.jpg",
     "filePath": "articles/2026/09/science-vesuvius-scrolls-herculaneum-ai-decipherment-2026.json",
     "thumbnail_src": "/thumbnails/science-vesuvius-scrolls-herculaneum-ai-decipherment-2026.jpg"
@@ -6559,7 +6658,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "September 30, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/spacex-crew-13-launch-october-1-2026.jpg",
     "filePath": "articles/2026/09/spacex-crew-13-launch-october-1-2026.json",
     "thumbnail_src": "/thumbnails/spacex-crew-13-launch-october-1-2026.jpg"
@@ -6574,7 +6673,7 @@
     "author_slug": "teagen-salty",
     "articleType": "NewsArticle",
     "publishDate": "September 7, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/spain-neolithic-cannibalism-caves-2026.jpg",
     "filePath": "articles/2026/09/spain-neolithic-cannibalism-caves-2026.json",
     "thumbnail_src": "/thumbnails/spain-neolithic-cannibalism-caves-2026.jpg"
@@ -6589,7 +6688,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "September 5, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/university-michigan-hide-first-semester-grades-2027-freshmen-2026.jpg",
     "filePath": "articles/2026/09/university-michigan-hide-first-semester-grades-2027-freshmen-2026.json",
     "thumbnail_src": "/thumbnails/university-michigan-hide-first-semester-grades-2027-freshmen-2026.jpg"
@@ -6604,7 +6703,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "October 14, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/christina-koch-acting-deputy-chief-engineer-2026.jpg",
     "filePath": "articles/2026/10/christina-koch-acting-deputy-chief-engineer-2026.json",
     "thumbnail_src": "/thumbnails/christina-koch-acting-deputy-chief-engineer-2026.jpg"
@@ -6619,7 +6718,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "October 14, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/crs-35-space-jellyfish-october-13-2026.jpg",
     "filePath": "articles/2026/10/crs-35-space-jellyfish-october-13-2026.json",
     "thumbnail_src": "/thumbnails/crs-35-space-jellyfish-october-13-2026.jpg"
@@ -6634,7 +6733,7 @@
     "author_slug": "teagen-salty",
     "articleType": "NewsArticle",
     "publishDate": "October 14, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/environment-indonesia-peat-fires-satellite-monitoring-gap-2026.jpg",
     "filePath": "articles/2026/10/environment-indonesia-peat-fires-satellite-monitoring-gap-2026.json",
     "thumbnail_src": "/thumbnails/environment-indonesia-peat-fires-satellite-monitoring-gap-2026.jpg"
@@ -6649,7 +6748,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "October 14, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/francis-halzen-nobel-prize-physics-icecube-2026.jpg",
     "filePath": "articles/2026/10/francis-halzen-nobel-prize-physics-icecube-2026.json",
     "thumbnail_src": "/thumbnails/francis-halzen-nobel-prize-physics-icecube-2026.jpg"
@@ -6664,7 +6763,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "October 14, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/leap-second-elimination-vote-cgpm-2026.jpg",
     "filePath": "articles/2026/10/leap-second-elimination-vote-cgpm-2026.json",
     "thumbnail_src": "/thumbnails/leap-second-elimination-vote-cgpm-2026.jpg"
@@ -6679,7 +6778,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "October 13, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/multi-year-drought-texas-central-america-2026.jpg",
     "filePath": "articles/2026/10/multi-year-drought-texas-central-america-2026.json",
     "thumbnail_src": "/thumbnails/multi-year-drought-texas-central-america-2026.jpg"
@@ -6694,7 +6793,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "October 7, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/noaa-g2-geomagnetic-storm-watch-october-9-2026.jpg",
     "filePath": "articles/2026/10/noaa-g2-geomagnetic-storm-watch-october-9-2026.json",
     "thumbnail_src": "/thumbnails/noaa-g2-geomagnetic-storm-watch-october-9-2026.jpg"
@@ -6709,7 +6808,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "October 14, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/perseverance-off-world-driving-record-october-11-2026.jpg",
     "filePath": "articles/2026/10/perseverance-off-world-driving-record-october-11-2026.json",
     "thumbnail_src": "/thumbnails/perseverance-off-world-driving-record-october-11-2026.jpg"
@@ -6724,7 +6823,7 @@
     "author_slug": "teagen-salty",
     "articleType": "NewsArticle",
     "publishDate": "October 13, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-caltech-2-billion-year-carbon-signal-local-2026.jpg",
     "filePath": "articles/2026/10/science-caltech-2-billion-year-carbon-signal-local-2026.json",
     "thumbnail_src": "/thumbnails/science-caltech-2-billion-year-carbon-signal-local-2026.jpg"
@@ -6739,7 +6838,7 @@
     "author_slug": "teagen-salty",
     "articleType": "NewsArticle",
     "publishDate": "October 13, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-kilauea-summit-pressurization-orange-watch-2026.jpg",
     "filePath": "articles/2026/10/science-kilauea-summit-pressurization-orange-watch-2026.json",
     "thumbnail_src": "/thumbnails/science-kilauea-summit-pressurization-orange-watch-2026.jpg"
@@ -6754,7 +6853,7 @@
     "author_slug": "teagen-salty",
     "articleType": "NewsArticle",
     "publishDate": "October 13, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-marine-heatwaves-hidden-cumulative-warming-2026.jpg",
     "filePath": "articles/2026/10/science-marine-heatwaves-hidden-cumulative-warming-2026.json",
     "thumbnail_src": "/thumbnails/science-marine-heatwaves-hidden-cumulative-warming-2026.jpg"
@@ -6769,7 +6868,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "October 31, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/spacex-700th-falcon-9-launch-starlink-15-18-2026.jpg",
     "filePath": "articles/2026/10/spacex-700th-falcon-9-launch-starlink-15-18-2026.json",
     "thumbnail_src": "/thumbnails/spacex-700th-falcon-9-launch-starlink-15-18-2026.jpg"
@@ -6784,7 +6883,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "October 7, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/spacex-crew-12-return-splashdown-october-8-2026.jpg",
     "filePath": "articles/2026/10/spacex-crew-12-return-splashdown-october-8-2026.json",
     "thumbnail_src": "/thumbnails/spacex-crew-12-return-splashdown-october-8-2026.jpg"
@@ -6799,7 +6898,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "October 14, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/ukraine-starlink-restrictions-2026.jpg",
     "filePath": "articles/2026/10/ukraine-starlink-restrictions-2026.json",
     "thumbnail_src": "/thumbnails/ukraine-starlink-restrictions-2026.jpg"
@@ -6814,7 +6913,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "November 3, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/aeroecology-atmospheric-migration-radar-tracking-2026.jpg",
     "filePath": "articles/2026/11/aeroecology-atmospheric-migration-radar-tracking-2026.json",
     "thumbnail_src": "/thumbnails/aeroecology-atmospheric-migration-radar-tracking-2026.jpg"
@@ -6829,7 +6928,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "November 3, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/ai-technology-footprint-energy-water-environmental-impact-2026.jpg",
     "filePath": "articles/2026/11/ai-technology-footprint-energy-water-environmental-impact-2026.json",
     "thumbnail_src": "/thumbnails/ai-technology-footprint-energy-water-environmental-impact-2026.jpg"
@@ -6844,7 +6943,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "November 18, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/cern-lhcb-bd-meson-dimuon-decay-2026.jpg",
     "filePath": "articles/2026/11/cern-lhcb-bd-meson-dimuon-decay-2026.json",
     "thumbnail_src": "/thumbnails/cern-lhcb-bd-meson-dimuon-decay-2026.jpg"
@@ -6859,7 +6958,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "November 18, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/china-tianwen-4-jupiter-callisto-landing-2026.jpg",
     "filePath": "articles/2026/11/china-tianwen-4-jupiter-callisto-landing-2026.json",
     "thumbnail_src": "/thumbnails/china-tianwen-4-jupiter-callisto-landing-2026.jpg"
@@ -6874,7 +6973,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "November 18, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/deep-sea-mining-polymetallic-nodules-tiny-animals-2026.jpg",
     "filePath": "articles/2026/11/deep-sea-mining-polymetallic-nodules-tiny-animals-2026.json",
     "thumbnail_src": "/thumbnails/deep-sea-mining-polymetallic-nodules-tiny-animals-2026.jpg"
@@ -6889,7 +6988,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "November 18, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/eagles-hunt-baboons-ancient-humans-prey-2026.jpg",
     "filePath": "articles/2026/11/eagles-hunt-baboons-ancient-humans-prey-2026.json",
     "thumbnail_src": "/thumbnails/eagles-hunt-baboons-ancient-humans-prey-2026.jpg"
@@ -6904,7 +7003,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "November 3, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/great-white-shark-1009-pounds-jersey-shore-halloween-2026.jpg",
     "filePath": "articles/2026/11/great-white-shark-1009-pounds-jersey-shore-halloween-2026.json",
     "thumbnail_src": "/thumbnails/great-white-shark-1009-pounds-jersey-shore-halloween-2026.jpg"
@@ -6919,7 +7018,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "November 4, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/industrial-water-rights-lawsuits-groundwater-drought-2026.jpg",
     "filePath": "articles/2026/11/industrial-water-rights-lawsuits-groundwater-drought-2026.json",
     "thumbnail_src": "/thumbnails/industrial-water-rights-lawsuits-groundwater-drought-2026.jpg"
@@ -6934,7 +7033,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "November 3, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/monarch-butterfly-digital-tracker-migration-project-monarch-2026.jpg",
     "filePath": "articles/2026/11/monarch-butterfly-digital-tracker-migration-project-monarch-2026.json",
     "thumbnail_src": "/thumbnails/monarch-butterfly-digital-tracker-migration-project-monarch-2026.jpg"
@@ -6949,7 +7048,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "November 18, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/voyager-1-one-light-day-milestone-2026.jpg",
     "filePath": "articles/2026/11/voyager-1-one-light-day-milestone-2026.json",
     "thumbnail_src": "/thumbnails/voyager-1-one-light-day-milestone-2026.jpg"
@@ -6964,7 +7063,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "November 3, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/whale-pump-carbon-sequestration-blue-carbon-2026.jpg",
     "filePath": "articles/2026/11/whale-pump-carbon-sequestration-blue-carbon-2026.json",
     "thumbnail_src": "/thumbnails/whale-pump-carbon-sequestration-blue-carbon-2026.jpg"
@@ -6979,7 +7078,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "NewsArticle",
     "publishDate": "November 3, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/wildlife-carbon-sequestration-animating-carbon-cycle-2026.jpg",
     "filePath": "articles/2026/11/wildlife-carbon-sequestration-animating-carbon-cycle-2026.json",
     "thumbnail_src": "/thumbnails/wildlife-carbon-sequestration-animating-carbon-cycle-2026.jpg"
@@ -6994,7 +7093,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "May 30, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-space-blue-origin-new-glenn-explosion-cape-canaveral-2026.jpg",
     "filePath": "jack_articles/2026/05/science-space-blue-origin-new-glenn-explosion-cape-canaveral-2026.json",
     "thumbnail_src": "/thumbnails/science-space-blue-origin-new-glenn-explosion-cape-canaveral-2026.jpg"
@@ -7009,7 +7108,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "May 30, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/tech-gaming-nvidia-rtx-5070-review-blackwell-midrange-2026.jpg",
     "filePath": "jack_articles/2026/05/tech-gaming-nvidia-rtx-5070-review-blackwell-midrange-2026.json",
     "thumbnail_src": "/thumbnails/tech-gaming-nvidia-rtx-5070-review-blackwell-midrange-2026.jpg"
@@ -7024,7 +7123,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "June 3, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/finance-spacex-ipo-75-billion-record-valuation-2026.jpg",
     "filePath": "jack_articles/2026/06/finance-spacex-ipo-75-billion-record-valuation-2026.json",
     "thumbnail_src": "/thumbnails/finance-spacex-ipo-75-billion-record-valuation-2026.jpg"
@@ -7039,7 +7138,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "June 5, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-antares-mark-0-nuclear-microreactor-criticality-doe-pilot-2026.jpg",
     "filePath": "jack_articles/2026/06/science-antares-mark-0-nuclear-microreactor-criticality-doe-pilot-2026.json",
     "thumbnail_src": "/thumbnails/science-antares-mark-0-nuclear-microreactor-criticality-doe-pilot-2026.jpg"
@@ -7054,7 +7153,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "June 4, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-bumblebee-problem-solving-chimp-tool-use-study-2026.jpg",
     "filePath": "jack_articles/2026/06/science-bumblebee-problem-solving-chimp-tool-use-study-2026.json",
     "thumbnail_src": "/thumbnails/science-bumblebee-problem-solving-chimp-tool-use-study-2026.jpg"
@@ -7069,7 +7168,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "June 11, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-galaxy-killing-wind-cristal-02-jwst-early-universe-2026.jpg",
     "filePath": "jack_articles/2026/06/science-galaxy-killing-wind-cristal-02-jwst-early-universe-2026.json",
     "thumbnail_src": "/thumbnails/science-galaxy-killing-wind-cristal-02-jwst-early-universe-2026.jpg"
@@ -7084,7 +7183,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "June 5, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-iss-zvezda-air-leak-dragon-shelter-june-2026.jpg",
     "filePath": "jack_articles/2026/06/science-iss-zvezda-air-leak-dragon-shelter-june-2026.json",
     "thumbnail_src": "/thumbnails/science-iss-zvezda-air-leak-dragon-shelter-june-2026.jpg"
@@ -7099,7 +7198,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "June 7, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-milky-way-black-hole-wind-sagittarius-a-discovery-2026.jpg",
     "filePath": "jack_articles/2026/06/science-milky-way-black-hole-wind-sagittarius-a-discovery-2026.json",
     "thumbnail_src": "/thumbnails/science-milky-way-black-hole-wind-sagittarius-a-discovery-2026.jpg"
@@ -7114,7 +7213,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "June 4, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-nasa-maven-mars-orbiter-dead-2026.jpg",
     "filePath": "jack_articles/2026/06/science-nasa-maven-mars-orbiter-dead-2026.json",
     "thumbnail_src": "/thumbnails/science-nasa-maven-mars-orbiter-dead-2026.jpg"
@@ -7129,7 +7228,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "June 22, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-nasa-roman-space-telescope-arrives-florida-2026.jpg",
     "filePath": "jack_articles/2026/06/science-nasa-roman-space-telescope-arrives-florida-2026.json",
     "thumbnail_src": "/thumbnails/science-nasa-roman-space-telescope-arrives-florida-2026.jpg"
@@ -7144,7 +7243,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "June 4, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-northern-lights-us-june-2026-cannibal-cme-geomagnetic-storm.jpg",
     "filePath": "jack_articles/2026/06/science-northern-lights-us-june-2026-cannibal-cme-geomagnetic-storm.json",
     "thumbnail_src": "/thumbnails/science-northern-lights-us-june-2026-cannibal-cme-geomagnetic-storm.jpg"
@@ -7159,7 +7258,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "June 4, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-sagittarius-a-black-hole-wind-discovery-2026.jpg",
     "filePath": "jack_articles/2026/06/science-sagittarius-a-black-hole-wind-discovery-2026.json",
     "thumbnail_src": "/thumbnails/science-sagittarius-a-black-hole-wind-discovery-2026.jpg"
@@ -7174,7 +7273,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "June 20, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/tech-bezos-orbital-data-centers-vivatech-2026.jpg",
     "filePath": "jack_articles/2026/06/tech-bezos-orbital-data-centers-vivatech-2026.json",
     "thumbnail_src": "/thumbnails/tech-bezos-orbital-data-centers-vivatech-2026.jpg"
@@ -7189,7 +7288,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "June 6, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/tech-blazar-talon-1-5x-anamorphic-autofocus-full-frame-2026.jpg",
     "filePath": "jack_articles/2026/06/tech-blazar-talon-1-5x-anamorphic-autofocus-full-frame-2026.json",
     "thumbnail_src": "/thumbnails/tech-blazar-talon-1-5x-anamorphic-autofocus-full-frame-2026.jpg"
@@ -7204,7 +7303,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "June 3, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/tech-google-ai-data-center-water-consumption-cooling-2026.jpg",
     "filePath": "jack_articles/2026/06/tech-google-ai-data-center-water-consumption-cooling-2026.json",
     "thumbnail_src": "/thumbnails/tech-google-ai-data-center-water-consumption-cooling-2026.jpg"
@@ -7219,7 +7318,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "June 3, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/tech-google-horndal-sweden-data-center-groundbreaking-2026.jpg",
     "filePath": "jack_articles/2026/06/tech-google-horndal-sweden-data-center-groundbreaking-2026.json",
     "thumbnail_src": "/thumbnails/tech-google-horndal-sweden-data-center-groundbreaking-2026.jpg"
@@ -7234,7 +7333,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "June 20, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/tech-google-nvidia-ai-chip-playbook-tpu-2026.jpg",
     "filePath": "jack_articles/2026/06/tech-google-nvidia-ai-chip-playbook-tpu-2026.json",
     "thumbnail_src": "/thumbnails/tech-google-nvidia-ai-chip-playbook-tpu-2026.jpg"
@@ -7249,7 +7348,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "June 4, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/tech-nvidia-blackwell-rtx-50-series-architecture-specs-pricing-2026.jpg",
     "filePath": "jack_articles/2026/06/tech-nvidia-blackwell-rtx-50-series-architecture-specs-pricing-2026.json",
     "thumbnail_src": "/thumbnails/tech-nvidia-blackwell-rtx-50-series-architecture-specs-pricing-2026.jpg"
@@ -7264,7 +7363,7 @@
     "author_slug": "tina-boyle",
     "articleType": "JackArticle",
     "publishDate": "August 10, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-amoc-slowdown-ipcc-models-2026.jpg",
     "filePath": "jack_articles/2026/08/science-amoc-slowdown-ipcc-models-2026.json",
     "thumbnail_src": "/thumbnails/science-amoc-slowdown-ipcc-models-2026.jpg"
@@ -7279,7 +7378,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "August 2, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-arctic-ocean-permafrost-carbon-seabed-storage-2026.jpg",
     "filePath": "jack_articles/2026/08/science-arctic-ocean-permafrost-carbon-seabed-storage-2026.json",
     "thumbnail_src": "/thumbnails/science-arctic-ocean-permafrost-carbon-seabed-storage-2026.jpg"
@@ -7294,7 +7393,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "August 26, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-august-2026-partial-lunar-eclipse-viewing-guide.jpg",
     "filePath": "jack_articles/2026/08/science-august-2026-partial-lunar-eclipse-viewing-guide.json",
     "thumbnail_src": "/thumbnails/science-august-2026-partial-lunar-eclipse-viewing-guide.jpg"
@@ -7309,7 +7408,7 @@
     "author_slug": "tina-boyle",
     "articleType": "JackArticle",
     "publishDate": "August 10, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-deep-sea-mining-dark-oxygen-isa-2026.jpg",
     "filePath": "jack_articles/2026/08/science-deep-sea-mining-dark-oxygen-isa-2026.json",
     "thumbnail_src": "/thumbnails/science-deep-sea-mining-dark-oxygen-isa-2026.jpg"
@@ -7324,7 +7423,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "August 2, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-do-monkeys-have-pets-evolutionary-origin-2026.jpg",
     "filePath": "jack_articles/2026/08/science-do-monkeys-have-pets-evolutionary-origin-2026.json",
     "thumbnail_src": "/thumbnails/science-do-monkeys-have-pets-evolutionary-origin-2026.jpg"
@@ -7339,7 +7438,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "August 2, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-enceladus-plume-sampling-mission-nasa-esa-2026.jpg",
     "filePath": "jack_articles/2026/08/science-enceladus-plume-sampling-mission-nasa-esa-2026.json",
     "thumbnail_src": "/thumbnails/science-enceladus-plume-sampling-mission-nasa-esa-2026.jpg"
@@ -7354,7 +7453,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "August 3, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-expedition-75-nasa-ai-medical-testing-edge-diagnostics-2026.jpg",
     "filePath": "jack_articles/2026/08/science-expedition-75-nasa-ai-medical-testing-edge-diagnostics-2026.json",
     "thumbnail_src": "/thumbnails/science-expedition-75-nasa-ai-medical-testing-edge-diagnostics-2026.jpg"
@@ -7369,7 +7468,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "August 3, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-lhs-1140b-habitable-zone-atmosphere-helium-detection-2026.jpg",
     "filePath": "jack_articles/2026/08/science-lhs-1140b-habitable-zone-atmosphere-helium-detection-2026.json",
     "thumbnail_src": "/thumbnails/science-lhs-1140b-habitable-zone-atmosphere-helium-detection-2026.jpg"
@@ -7384,7 +7483,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "August 3, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-nasa-swift-satellite-rescue-mission-katalyst-link-2026.jpg",
     "filePath": "jack_articles/2026/08/science-nasa-swift-satellite-rescue-mission-katalyst-link-2026.json",
     "thumbnail_src": "/thumbnails/science-nasa-swift-satellite-rescue-mission-katalyst-link-2026.jpg"
@@ -7399,7 +7498,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "August 2, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-space-junk-ton-weekly-uncontrolled-reentry-2026.jpg",
     "filePath": "jack_articles/2026/08/science-space-junk-ton-weekly-uncontrolled-reentry-2026.json",
     "thumbnail_src": "/thumbnails/science-space-junk-ton-weekly-uncontrolled-reentry-2026.jpg"
@@ -7414,7 +7513,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "August 3, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/tech-nasa-genesis-mission-5-billion-ai-framework-doe-2026.jpg",
     "filePath": "jack_articles/2026/08/tech-nasa-genesis-mission-5-billion-ai-framework-doe-2026.json",
     "thumbnail_src": "/thumbnails/tech-nasa-genesis-mission-5-billion-ai-framework-doe-2026.jpg"
@@ -7429,7 +7528,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "JackArticle",
     "publishDate": "August 3, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/tech-spacex-tesla-texas-terafab-gigasat-ai-semiconductor-2026.jpg",
     "filePath": "jack_articles/2026/08/tech-spacex-tesla-texas-terafab-gigasat-ai-semiconductor-2026.json",
     "thumbnail_src": "/thumbnails/tech-spacex-tesla-texas-terafab-gigasat-ai-semiconductor-2026.jpg"
@@ -7444,7 +7543,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "ArticlePage",
     "publishDate": "June 9, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/earth-coral-reef.jpg",
     "filePath": "article_pages/earth/earth-coral-reef.json",
     "thumbnail_src": "/thumbnails/earth-coral-reef.jpg"
@@ -7459,7 +7558,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "ArticlePage",
     "publishDate": "June 7, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-west-coast-sea-stars-resurgence-die-off-2026.jpg",
     "filePath": "article_pages/science/science-west-coast-sea-stars-resurgence-die-off-2026.json",
     "thumbnail_src": "/thumbnails/science-west-coast-sea-stars-resurgence-die-off-2026.jpg"
@@ -7474,7 +7573,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "CreatorArticle",
     "publishDate": "July 13, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/gianna-taylor-italian-american-creator-gu-idol-2026.jpg",
     "filePath": "creator_articles/gianna-taylor-italian-american-creator-gu-idol-2026.json",
     "thumbnail_src": "/thumbnails/gianna-taylor-italian-american-creator-gu-idol-2026.jpg"
@@ -7489,7 +7588,7 @@
     "author_slug": "max-deleonardis",
     "articleType": "CreatorArticle",
     "publishDate": "June 5, 2026",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-09",
     "imageUrl": "/thumbnails/science-nasa-iss-shelter-order-zvezda-june-5-2026.jpg",
     "filePath": "creator_articles/science-nasa-iss-shelter-order-zvezda-june-5-2026.json",
     "thumbnail_src": "/thumbnails/science-nasa-iss-shelter-order-zvezda-june-5-2026.jpg"

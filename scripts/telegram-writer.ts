@@ -24,7 +24,7 @@ import * as path from 'path';
 import { execSync } from 'child_process';
 import { AUTHORS, KNOWN_AUTHOR_SLUGS } from '../lib/authors';
 import { SITE_CONFIG } from '../lib/site-config';
-import { evaluateArticle } from './lib/alfred-core';
+import { evaluateArticle } from '../lib/alfred-core';
 
 const STATIC_BASE = path.join(process.cwd(), 'content', 'static');
 const VALID_CATEGORIES = ['Science', 'Space', 'Earth', 'Tech', 'News', 'World'] as const;
@@ -166,6 +166,7 @@ function main() {
 
   const articleDoc = {
     slug,
+    url: canonicalUrl,
     type: articleType,
     category,
     title: payload.title.trim(),

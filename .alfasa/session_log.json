@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "date": "2026-12-09T04:10:44.190Z",
+    "slug": "science-p38-protein-oscillations-cellular-signaling-nature-2026",
+    "eeaScore": 92,
+    "eeaGrade": "A",
+    "gatePassed": true,
+    "skippedGate": false,
+    "warnings": 2
+  },
+  {
+    "date": "2026-12-09T04:10:53.858Z",
+    "slug": "science-p38-protein-oscillations-cellular-signaling-nature-2026",
+    "eeaScore": 92,
+    "eeaGrade": "A",
+    "gatePassed": true,
+    "skippedGate": false,
+    "warnings": 2
+  }
+]

@@ -37,83 +37,10 @@ import { createSSRClient } from '@/lib/supabase/ssr';
 import { createServiceClient } from '@/lib/supabase/server';
 import { upsertRegistryEntry } from '@/lib/registry-service';
 import { upsertRoute } from '@/lib/routing-service';
-import { KNOWN_AUTHOR_SLUGS } from '@/lib/authors';
+import { evaluateArticle } from '@/lib/alfred-core';
 import { commitFilesAtomically, BRAND_BRANCH } from '@/lib/github-commit';
 import type { ArticleFull } from '@/lib/types';
 import type { ContentEntry } from '@/lib/types';
-
-// ─── E-E-A-T gate (mirrors alfasa-sentinel.ts) ───────────────────────────────
-
-const AI_BOILERPLATE = [
-  'in conclusion',
-  'it is important to note',
-  'it is important to remember',
-  'furthermore, it is crucial',
-  "in today's fast-paced world",
-  'in the ever-evolving landscape',
-  'it is worth noting that',
-  'moreover, it should be noted',
-  'navigating the complex',
-  'delve into',
-  'in summary',
-];
-
-function runEeatGate(article: ArticleFull): string[] {
-  const errors: string[] = [];
-  const text = article.content_html ?? '';
-  const lower = text.toLowerCase();
-
-  // H1 — author must resolve to a registered entity in lib/authors.ts
-  if (!article.author_name || !article.author_slug) {
-    errors.push('Missing author_name or author_slug.');
-  }
-  if (!KNOWN_AUTHOR_SLUGS.includes(article.author_slug ?? '')) {
-    errors.push(`author_slug "${article.author_slug}" is not a registered author entity. Add them to lib/authors.ts first.`);
-  }
-
-  // H2 — ISO timestamp with timezone
-  const isoWithTz = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}/;
-  if (!isoWithTz.test(article.published_at ?? '')) {
-    errors.push('published_at must be ISO-8601 with timezone offset (e.g. 2026-05-26T14:00:00-05:00). Date-only values are banned.');
-  }
-
-  // H3 — word count ≥ 300
-  const words = text.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean);
-  if (words.length < 300) {
-    errors.push(`content_html has only ${words.length} words. Minimum is 300.`);
-  }
-
-  // H4 — no em/en dashes
-  if (/[—–]/.test(article.title ?? '') || /[—–]/.test(text)) {
-    errors.push('Em dash (—) or en dash (–) found. Replace with | or a comma.');
-  }
-
-  // H5 — metadata.description 130-155 chars
-  const desc = article.metadata?.description ?? '';
-  if (desc.length < 130 || desc.length > 155) {
-    errors.push(`metadata.description is ${desc.length} chars. Must be 130-155.`);
-  }
-
-  // H6 — canonical URL
-  const canonical = article.metadata?.alternates?.canonical ?? '';
-  if (!canonical.startsWith('https://')) {
-    errors.push('metadata.alternates.canonical is missing or not a full HTTPS URL.');
-  }
-
-  // H7 — at least one <h2>
-  if (!/<h2[\s>]/i.test(text)) {
-    errors.push('content_html has no <h2> tag. At least one is required.');
-  }
-
-  // H8 — no AI boilerplate
-  for (const phrase of AI_BOILERPLATE) {
-    if (lower.includes(phrase)) {
-      errors.push(`Banned AI phrase detected: "${phrase}"`);
-    }
-  }
-
-  return errors;
-}
 
 // ─── POST /api/cms/publish ────────────────────────────────────────────────────
 
@@ -200,8 +127,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Forbidden: not your brand' }, { status: 403 });
   }
 
-  // 4. E-E-A-T suggestions (non-blocking — warnings returned alongside the publish result)
-  const eeatWarnings = runEeatGate(article as ArticleFull);
+  // 4. Alfred / E-E-A-T suggestions (non-blocking — warnings returned alongside the publish result)
+  const alfredResult = evaluateArticle(article as ArticleFull);
+  const eeatWarnings = [...alfredResult.hardBlocks, ...alfredResult.warnings];
 
   // 5. Verify GitHub env vars
   const GITHUB_TOKEN  = process.env.GITHUB_TOKEN;

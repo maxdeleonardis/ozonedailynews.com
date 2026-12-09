@@ -10,20 +10,30 @@
         "videoId": "QdBZExpgErs",
         "title": "Grand Theft Auto VI | Official Trailer 1",
         "thumbnailSrc": "https://img.youtube.com/vi/QdBZExpgErs/maxresdefault.jpg",
-        "thumbnailAlt": "GTA 6 Official Trailer 1 — Rockstar Games",
+        "thumbnailAlt": "GTA 6 Official Trailer 1, Rockstar Games",
         "description": "December 5, 2023. Most-viewed gaming trailer in YouTube history at release.",
         "provider": "youtube",
-        "tags": ["official", "trailer", "reveal", "2023"]
+        "tags": [
+          "official",
+          "trailer",
+          "reveal",
+          "2023"
+        ]
       },
       {
         "id": "gta6-trailer-2",
         "videoId": "LoMWLfOPiJg",
         "title": "Grand Theft Auto VI | Official Trailer 2",
         "thumbnailSrc": "https://img.youtube.com/vi/LoMWLfOPiJg/maxresdefault.jpg",
-        "thumbnailAlt": "GTA 6 Official Trailer 2 — Jason and Lucia, Vice City",
-        "description": "May 2025. Characters named — Jason Duval and Lucia Caminos. Vice City and state of Leonida confirmed.",
+        "thumbnailAlt": "GTA 6 Official Trailer 2, Jason and Lucia, Vice City",
+        "description": "May 2025. Characters named, Jason Duval and Lucia Caminos. Vice City and state of Leonida confirmed.",
         "provider": "youtube",
-        "tags": ["official", "trailer", "characters", "2025"]
+        "tags": [
+          "official",
+          "trailer",
+          "characters",
+          "2025"
+        ]
       }
     ]
   },
@@ -40,7 +50,12 @@
         "thumbnailAlt": "Fortnite Chapter 6 Season 1 official launch trailer",
         "description": "Chapter 6 Season 1 launch trailer featuring the Japan-inspired Shogunate map.",
         "provider": "youtube",
-        "tags": ["official", "trailer", "chapter-6", "season-1"]
+        "tags": [
+          "official",
+          "trailer",
+          "chapter-6",
+          "season-1"
+        ]
       }
     ]
   },
@@ -57,7 +72,12 @@
         "thumbnailAlt": "Nintendo Switch 2 official reveal trailer",
         "description": "January 2025. First official look at Nintendo Switch 2 hardware and new Joy-Con design.",
         "provider": "youtube",
-        "tags": ["official", "reveal", "hardware", "2025"]
+        "tags": [
+          "official",
+          "reveal",
+          "hardware",
+          "2025"
+        ]
       },
       {
         "id": "switch2-direct",
@@ -67,7 +87,12 @@
         "thumbnailAlt": "Nintendo Switch 2 Direct April 2025 full game lineup",
         "description": "April 2025 Direct. Full game lineup, GameChat, and June 5, 2025 launch date confirmed.",
         "provider": "youtube",
-        "tags": ["direct", "games", "lineup", "2025"]
+        "tags": [
+          "direct",
+          "games",
+          "lineup",
+          "2025"
+        ]
       }
     ]
   },
@@ -84,7 +109,12 @@
         "thumbnailAlt": "Battlefield 6 official 2026 roadmap trailer",
         "description": "Official 2026 roadmap trailer confirming Seasons 3, 4, and 5, naval warfare, and back-to-roots direction.",
         "provider": "youtube",
-        "tags": ["official", "roadmap", "trailer", "2026"]
+        "tags": [
+          "official",
+          "roadmap",
+          "trailer",
+          "2026"
+        ]
       }
     ]
   },
@@ -101,7 +131,12 @@
         "thumbnailAlt": "OpenAI o3 official reveal video",
         "description": "OpenAI reveals o3, their most capable reasoning model.",
         "provider": "youtube",
-        "tags": ["official", "o3", "reasoning", "reveal"]
+        "tags": [
+          "official",
+          "o3",
+          "reasoning",
+          "reveal"
+        ]
       }
     ]
   },
@@ -118,7 +153,12 @@
         "thumbnailAlt": "Rocket League Season 1 2026 official trailer",
         "description": "Rocket League Season 1 2026 cinematic trailer.",
         "provider": "youtube",
-        "tags": ["official", "season", "trailer", "2026"]
+        "tags": [
+          "official",
+          "season",
+          "trailer",
+          "2026"
+        ]
       }
     ]
   }

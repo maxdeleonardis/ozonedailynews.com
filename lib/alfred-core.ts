@@ -1,17 +1,18 @@
 /**
- * scripts/lib/alfred-core.ts
+ * lib/alfred-core.ts
  *
  * Shared Alfanso / Alfasa / Alfred SEO Automated System validation engine:
  * OStandard, E-E-A-T, GEO, placeholder, and unbiased fact-based science checks.
  *
  * Used by:
- *   - scripts/alfred-gate.ts     (CLI publish gate)
- *   - scripts/telegram-writer.ts (Telegram writer JSON intake + gate)
+ *   - app/api/cms/publish/route.ts (CMS GitHub publish gate)
+ *   - scripts/alfred-gate.ts       (CLI publish gate)
+ *   - scripts/telegram-writer.ts   (Telegram writer JSON intake + gate)
  *
  * Single source of truth for authors: imports KNOWN_AUTHOR_SLUGS from lib/authors.ts.
  */
 
-import { KNOWN_AUTHOR_SLUGS } from '../../lib/authors';
+import { KNOWN_AUTHOR_SLUGS } from './authors';
 
 export const AI_BOILERPLATE = [
   'delve into',

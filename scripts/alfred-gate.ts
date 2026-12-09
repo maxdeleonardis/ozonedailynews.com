@@ -8,7 +8,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import { evaluateArticle } from './lib/alfred-core';
+import { evaluateArticle } from '../lib/alfred-core';
 
 // ─── Arg parsing ─────────────────────────────────────────────────────────────
 

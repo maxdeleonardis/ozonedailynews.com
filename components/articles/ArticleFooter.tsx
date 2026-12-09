@@ -22,6 +22,7 @@ import Link from 'next/link';
 import ReactionBar from '@/components/engagement/ReactionBar';
 import DiscordComments from '@/components/engagement/discord-comments';
 import FooterAuthorBroadcast from '@/components/authors/FooterAuthorBroadcast';
+import { BeehiivSignup } from '@/components/newsletter/BeehiivSignup';
 
 export interface ArticleFooterAuthor {
   name: string;
@@ -171,10 +172,13 @@ export default function ArticleFooter({
         category={category}
       />
 
-      {/* 3. Discord Comments */}
+      {/* 3. Inline Newsletter Signup */}
+      <BeehiivSignup variant="inline" />
+
+      {/* 4. Discord Comments */}
       <DiscordComments slug={slug} articleTitle={title} />
 
-      {/* 4. Author Card */}
+      {/* 5. Author Card */}
       {author && <AuthorCard author={author} />}
     </>
   );

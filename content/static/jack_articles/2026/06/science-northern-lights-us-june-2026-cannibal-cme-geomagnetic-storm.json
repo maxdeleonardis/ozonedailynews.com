@@ -122,27 +122,27 @@
   ],
   "timeline": [
     {
-      "date": "Wednesday, June 3 — Early Morning",
+      "date": "Wednesday, June 3, Early Morning",
       "description": "X1.0-class solar flare erupts from an active sunspot region, launching the first fast-moving CME toward Earth.",
       "highlight": false
     },
     {
-      "date": "Wednesday, June 3 — Afternoon",
+      "date": "Wednesday, June 3, Afternoon",
       "description": "Two additional significant flares erupt from the same region in rapid succession, each producing a CME.",
       "highlight": false
     },
     {
-      "date": "Thursday, June 4 — Afternoon",
+      "date": "Thursday, June 4, Afternoon",
       "description": "NOAA issues G3 to G4 geomagnetic storm warning. Space weather models confirm cannibal CME formation in transit.",
       "highlight": true
     },
     {
-      "date": "June 4 — 8:00 PM to 11:00 PM EDT",
+      "date": "June 4, 8:00 PM to 11:00 PM EDT",
       "description": "Primary storm peak window. Aurora Borealis expected across mid-latitude US states under clear skies.",
       "highlight": true
     },
     {
-      "date": "June 5 — Early Morning",
+      "date": "June 5, Early Morning",
       "description": "Secondary intensification possible as trailing CME energy continues to interact with Earth's magnetosphere.",
       "highlight": false
     }

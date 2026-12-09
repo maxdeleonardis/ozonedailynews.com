@@ -14,6 +14,7 @@
 
 import fs from 'fs';
 import path from 'path';
+import { KNOWN_AUTHOR_SLUGS as AUTHOR_SLUG_LIST } from '../lib/authors';
 
 const START = Date.now();
 const CWD = process.cwd();
@@ -278,10 +279,7 @@ const BANNED_PHRASES = [
   'In summary', 'delve into', 'Delve deeper',
 ];
 
-const KNOWN_AUTHOR_SLUGS = new Set([
-  'max-deleonardis', 'simon-minter', 'ozonedailynews-editorial-team',
-  'kaustubh-madiraju', 'josh-donnelly',
-]);
+const KNOWN_AUTHOR_SLUGS = new Set(AUTHOR_SLUG_LIST);
 
 const BANNED_EM_DASH = /[—–]/;
 

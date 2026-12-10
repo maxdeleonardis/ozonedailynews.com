@@ -83,13 +83,14 @@ The CMS (`/admin`) is fully brand-aware. The header, canonical URL auto-fill, Sa
 
 ### Writing a New Article
 
-1. Drop JSON into the correct `content/static/` store:
+1. Drop JSON into the correct `content/static/` store (or run `npm run writer -- --input <file.json>`):
    - `jack_articles/` — long-form (JackArticleDB renderer)
    - `articles/` — standard news (NewsArticleDB renderer)
    - `wiki_articles/` — glossary/reference
    - `creator_articles/` — creator profiles
    - `article_pages/` — evergreen guides
-2. Run `npm run publish` — syncs registry, upserts to Supabase (CMS visibility), mints thumbnail, commits + pushes
+2. **Mint the thumbnail at the time of writing** (`npm run mint:thumbnails -- --slug <slug>`), not when publishing.
+3. Run `npm run publish` — syncs registry, upserts to Supabase (CMS visibility), commits + pushes
 
 ### Alternatively — Write via CMS
 
@@ -205,6 +206,7 @@ This persists across reboots. If it ever reverts (DHCP overwrite), run again.
 
 ## Satori Thumbnail API
 
+- **When to mint:** Mint thumbnails **at the time of writing** (immediately after creating the article JSON), not when publishing.
 - **Endpoint:** `POST https://satori-neon.vercel.app/api/v1/fetch-article`
 - **Body:** `{ "url": "https://www.ozonedailynews.com/category/slug" }`
 - **Returns:** `{ title, subtitle, imageUrl, slug, brandSlug }`

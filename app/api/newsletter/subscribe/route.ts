@@ -13,13 +13,19 @@ export async function POST(req: NextRequest) {
   let firstName = '';
   let lastName = '';
   let company = '';
+  let sourceSlug = '';
+  let sourceCategory = '';
+  let isEnrichment = false;
 
   try {
     const body = await req.json();
-    email     = (body.email ?? '').toString().trim().toLowerCase();
-    firstName = (body.firstName ?? body.first_name ?? '').toString().trim().slice(0, 80);
-    lastName  = (body.lastName ?? body.last_name ?? '').toString().trim().slice(0, 80);
-    company   = (body.company ?? '').toString().trim().slice(0, 120);
+    email          = (body.email ?? '').toString().trim().toLowerCase();
+    firstName      = (body.firstName ?? body.first_name ?? '').toString().trim().slice(0, 80);
+    lastName       = (body.lastName ?? body.last_name ?? '').toString().trim().slice(0, 80);
+    company        = (body.company ?? '').toString().trim().slice(0, 120);
+    sourceSlug     = (body.sourceSlug ?? '').toString().trim().slice(0, 160);
+    sourceCategory = (body.sourceCategory ?? '').toString().trim().slice(0, 60);
+    isEnrichment   = Boolean(body.isEnrichment);
   } catch {
     return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 });
   }
@@ -29,13 +35,17 @@ export async function POST(req: NextRequest) {
   }
 
   const referer = req.headers.get('referer') ?? '';
-  const utmSource   = 'ozonedailynews.com';
-  const utmMedium   = referer.includes('/newsletter')
-    ? 'newsletter_page'
-    : referer.includes('/account')
-      ? 'account_page'
-      : 'footer';
-  const utmCampaign = 'ozone_dispatch_signup';
+  const utmSource = 'ozonedailynews.com';
+  const utmMedium = sourceSlug
+    ? `article:${sourceSlug}`
+    : referer.includes('/newsletter')
+      ? 'newsletter_page'
+      : referer.includes('/account')
+        ? 'account_page'
+        : 'footer';
+  const utmCampaign = sourceCategory
+    ? `ozone_dispatch_${sourceCategory.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`
+    : 'ozone_dispatch_signup';
 
   const customFields: Array<{ name: string; value: string }> = [];
   if (firstName) customFields.push({ name: 'First Name', value: firstName });
@@ -57,7 +67,7 @@ export async function POST(req: NextRequest) {
           utm_medium:          utmMedium,
           utm_campaign:        utmCampaign,
           reactivate_existing: true,
-          send_welcome_email:  true,
+          send_welcome_email:  !isEnrichment,
           ...(customFields.length > 0 && { custom_fields: customFields }),
         }),
       }

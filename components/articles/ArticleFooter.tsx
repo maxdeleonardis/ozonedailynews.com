@@ -173,7 +173,7 @@ export default function ArticleFooter({
       />
 
       {/* 3. Inline Newsletter Signup */}
-      <BeehiivSignup variant="inline" />
+      <BeehiivSignup variant="inline" category={category} slug={slug} />
 
       {/* 4. Discord Comments */}
       <DiscordComments slug={slug} articleTitle={title} />

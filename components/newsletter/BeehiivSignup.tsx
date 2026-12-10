@@ -10,6 +10,10 @@ interface BeehiivSignupProps {
   heading?: string;
   /** Override the default subtext */
   subtext?: string;
+  /** Article category for topic-aware inline CTA */
+  category?: string;
+  /** Article slug for per-article attribution */
+  slug?: string;
 }
 
 const DEFAULTS: Record<Variant, { heading: string; subtext: string }> = {
@@ -28,21 +32,49 @@ const DEFAULTS: Record<Variant, { heading: string; subtext: string }> = {
   },
 };
 
+const CATEGORY_COPY: Record<string, { heading: string; subtext: string }> = {
+  space: {
+    heading: 'Get weekly space mission & astronomy briefings.',
+    subtext: 'Track asteroid sample returns, deep-space telescopes, and skywatching peaks every Friday.',
+  },
+  science: {
+    heading: 'Get peer-reviewed science & research briefings.',
+    subtext: 'The Ozone Dispatch distills major journal breakthroughs every Friday. Free, no noise.',
+  },
+  earth: {
+    heading: 'Follow Earth science & climate data.',
+    subtext: 'Atmospheric monitoring, ecosystems, and planetary measurements delivered every Friday.',
+  },
+  climate: {
+    heading: 'Follow Earth science & climate data.',
+    subtext: 'Atmospheric monitoring, ecosystems, and planetary measurements delivered every Friday.',
+  },
+  health: {
+    heading: 'Get evidence-based biomedical & health reporting.',
+    subtext: 'Cell biology, clinical research, and public health findings every Friday.',
+  },
+};
+
 export function BeehiivSignup({
   variant = 'footer',
   heading,
   subtext,
+  category,
+  slug,
 }: BeehiivSignupProps) {
   const inputId                     = useId();
   const [email, setEmail]           = useState('');
+  const [subscribedEmail, setSubscribedEmail] = useState('');
   const [firstName, setFirstName]   = useState('');
   const [lastName, setLastName]     = useState('');
   const [company, setCompany]       = useState('');
-  const [status, setStatus]         = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [status, setStatus]         = useState<'idle' | 'loading' | 'enrich' | 'enriching' | 'success' | 'error'>('idle');
   const [message, setMessage]       = useState('');
 
-  const h = heading ?? DEFAULTS[variant].heading;
-  const s = subtext  ?? DEFAULTS[variant].subtext;
+  const catKey = category?.trim().toLowerCase() ?? '';
+  const topicCopy = variant === 'inline' && catKey ? CATEGORY_COPY[catKey] : undefined;
+  const h = heading ?? topicCopy?.heading ?? DEFAULTS[variant].heading;
+  const s = subtext ?? topicCopy?.subtext ?? DEFAULTS[variant].subtext;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -55,18 +87,31 @@ export function BeehiivSignup({
       const res = await fetch('/api/newsletter/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, firstName, lastName, company }),
+        body: JSON.stringify({
+          email,
+          ...(variant === 'page' ? { firstName, lastName, company } : {}),
+          ...(slug ? { sourceSlug: slug } : {}),
+          ...(category ? { sourceCategory: category } : {}),
+        }),
       });
 
       const data: { success?: boolean; error?: string } = await res.json();
 
       if (res.ok && data.success) {
-        setStatus('success');
-        setMessage("You're subscribed. Check your inbox for a confirmation.");
-        setEmail('');
-        setFirstName('');
-        setLastName('');
-        setCompany('');
+        if (variant === 'page') {
+          setStatus('success');
+          setMessage("You're subscribed. Check your inbox for a confirmation.");
+          setEmail('');
+          setFirstName('');
+          setLastName('');
+          setCompany('');
+        } else {
+          // 2-step progressive capture: email is already saved; invite optional enrichment
+          setSubscribedEmail(email.trim().toLowerCase());
+          setStatus('enrich');
+          setMessage("You're subscribed. Want to personalize your Dispatch? (Optional)");
+          setEmail('');
+        }
       } else {
         setStatus('error');
         setMessage(data.error ?? 'Something went wrong. Please try again.');
@@ -74,6 +119,47 @@ export function BeehiivSignup({
     } catch {
       setStatus('error');
       setMessage('Network error. Please try again.');
+    }
+  }
+
+  async function handleEnrich(e: React.FormEvent) {
+    e.preventDefault();
+    if (!subscribedEmail || status === 'enriching') return;
+    if (!firstName.trim() && !lastName.trim() && !company.trim()) {
+      setStatus('success');
+      setMessage("You're all set. Check your inbox for a confirmation.");
+      return;
+    }
+
+    setStatus('enriching');
+    try {
+      const res = await fetch('/api/newsletter/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: subscribedEmail,
+          firstName,
+          lastName,
+          company,
+          isEnrichment: true,
+          ...(slug ? { sourceSlug: slug } : {}),
+          ...(category ? { sourceCategory: category } : {}),
+        }),
+      });
+
+      if (res.ok) {
+        setStatus('success');
+        setMessage('Profile saved. Welcome to The Ozone Dispatch.');
+        setFirstName('');
+        setLastName('');
+        setCompany('');
+      } else {
+        setStatus('success');
+        setMessage("You're subscribed. Check your inbox for a confirmation.");
+      }
+    } catch {
+      setStatus('success');
+      setMessage("You're subscribed. Check your inbox for a confirmation.");
     }
   }
 
@@ -94,10 +180,9 @@ export function BeehiivSignup({
                 <input
                   id={`${inputId}-first`}
                   type="text"
-                  required
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
-                  placeholder="First name"
+                  placeholder="First name (optional)"
                   className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                 />
               </div>
@@ -106,10 +191,9 @@ export function BeehiivSignup({
                 <input
                   id={`${inputId}-last`}
                   type="text"
-                  required
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
-                  placeholder="Last name"
+                  placeholder="Last name (optional)"
                   className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                 />
               </div>
@@ -160,14 +244,14 @@ export function BeehiivSignup({
         <p className="mt-0.5 text-sm text-blue-700">{s}</p>
         {status === 'success' ? (
           <p className="mt-3 text-sm font-medium text-green-700">{message}</p>
-        ) : (
-          <form onSubmit={handleSubmit} className="mt-3 space-y-2">
+        ) : status === 'enrich' || status === 'enriching' ? (
+          <form onSubmit={handleEnrich} className="mt-3 space-y-2">
+            <p className="text-xs font-medium text-green-700">{message}</p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <label htmlFor={`${inputId}-first`} className="sr-only">First name</label>
               <input
                 id={`${inputId}-first`}
                 type="text"
-                required
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
                 placeholder="First name"
@@ -177,7 +261,6 @@ export function BeehiivSignup({
               <input
                 id={`${inputId}-last`}
                 type="text"
-                required
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
                 placeholder="Last name"
@@ -189,29 +272,49 @@ export function BeehiivSignup({
                 type="text"
                 value={company}
                 onChange={(e) => setCompany(e.target.value)}
-                placeholder="Company (optional)"
+                placeholder="Company / Institution"
                 className="rounded-lg border border-blue-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 min-w-0"
               />
             </div>
-            <div className="flex gap-2">
-              <label htmlFor={inputId} className="sr-only">Email address</label>
-              <input
-                id={inputId}
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="your@email.com"
-                className="flex-1 rounded-lg border border-blue-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 min-w-0"
-              />
+            <div className="flex items-center gap-3">
               <button
                 type="submit"
-                disabled={status === 'loading'}
-                className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60 transition-colors whitespace-nowrap"
+                disabled={status === 'enriching'}
+                className="rounded-lg bg-blue-700 px-4 py-1.5 text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-60 transition-colors"
               >
-                {status === 'loading' ? '...' : 'Subscribe'}
+                {status === 'enriching' ? 'Saving...' : 'Save details'}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setStatus('success');
+                  setMessage("You're subscribed. Check your inbox for a confirmation.");
+                }}
+                className="text-xs text-blue-700 hover:underline"
+              >
+                Skip
               </button>
             </div>
+          </form>
+        ) : (
+          <form onSubmit={handleSubmit} className="mt-3 flex gap-2">
+            <label htmlFor={inputId} className="sr-only">Email address</label>
+            <input
+              id={inputId}
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="your@email.com"
+              className="flex-1 rounded-lg border border-blue-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 min-w-0"
+            />
+            <button
+              type="submit"
+              disabled={status === 'loading'}
+              className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60 transition-colors whitespace-nowrap"
+            >
+              {status === 'loading' ? '...' : 'Subscribe Free'}
+            </button>
           </form>
         )}
         {status === 'error' && (
@@ -228,14 +331,14 @@ export function BeehiivSignup({
       <p className="mt-0.5 text-xs text-slate-400">{s}</p>
       {status === 'success' ? (
         <p className="mt-3 text-xs font-medium text-green-400">{message}</p>
-      ) : (
-        <form onSubmit={handleSubmit} className="mt-3 space-y-2">
+      ) : status === 'enrich' || status === 'enriching' ? (
+        <form onSubmit={handleEnrich} className="mt-3 space-y-2">
+          <p className="text-xs font-medium text-green-400">{message}</p>
           <div className="grid grid-cols-2 gap-2">
             <label htmlFor={`${inputId}-first`} className="sr-only">First name</label>
             <input
               id={`${inputId}-first`}
               type="text"
-              required
               value={firstName}
               onChange={(e) => setFirstName(e.target.value)}
               placeholder="First name"
@@ -245,7 +348,6 @@ export function BeehiivSignup({
             <input
               id={`${inputId}-last`}
               type="text"
-              required
               value={lastName}
               onChange={(e) => setLastName(e.target.value)}
               placeholder="Last name"
@@ -258,28 +360,48 @@ export function BeehiivSignup({
             type="text"
             value={company}
             onChange={(e) => setCompany(e.target.value)}
-            placeholder="Company / Institution (optional)"
+            placeholder="Company / Institution"
             className="w-full rounded-lg border border-slate-600 bg-slate-800 px-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-400 min-w-0"
           />
-          <div className="flex gap-2">
-            <label htmlFor={inputId} className="sr-only">Email address</label>
-            <input
-              id={inputId}
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="your@email.com"
-              className="flex-1 rounded-lg border border-slate-600 bg-slate-800 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-400 min-w-0"
-            />
+          <div className="flex items-center gap-3">
             <button
               type="submit"
-              disabled={status === 'loading'}
-              className="rounded-lg bg-white px-3 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-100 disabled:opacity-60 transition-colors whitespace-nowrap"
+              disabled={status === 'enriching'}
+              className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 hover:bg-slate-100 disabled:opacity-60 transition-colors"
             >
-              {status === 'loading' ? '...' : 'Join'}
+              {status === 'enriching' ? 'Saving...' : 'Save details'}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setStatus('success');
+                setMessage("You're subscribed. Check your inbox for a confirmation.");
+              }}
+              className="text-xs text-slate-400 hover:text-white"
+            >
+              Skip
             </button>
           </div>
+        </form>
+      ) : (
+        <form onSubmit={handleSubmit} className="mt-3 flex gap-2">
+          <label htmlFor={inputId} className="sr-only">Email address</label>
+          <input
+            id={inputId}
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="your@email.com"
+            className="flex-1 rounded-lg border border-slate-600 bg-slate-800 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-400 min-w-0"
+          />
+          <button
+            type="submit"
+            disabled={status === 'loading'}
+            className="rounded-lg bg-white px-3 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-100 disabled:opacity-60 transition-colors whitespace-nowrap"
+          >
+            {status === 'loading' ? '...' : 'Join'}
+          </button>
         </form>
       )}
       {status === 'error' && (

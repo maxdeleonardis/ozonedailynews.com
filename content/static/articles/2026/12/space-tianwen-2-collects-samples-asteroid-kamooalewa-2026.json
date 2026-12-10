@@ -96,7 +96,16 @@
     },
     "openGraph": {
       "title": "Tianwen-2 Asteroid Sample | Kamo'oalewa Touchdown 2026",
-      "description": "China's Tianwen-2 spacecraft touched down on asteroid 469219 Kamo'oalewa on December 5, 2026, collecting surface samples for Earth return in late 2027."
+      "description": "China's Tianwen-2 spacecraft touched down on asteroid 469219 Kamo'oalewa on December 5, 2026, collecting surface samples for Earth return in late 2027.",
+      "images": [
+        {
+          "url": "https://www.ozonedailynews.com/api/og?slug=space-tianwen-2-collects-samples-asteroid-kamooalewa-2026",
+          "width": 1200,
+          "height": 630
+        }
+      ]
     }
-  }
+  },
+  "thumbnail_src": "https://www.ozonedailynews.com/api/og?slug=space-tianwen-2-collects-samples-asteroid-kamooalewa-2026",
+  "thumbnail_alt": "China's Tianwen-2 Probe Collects Samples From Asteroid Kamo'oalewa"
 }

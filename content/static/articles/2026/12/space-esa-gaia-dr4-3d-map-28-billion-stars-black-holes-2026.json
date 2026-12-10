@@ -96,7 +96,16 @@
     },
     "openGraph": {
       "title": "Gaia Data Release 4 | 2.8 Billion Stars and Black Holes",
-      "description": "ESA's Gaia Data Release 4 charts 2.8 billion celestial objects, thousands of candidate exoplanets, and 23 dormant black holes in a 3D Milky Way map."
+      "description": "ESA's Gaia Data Release 4 charts 2.8 billion celestial objects, thousands of candidate exoplanets, and 23 dormant black holes in a 3D Milky Way map.",
+      "images": [
+        {
+          "url": "https://www.ozonedailynews.com/api/og?slug=space-esa-gaia-dr4-3d-map-28-billion-stars-black-holes-2026",
+          "width": 1200,
+          "height": 630
+        }
+      ]
     }
-  }
+  },
+  "thumbnail_src": "https://www.ozonedailynews.com/api/og?slug=space-esa-gaia-dr4-3d-map-28-billion-stars-black-holes-2026",
+  "thumbnail_alt": "ESA's Gaia Releases 3D Map of 2.8 Billion Stars and 23 Black Holes"
 }

@@ -16,5 +16,95 @@
     "gatePassed": true,
     "skippedGate": false,
     "warnings": 2
+  },
+  {
+    "date": "2026-12-10T08:10:16.741Z",
+    "slug": "earth-noaa-november-2026-global-temperature-departure-record",
+    "eeaScore": 96,
+    "eeaGrade": "A",
+    "gatePassed": true,
+    "skippedGate": false,
+    "warnings": 1
+  },
+  {
+    "date": "2026-12-10T08:10:17.045Z",
+    "slug": "science-aap-early-measles-dose-0-infant-domestic-travel-2026",
+    "eeaScore": 96,
+    "eeaGrade": "A",
+    "gatePassed": true,
+    "skippedGate": false,
+    "warnings": 1
+  },
+  {
+    "date": "2026-12-10T08:10:17.385Z",
+    "slug": "science-p38-protein-oscillations-cellular-signaling-nature-2026",
+    "eeaScore": 100,
+    "eeaGrade": "A",
+    "gatePassed": true,
+    "skippedGate": false,
+    "warnings": 1
+  },
+  {
+    "date": "2026-12-10T08:10:17.673Z",
+    "slug": "space-esa-gaia-dr4-3d-map-28-billion-stars-black-holes-2026",
+    "eeaScore": 96,
+    "eeaGrade": "A",
+    "gatePassed": true,
+    "skippedGate": false,
+    "warnings": 1
+  },
+  {
+    "date": "2026-12-10T08:10:17.962Z",
+    "slug": "space-geminid-meteor-shower-peak-december-2026",
+    "eeaScore": 96,
+    "eeaGrade": "A",
+    "gatePassed": true,
+    "skippedGate": false,
+    "warnings": 1
+  },
+  {
+    "date": "2026-12-10T08:10:18.264Z",
+    "slug": "space-nasa-italy-lunar-habitat-mph-module-2026",
+    "eeaScore": 100,
+    "eeaGrade": "A",
+    "gatePassed": true,
+    "skippedGate": false,
+    "warnings": 1
+  },
+  {
+    "date": "2026-12-10T08:10:18.572Z",
+    "slug": "space-nasa-nancy-grace-roman-space-telescope-first-images-2026",
+    "eeaScore": 100,
+    "eeaGrade": "A",
+    "gatePassed": true,
+    "skippedGate": false,
+    "warnings": 1
+  },
+  {
+    "date": "2026-12-10T08:10:18.869Z",
+    "slug": "space-tianwen-2-collects-samples-asteroid-kamooalewa-2026",
+    "eeaScore": 100,
+    "eeaGrade": "A",
+    "gatePassed": true,
+    "skippedGate": false,
+    "warnings": 1
+  },
+  {
+    "date": "2026-12-10T08:10:19.153Z",
+    "slug": "tech-apollo-marc-rowan-nvidia-ai-infrastructure-risk-2026",
+    "eeaScore": 100,
+    "eeaGrade": "A",
+    "gatePassed": true,
+    "skippedGate": false,
+    "warnings": 2
+  },
+  {
+    "date": "2026-12-10T08:10:19.455Z",
+    "slug": "tech-citadel-securities-ramp-ai-jevons-paradox-study-2026",
+    "eeaScore": 100,
+    "eeaGrade": "A",
+    "gatePassed": true,
+    "skippedGate": false,
+    "warnings": 2
   }
 ]

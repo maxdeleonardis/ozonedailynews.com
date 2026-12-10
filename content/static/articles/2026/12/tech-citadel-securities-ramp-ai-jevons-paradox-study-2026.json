@@ -1,0 +1,106 @@
+{
+  "slug": "tech-citadel-securities-ramp-ai-jevons-paradox-study-2026",
+  "url": "https://www.ozonedailynews.com/tech-citadel-securities-ramp-ai-jevons-paradox-study-2026",
+  "type": "news",
+  "category": "Tech",
+  "title": "Citadel Securities Says Plunging Token Prices Stall AI Revenue",
+  "subtitle": "A December 9, 2026 study by Citadel Securities and Ramp shows a 47% drop in AI token prices since late July has offset an 89% usage surge, leaving corporate AI spend nearly flat.",
+  "author_name": "Kaustubh Madiraju",
+  "author_slug": "kaustubh-madiraju",
+  "author_role": "Contributing Reporter",
+  "published_at": "2026-12-11T09:00:00-06:00",
+  "publish_at": "2026-12-11T09:00:00-06:00",
+  "display_date": "December 11, 2026",
+  "tags": [
+    "Citadel Securities",
+    "Ramp",
+    "Jevons Paradox",
+    "AI Token Pricing",
+    "Enterprise AI",
+    "OpenAI",
+    "Anthropic",
+    "December 2026"
+  ],
+  "keywords": [
+    "Citadel Securities Ramp AI Jevons paradox study",
+    "AI token price drop 47 percent consumption 89 percent",
+    "Frank Flight Citadel Securities macro strategy AI",
+    "enterprise AI multi-vendor switching OpenAI Anthropic"
+  ],
+  "content_html": "<div class=\"direct-answer\"><p><strong>Quick Answer:</strong> A joint study by Citadel Securities and corporate spend platform Ramp released on December 9, 2026 found that while enterprise AI token consumption jumped 89% since late July 2026, average token prices fell 47% over the same period, keeping aggregate corporate AI spending largely flat (+0.6% month-over-month in November) and challenging the Jevons paradox thesis for model developers.</p></div>\n\n<div class=\"key-takeaways\"><p><strong>Key Takeaways</strong></p><ul><li><strong>Token Consumption vs. Price:</strong> Enterprise API and model token usage rose +89% from late July to December 2026, while average unit token prices fell -47%.</li><li><strong>Flat Aggregate Spend:</strong> Combined corporate AI spending edged up only +0.6% month-over-month in November 2026 across providers.</li><li><strong>Low Switching Costs:</strong> Within one year of adoption, 69% of businesses use multiple AI providers and roughly 8% switch their primary provider each month.</li><li><strong>Infrastructure Strategy:</strong> Citadel Securities strategist Frank Flight advises favoring \"airports over airlines,\" backing cloud and compute infrastructure over model labs.</li></ul></div>\n\n<p><strong>NEW YORK:</strong> For the past two years, Wall Street's most dependable justification for hundreds of billions of dollars in artificial intelligence capital expenditure has rested on a 19th-century economic theory: the Jevons paradox. Investors argued that as frontier models became cheaper and more efficient, enterprises would consume so much more compute that overall spending on AI software would expand indefinitely. However, empirical corporate spending data suggests that thesis is hitting a wall.</p>\n\n<p>According to a joint study by market maker Citadel Securities and corporate spend management platform Ramp released on Wednesday, December 9, 2026, surging enterprise AI usage is failing to lift overall corporate outlays. Analyzing real-world business transactions, researchers found that while AI token consumption jumped 89% since late July 2026, the average price paid per token plunged 47% over the exact same window, leaving aggregate corporate AI token spending virtually flat, as reported by <a href=\"https://techcrunch.com/2026/12/09/ais-jevons-paradox-may-be-losing-steam/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline\">TechCrunch</a>. Readers can follow related <a href=\"/tech\" class=\"text-blue-600 hover:text-blue-800 underline\">Technology coverage</a>, <a href=\"/tech/nvidia\" class=\"text-blue-600 hover:text-blue-800 underline\">AI compute infrastructure</a>, and <a href=\"/news\" class=\"text-blue-600 hover:text-blue-800 underline\">market news</a> by <a href=\"/authors/kaustubh-madiraju\" class=\"text-blue-600 hover:text-blue-800 underline\">Kaustubh Madiraju</a>.</p>\n\n<h2>Why the Jevons Paradox Is Losing Momentum</h2>\n\n<p>Named after English economist William Stanley Jevons, who observed in 1865 that more fuel-efficient steam engines actually increased total coal consumption, the Jevons paradox became a rallying cry for AI bulls following the release of low-cost open-weight models like DeepSeek. Presenting the findings on Wednesday, Citadel Securities Head of Macro Strategy Frank Flight noted that the question of whether falling unit costs can sustain top-line revenue growth has moved to \"the center of market concern.\"</p>\n\n<p>\"The evidence is consequently more consistent with intensifying competition and improving affordability than with a wholesale withdrawal of demand,\" Flight explained, as quoted by <a href=\"https://emergent.sh/news/citadel-ai-price-drop-weakens-jevons-paradox\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline\">Emergent News</a>. \"Consumption is expanding, even as providers capture less incremental revenue from it.\"</p>\n\n<div class=\"citation-block\"><p><strong>Empirical Spend Data:</strong> Ramp and Citadel Securities found that between late July and December 2026, a 47% decline in unit token prices neutralized an 89% surge in token volume, resulting in flat aggregate enterprise bills (<a href=\"https://superpowerdaily.com/posts/ramp-and-citadel-research-shows-ai-token-usage-rose-89-while-spending-stayed-flat\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline\">Superpower Daily, December 9, 2026</a>).</p></div>\n\n<h2>Maturing Adoption, Zero Loyalty, and Extreme Concentration</h2>\n\n<p>Beyond unit-price deflation, the Ramp dataset, analyzed alongside Ramp economist Ara Kharazian, exposed three structural headwinds squeezing the pricing power of frontier model developers:</p>\n\n<ul><li><strong>Maturing Spending Curves:</strong> While roughly 57% of U.S. businesses now pay for AI tools, new adoption is decelerating. A typical enterprise increases its monthly AI spending by roughly 23.6% to 25% during its first year of adoption, but expansion slows sharply to roughly 6.8% to 7% per month by month 18.</li><li><strong>Low Switching Costs:</strong> Within a year of adopting AI, 69% of businesses purchase services from multiple model providers simultaneously, and roughly 8% switch their primary provider every month. In November 2026 alone, Ramp tracked a 6.2% decline in corporate spending on OpenAI alongside a 5.5% gain for Anthropic, while combined spending across all providers edged up just 0.6%.</li><li><strong>Hyper-Concentrated Revenue:</strong> The top 1% of business customers generate 80% of corporate spending on OpenAI and Anthropic, a dynamic the study flagged as unusually concentrated. Meanwhile, open-source models account for just 1% of direct corporate API bills, excluding self-hosted deployments, yet still act as a strict price ceiling across the market.</li></ul>\n\n<h2>Market Strategy: Backing \"Airports Over Airlines\"</h2>\n\n<table><thead><tr><th>Market Segment</th><th>Citadel Securities Assessment</th><th>Primary Economic Mechanism</th></tr></thead><tbody><tr><td>Foundation Model Developers</td><td>Margin compression and intense price wars</td><td>Easy customer switching (8% per month) and commoditized token pricing</td></tr><tr><td>Cloud &amp; Compute Infrastructure</td><td>Stronger structural positioning</td><td>Captures rising physical compute volume (+89% usage) regardless of model winner</td></tr><tr><td>Broad AI Equity Basket</td><td>Neutral stance (upgraded from bearish)</td><td>Recent market pullbacks reflect risks, but bullish re-rating requires spend acceleration</td></tr></tbody></table>\n\n<p>To navigate this divergence between booming usage and flat software bills, Flight advised investors to favor \"airports over airlines.\" Just as airports collect reliable landing and passenger fees regardless of which commercial carrier wins market share or suffers margin collapse, cloud and compute infrastructure providers monetize the underlying surge in physical token traffic even as rival AI labs undercut one another on price. Flight, who shifted Citadel Securities' tactical stance on AI trades from bearish to neutral following recent tech sector pullbacks, cautioned that without clear evidence of re-accelerating corporate spending, the Jevons paradox can no longer be treated as a blank check for foundation model valuations.</p>\n\n<h2>Frequently Asked Questions</h2>\n<div class=\"faq-accordion\"><p><strong>What did the December 2026 Citadel Securities and Ramp AI study find?</strong><br>It found that AI token usage rose 89% from late July to December 2026, while average token prices fell 47%, leaving total corporate AI spending nearly flat.</p><p><strong>How often do enterprise AI customers switch model providers?</strong><br>According to Ramp data, 69% of businesses use multiple providers within a year of adoption, and roughly 8% switch their primary model provider every month.</p><p><strong>What does \"airports over airlines\" mean for AI investing?</strong><br>Citadel Securities strategist Frank Flight recommends favoring cloud and compute infrastructure providers (the airports) that monetize total token traffic rather than model developers (the airlines) facing price wars.</p></div>",
+  "sources": [
+    {
+      "number": 1,
+      "title": "TechCrunch: AI's Jevons Paradox May Be Losing Steam",
+      "url": "https://techcrunch.com/2026/12/09/ais-jevons-paradox-may-be-losing-steam/",
+      "author": "TechCrunch",
+      "date": "December 9, 2026"
+    },
+    {
+      "number": 2,
+      "title": "Emergent News: Citadel: AI Price Drop Weakens Jevons Paradox Case",
+      "url": "https://emergent.sh/news/citadel-ai-price-drop-weakens-jevons-paradox",
+      "author": "Emergent News",
+      "date": "December 9, 2026"
+    },
+    {
+      "number": 3,
+      "title": "Superpower Daily: Ramp and Citadel Research Shows AI Token Usage Rose 89% While Spending Stayed Flat",
+      "url": "https://superpowerdaily.com/posts/ramp-and-citadel-research-shows-ai-token-usage-rose-89-while-spending-stayed-flat",
+      "author": "Superpower Daily",
+      "date": "December 9, 2026"
+    }
+  ],
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Home"
+    },
+    {
+      "href": "/tech",
+      "label": "Tech"
+    }
+  ],
+  "footer_tagline": "Tech Reporting from OzoneNews",
+  "footer_links": [
+    {
+      "href": "/tech",
+      "label": "Tech"
+    },
+    {
+      "href": "/about",
+      "label": "About"
+    },
+    {
+      "href": "/editorial-standards",
+      "label": "Editorial Standards"
+    }
+  ],
+  "engagement_slug": "tech-citadel-securities-ramp-ai-jevons-paradox-study-2026",
+  "metadata": {
+    "title": "Citadel & Ramp Study | AI Token Price Drop Offsets 89% Usage",
+    "description": "A December 9, 2026 study by Citadel Securities and Ramp shows a 47% drop in AI token prices offset an 89% usage surge, leaving corporate AI spend flat.",
+    "keywords": [
+      "Citadel Securities Ramp AI Jevons paradox study",
+      "AI token price drop 47 percent consumption 89 percent",
+      "Frank Flight Citadel Securities macro strategy AI",
+      "enterprise AI multi-vendor switching OpenAI Anthropic"
+    ],
+    "alternates": {
+      "canonical": "https://www.ozonedailynews.com/tech-citadel-securities-ramp-ai-jevons-paradox-study-2026"
+    },
+    "openGraph": {
+      "title": "Citadel & Ramp Study | AI Token Price Drop Offsets 89% Usage",
+      "description": "A December 9, 2026 study by Citadel Securities and Ramp shows a 47% drop in AI token prices offset an 89% usage surge, leaving corporate AI spend flat.",
+      "images": [
+        {
+          "url": "https://www.ozonedailynews.com/api/og?slug=tech-citadel-securities-ramp-ai-jevons-paradox-study-2026",
+          "width": 1200,
+          "height": 630
+        }
+      ]
+    }
+  },
+  "thumbnail_src": "https://www.ozonedailynews.com/api/og?slug=tech-citadel-securities-ramp-ai-jevons-paradox-study-2026",
+  "thumbnail_alt": "Citadel Securities Says Plunging Token Prices Stall AI Revenue"
+}

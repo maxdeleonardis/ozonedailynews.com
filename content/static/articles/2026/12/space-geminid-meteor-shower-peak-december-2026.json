@@ -88,7 +88,16 @@
     },
     "openGraph": {
       "title": "Geminid Meteor Shower 2026 | Peak Dates and Viewing Guide",
-      "description": "The 2026 Geminid meteor shower peaks December 13 to 14 with up to 150 meteors per hour and dark skies after a thin crescent Moon sets early."
+      "description": "The 2026 Geminid meteor shower peaks December 13 to 14 with up to 150 meteors per hour and dark skies after a thin crescent Moon sets early.",
+      "images": [
+        {
+          "url": "https://www.ozonedailynews.com/api/og?slug=space-geminid-meteor-shower-peak-december-2026",
+          "width": 1200,
+          "height": 630
+        }
+      ]
     }
-  }
+  },
+  "thumbnail_src": "https://www.ozonedailynews.com/api/og?slug=space-geminid-meteor-shower-peak-december-2026",
+  "thumbnail_alt": "Geminid Meteor Shower Peaks December 13 and 14 Under Dark Skies"
 }

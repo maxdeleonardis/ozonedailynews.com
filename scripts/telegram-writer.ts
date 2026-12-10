@@ -151,6 +151,7 @@ function main() {
 
   const siteUrl = SITE_CONFIG.url.replace(/\/+$/, '');
   const canonicalUrl = `${siteUrl}/${slug}`;
+  const thumbnailSrc = payload.thumbnail_src?.trim() || `${siteUrl}/api/og?slug=${slug}`;
   const iso = toISO(now);
   const displayDate = now.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
@@ -177,7 +178,7 @@ function main() {
     published_at: iso,
     ...(payload.publish_at ? { publish_at: payload.publish_at } : {}),
     display_date: displayDate,
-    ...(payload.thumbnail_src ? { thumbnail_src: payload.thumbnail_src.trim() } : {}),
+    thumbnail_src: thumbnailSrc,
     tags,
     keywords,
     content_html: payload.content_html,
@@ -201,9 +202,7 @@ function main() {
       openGraph: {
         title: metaTitle,
         description: metaDesc,
-        ...(payload.thumbnail_src
-          ? { images: [{ url: payload.thumbnail_src.trim(), width: 1200, height: 630 }] }
-          : {}),
+        images: [{ url: thumbnailSrc, width: 1200, height: 630 }],
       },
     },
   };

@@ -96,7 +96,16 @@
     },
     "openGraph": {
       "title": "p38 Protein Oscillations | Cellular Signaling Study 2026",
-      "description": "A Nature study by UCLA and UC Riverside shows human cells use rhythmic p38 protein oscillations to transmit specific stress and survival signals."
+      "description": "A Nature study by UCLA and UC Riverside shows human cells use rhythmic p38 protein oscillations to transmit specific stress and survival signals.",
+      "images": [
+        {
+          "url": "https://www.ozonedailynews.com/api/og?slug=science-p38-protein-oscillations-cellular-signaling-nature-2026",
+          "width": 1200,
+          "height": 630
+        }
+      ]
     }
-  }
+  },
+  "thumbnail_src": "https://www.ozonedailynews.com/api/og?slug=science-p38-protein-oscillations-cellular-signaling-nature-2026",
+  "thumbnail_alt": "Human Cells Use p38 Protein Oscillations Like Radio Frequencies"
 }

@@ -333,7 +333,7 @@ export default function OriginFlipReader({
   return (
     <aside
       aria-label="Article media stage and chapters"
-      className="hidden lg:block lg:col-span-6 xl:col-span-7 lg:sticky lg:top-[76px] self-start"
+      className="hidden lg:block lg:col-span-5 xl:col-span-5 lg:sticky lg:top-[76px] self-start"
     >
       {/* ── Pinned 16:9 Media Stage ─────────────────────────────────── */}
       {currentSlide && (

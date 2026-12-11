@@ -22,6 +22,7 @@ import type { BreadcrumbItem } from '@/components/nav/Breadcrumb';
 import FAQAccordion, { FAQSchema } from '@/components/FAQAccordion';
 import type { FAQItem } from '@/components/FAQAccordion';
 import { MoreFromHub, type MoreFromHubItem } from '@/components/discovery/MoreFromHub';
+import type { ArticleSourceItem } from '@/lib/article-format';
 
 // =============================================================================
 // NEWS ARTICLE COMPONENT - Science news article layout
@@ -90,6 +91,12 @@ export interface NewsArticleProps {
   countdown?: CountdownConfig;
   /** Optional custom 1-click reader pulse poll */
   poll?: PulsePollConfig;
+  /** Direct answer — 2-4 sentences answering the core question (GEO) */
+  directAnswer?: string;
+  /** Key takeaways — 3-5 bullet facts (GEO) */
+  keyTakeaways?: string[];
+  /** External sources cited at the bottom of the article */
+  sources?: ArticleSourceItem[];
 }
 
 // =============================================================================
@@ -683,6 +690,9 @@ export function NewsArticle({
   stageMedia,
   countdown,
   poll,
+  directAnswer,
+  keyTakeaways,
+  sources,
 }: NewsArticleProps) {
   const stageHeroSrc = heroImage?.src || thumbnail?.src;
   const stageHeroAlt = heroImage?.alt || thumbnail?.alt || title;
@@ -701,7 +711,7 @@ export function NewsArticle({
   }));
 
   return (
-    <main className="min-h-screen bg-white dark:bg-gray-950">
+    <main className="min-h-screen bg-[#f6f5f2] dark:bg-gray-950">
       {/* Record view in reading history (localStorage for everyone, server for signed-in users) */}
       {slug && url && (
         <ArticleViewTracker
@@ -731,85 +741,84 @@ export function NewsArticle({
           />
 
           {/* ── Right Column: Scrolling Article Content ─────────────────── */}
-          <div className="lg:col-span-6 xl:col-span-5 min-w-0 max-w-3xl mx-auto lg:max-w-none lg:mx-0">
+          <div className="lg:col-span-7 xl:col-span-7 min-w-0 max-w-3xl mx-auto lg:max-w-none lg:mx-0">
             {/* Breadcrumbs */}
             {breadcrumbs && breadcrumbs.length > 0 && (
-              <div className="mb-4">
-                <Breadcrumb items={breadcrumbs} />
-              </div>
+              <Breadcrumb
+                items={breadcrumbs}
+                className="!text-[10px] !font-mono !text-gray-500 uppercase tracking-widest !mb-5"
+              />
             )}
 
-            {/* Category + Status Badges */}
-            <div className="flex flex-wrap items-center gap-3 mb-3">
-              <span className="font-serif italic text-sm text-gray-600 dark:text-gray-400">
+            {/* Category Pill + Status Badges */}
+            <div className="flex flex-wrap items-center gap-2 mb-4">
+              <span className="inline-block text-[9px] font-black px-2 py-0.5 tracking-[.15em] uppercase text-white bg-blue-700">
                 {category}
               </span>
               {breaking && (
-                <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.15em] bg-red-600 text-white">
+                <span className="inline-flex items-center px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.15em] bg-red-600 text-white">
                   Breaking
                 </span>
               )}
               {exclusive && (
-                <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.15em] bg-yellow-500 text-black">
+                <span className="inline-flex items-center px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.15em] bg-yellow-500 text-black">
                   Exclusive
                 </span>
               )}
               {trending && (
-                <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.15em] bg-gray-900 text-white dark:bg-white dark:text-gray-900">
+                <span className="inline-flex items-center px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.15em] bg-gray-900 text-white dark:bg-white dark:text-gray-900">
                   Trending
                 </span>
               )}
             </div>
 
             {/* Headline */}
-            <h1 className="font-serif font-bold tracking-tight leading-[1.06] text-3xl sm:text-4xl md:text-5xl lg:text-4xl xl:text-[2.65rem] text-gray-900 dark:text-gray-100 mb-3">
+            <h1 className="font-serif font-black tracking-tighter leading-[1.06] text-3xl sm:text-4xl md:text-5xl lg:text-[2.5rem] xl:text-[2.85rem] text-gray-900 dark:text-gray-100 mb-4">
               {title}
             </h1>
 
-            {/* 60px black rule */}
-            <div className="w-16 h-1 bg-black dark:bg-white mb-4" />
-
             {/* Subtitle / Standfirst */}
             {subtitle && (
-              <p className="font-serif italic text-lg md:text-xl text-gray-700 dark:text-gray-300 leading-relaxed mb-5">
+              <p className="font-serif text-lg text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
                 {subtitle}
               </p>
             )}
 
-            {/* Meta Info + Share Bar */}
-            <div className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.12em] font-semibold text-gray-700 dark:text-gray-300 border-t border-b border-gray-300 dark:border-gray-800 py-3 mb-6">
+            {/* Byline + Date + Read Time + Share Bar */}
+            <div className="flex items-center gap-3 flex-wrap text-sm text-gray-500 dark:text-gray-400 mb-8 pb-6 border-b border-gray-200 dark:border-gray-800">
               {author && (
-                <div className="flex items-center gap-2 normal-case tracking-normal">
-                  {author.avatar ? (
+                <div className="flex items-center gap-2">
+                  {author.avatar && (
                     <img
                       src={author.avatar}
                       alt={author.name}
-                      className="w-7 h-7 rounded-full border border-gray-200 dark:border-gray-700"
+                      className="w-6 h-6 rounded-full border border-gray-200 dark:border-gray-700"
                     />
-                  ) : (
-                    <div className="w-7 h-7 rounded-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-200 font-bold text-xs">
-                      {author.name.charAt(0)}
-                    </div>
                   )}
                   {author.authorSlug ? (
                     <Link
                       href={`/authors/${author.authorSlug}`}
                       rel="author"
-                      className="font-medium text-gray-900 dark:text-gray-100 hover:underline transition-colors"
+                      className="font-semibold text-gray-900 dark:text-gray-100 hover:text-blue-600 transition-colors underline underline-offset-2"
                     >
                       {author.name}
                     </Link>
                   ) : (
-                    <span className="font-medium text-gray-900 dark:text-gray-100">{author.name}</span>
+                    <span className="font-semibold text-gray-900 dark:text-gray-100">{author.name}</span>
+                  )}
+                  {author.role && (
+                    <span className="text-gray-400 text-xs">{author.role}</span>
                   )}
                 </div>
               )}
-              {author && <span className="text-gray-300 dark:text-gray-700">|</span>}
-              <time dateTime={publishDate} className="tabular-nums">{publishDate}</time>
+              {author && <span className="text-gray-300 dark:text-gray-700">·</span>}
+              <time dateTime={publishDate} className="text-gray-500 dark:text-gray-400 text-sm tabular-nums">
+                {publishDate}
+              </time>
               {readTime && (
                 <>
-                  <span className="text-gray-300 dark:text-gray-700">|</span>
-                  <span className="tabular-nums">{readTime}</span>
+                  <span className="text-gray-300 dark:text-gray-700">·</span>
+                  <span className="text-xs text-gray-400 font-mono tabular-nums">{readTime}</span>
                 </>
               )}
               <ArticleShareBar url={url} title={title} />
@@ -817,7 +826,7 @@ export function NewsArticle({
 
             {/* Mobile & Tablet Hero Image (< lg) */}
             {stageHeroSrc && (
-              <div className="mb-6 -mx-4 sm:-mx-0 lg:hidden">
+              <div className="mb-8 -mx-4 sm:-mx-0 lg:hidden">
                 <div className="w-full aspect-video overflow-hidden bg-gray-100 dark:bg-gray-900 sm:rounded-lg">
                   <img
                     src={stageHeroSrc}
@@ -826,7 +835,7 @@ export function NewsArticle({
                   />
                 </div>
                 {stageHeroCredit && (
-                  <p className="text-xs text-gray-500 px-4 sm:px-0 pt-1.5 font-mono">
+                  <p className="text-[10px] text-gray-400 px-4 sm:px-0 mt-1.5 font-mono">
                     {stageHeroCredit}
                   </p>
                 )}
@@ -836,20 +845,53 @@ export function NewsArticle({
             {/* Live Countdown + Automatic Local Timezone Table Highlighter */}
             <CountdownBanner countdown={countdown} />
 
+            {/* Direct Answer (GEO) */}
+            {directAnswer && (
+              <div className="direct-answer-card mb-6 p-5 bg-white dark:bg-gray-900 border-l-4 border-[#bf1313] rounded-r shadow-xs">
+                <p className="text-[10px] font-black uppercase tracking-[.2em] text-[#bf1313] mb-2 font-serif">
+                  The Short Answer
+                </p>
+                <p className="text-gray-800 dark:text-gray-200 text-[15px] leading-relaxed font-serif">
+                  {directAnswer}
+                </p>
+              </div>
+            )}
+
+            {/* Key Takeaways (GEO) */}
+            {keyTakeaways && keyTakeaways.length > 0 && (
+              <div className="key-takeaways-card mb-6 p-5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded">
+                <p className="text-[10px] font-black uppercase tracking-[.2em] text-gray-500 dark:text-gray-400 mb-3 font-serif">
+                  Key Takeaways
+                </p>
+                <ul className="space-y-2">
+                  {keyTakeaways.map((takeaway, i) => (
+                    <li
+                      key={i}
+                      className="flex items-start gap-2 text-gray-800 dark:text-gray-200 text-[14px] leading-relaxed font-serif"
+                    >
+                      <span className="text-[#bf1313] font-black mt-0.5 shrink-0">•</span>
+                      <span>{takeaway}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             {/* Article Body */}
             <div
               data-article-body="true"
-              className="max-w-none font-serif text-gray-900 dark:text-gray-100
-                [&_p]:!font-serif [&_p]:!text-[17px] [&_p]:!leading-[1.75] [&_p]:!text-gray-800 [&_p]:!mb-6 dark:[&_p]:!text-gray-200
-                [&>div>p:first-of-type]:!text-[19px] [&>div>p:first-of-type]:!font-medium
-                [&_h1,&_h2,&_h3,&_h4]:!font-serif [&_h1,&_h2,&_h3,&_h4]:!font-bold [&_h1,&_h2,&_h3,&_h4]:!tracking-tight [&_h1,&_h2,&_h3,&_h4]:!text-gray-900 dark:[&_h1,&_h2,&_h3,&_h4]:!text-gray-100
-                [&_h2]:!text-[1.65rem] [&_h2]:!leading-[1.2] [&_h2]:!mt-10 [&_h2]:!mb-4 [&_h2]:!border-0 [&_h2]:!pl-0 [&_h2]:!pt-0
+              className="article-body max-w-none font-serif text-gray-900 dark:text-gray-100
+                [&_p]:!font-serif [&_p]:!text-[17px] [&_p]:!leading-[1.8] [&_p]:!text-gray-800 [&_p]:!mb-6 dark:[&_p]:!text-gray-200
+                [&_h1,&_h2,&_h3,&_h4]:!font-serif [&_h1,&_h2,&_h3,&_h4]:!font-black [&_h1,&_h2,&_h3,&_h4]:!tracking-tight [&_h1,&_h2,&_h3,&_h4]:!text-gray-900 dark:[&_h1,&_h2,&_h3,&_h4]:!text-gray-100
+                [&_h2]:!text-[1.6rem] [&_h2]:!leading-[1.18] [&_h2]:!mt-10 [&_h2]:!mb-4 [&_h2]:!border-0 [&_h2]:!pl-0 [&_h2]:!pt-0
                 [&_h3]:!text-[1.25rem] [&_h3]:!mt-8 [&_h3]:!mb-3
                 [&_a]:!text-blue-600 [&_a]:!underline [&_a]:!underline-offset-[3px] [&_a]:!decoration-1 [&_a]:!font-medium hover:[&_a]:!text-blue-800 dark:[&_a]:!text-blue-400
-                [&_blockquote]:!not-italic [&_blockquote]:!border-l-0 [&_blockquote]:!border-y [&_blockquote]:!border-gray-400 [&_blockquote]:!bg-transparent [&_blockquote]:!rounded-none [&_blockquote]:!py-6 [&_blockquote]:!px-0 [&_blockquote]:!my-10 [&_blockquote]:!text-xl [&_blockquote]:!font-serif [&_blockquote]:!italic [&_blockquote]:!text-center [&_blockquote]:!text-gray-800 [&_blockquote]:!leading-snug dark:[&_blockquote]:!text-gray-200 dark:[&_blockquote]:!border-gray-600
+                [&_blockquote]:!not-italic [&_blockquote]:!border-l-4 [&_blockquote]:!border-gray-900 [&_blockquote]:!bg-white [&_blockquote]:!rounded-r [&_blockquote]:!py-4 [&_blockquote]:!px-5 [&_blockquote]:!my-8 [&_blockquote]:!text-base [&_blockquote]:!font-serif [&_blockquote]:!italic [&_blockquote]:!text-gray-800 [&_blockquote]:!leading-relaxed dark:[&_blockquote]:!bg-gray-900 dark:[&_blockquote]:!text-gray-200 dark:[&_blockquote]:!border-gray-600
                 [&_strong]:!text-gray-900 [&_strong]:!font-semibold dark:[&_strong]:!text-gray-100
-                [&_img]:!rounded-xl [&_img]:!shadow-lg [&_img]:!my-8
-                [&_ul]:!font-serif [&_ul]:!text-[17px] [&_ul]:!leading-[1.75] [&_li]:!text-gray-800 dark:[&_li]:!text-gray-200 [&_li]:!my-2
+                [&_img]:!rounded-xl [&_img]:!shadow-sm [&_img]:!my-8
+                [&_ul]:!font-serif [&_ul]:!text-[16px] [&_ul]:!leading-[1.75] [&_ul]:!list-disc [&_ul]:!pl-6 [&_ul]:!my-5
+                [&_ol]:!font-serif [&_ol]:!text-[16px] [&_ol]:!leading-[1.75] [&_ol]:!list-decimal [&_ol]:!pl-6 [&_ol]:!my-5
+                [&_li]:!text-gray-800 dark:[&_li]:!text-gray-200 [&_li]:!my-2
                 [&_hr]:!border-gray-300 [&_hr]:!my-10
               "
             >
@@ -881,6 +923,34 @@ export function NewsArticle({
                   Frequently Asked Questions
                 </h2>
                 <InteractiveFAQList faqs={faqItems} />
+              </section>
+            )}
+
+            {/* Sources */}
+            {sources && sources.length > 0 && (
+              <section className="mt-10 border-t border-gray-200 dark:border-gray-800 pt-8">
+                <h2 className="text-[10px] font-black uppercase tracking-[.3em] text-gray-500 dark:text-gray-400 mb-3 font-serif">
+                  Sources
+                </h2>
+                <ul className="space-y-2">
+                  {sources.map((s, i) => (
+                    <li key={`${s.url}-${i}`} className="text-sm">
+                      <a
+                        href={s.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-blue-600 hover:text-blue-800 dark:text-blue-400 underline underline-offset-2"
+                      >
+                        {s.label} ↗
+                      </a>
+                      {(s.author || s.date) && (
+                        <span className="text-xs text-gray-500 dark:text-gray-400 ml-1.5 font-mono">
+                          ({[s.author, s.date].filter(Boolean).join(', ')})
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
               </section>
             )}
 

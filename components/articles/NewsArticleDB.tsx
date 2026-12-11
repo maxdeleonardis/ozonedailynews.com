@@ -16,8 +16,12 @@ import path from 'path';
 import { notFound } from 'next/navigation';
 import { NewsArticle } from './NewsArticle';
 import { ContentRenderer } from './ContentRenderer';
-import { SourcesInterlink } from './SourcesInterlink';
-import type { Citation } from '@/lib/types';
+import {
+  estimateReadTime,
+  extractInlineFaqs,
+  normalizeArticleSources,
+} from '@/lib/article-format';
+import type { FAQItem } from '@/components/FAQAccordion';
 import type { BreadcrumbItem } from '@/components/nav/Breadcrumb';
 
 // ---------------------------------------------------------------------------
@@ -217,6 +221,17 @@ export async function NewsArticleDB({ slug }: NewsArticleDBProps) {
       }
     : undefined;
 
+  const rawHtml = (r.content_html as string) ?? '';
+  const { cleanedHtml, faqs: inlineFaqs } = extractInlineFaqs(rawHtml);
+  const explicitFaqs = Array.isArray(r.faq_items) && r.faq_items.length > 0
+    ? (r.faq_items as FAQItem[])
+    : Array.isArray(r.faqs) && r.faqs.length > 0
+    ? (r.faqs as FAQItem[])
+    : [];
+  const faqItems = explicitFaqs.length > 0 ? explicitFaqs : inlineFaqs;
+  const normalizedSources = normalizeArticleSources(r.sources, r.citations);
+  const readTime = (r.read_time as string | undefined) || (rawHtml ? estimateReadTime(rawHtml) : undefined);
+
   return (
     <NewsArticle
       title={r.title}
@@ -225,7 +240,7 @@ export async function NewsArticleDB({ slug }: NewsArticleDBProps) {
       categoryColor={r.category_color ?? undefined}
       topicTag={r.topic_tag ?? undefined}
       publishDate={r.publish_date ?? ''}
-      readTime={r.read_time ?? undefined}
+      readTime={readTime}
       author={author}
       heroImage={heroImage}
       thumbnail={thumbnail}
@@ -236,17 +251,18 @@ export async function NewsArticleDB({ slug }: NewsArticleDBProps) {
       slug={slug}
       url={r.url ?? undefined}
       breadcrumbs={deriveBreadcrumbs(r.url, r.title)}
-      faqItems={Array.isArray(r.faq_items) && r.faq_items.length > 0 ? r.faq_items : undefined}
+      directAnswer={r.direct_answer ?? undefined}
+      keyTakeaways={Array.isArray(r.key_takeaways) ? r.key_takeaways : undefined}
+      faqItems={faqItems.length > 0 ? faqItems : undefined}
+      sources={normalizedSources.length > 0 ? normalizedSources : undefined}
       moreFromHub={moreFromHubItems.length > 0 ? moreFromHubItems : undefined}
       moreFromHubLabel={moreFromHubLabel}
       moreFromHubHref={moreFromHubHref}
+      stageMedia={Array.isArray(r.stage_media) ? r.stage_media : undefined}
+      countdown={r.countdown ?? undefined}
+      poll={r.poll ?? undefined}
     >
-      <ContentRenderer html={r.content_html ?? ''} />
-      {Array.isArray(r.citations) && r.citations.length > 0 && (
-        <SourcesInterlink
-          citations={r.citations as Citation[]}
-        />
-      )}
+      <ContentRenderer html={cleanedHtml} />
     </NewsArticle>
   );
 }

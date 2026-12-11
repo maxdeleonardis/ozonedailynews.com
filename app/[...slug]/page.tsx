@@ -17,9 +17,16 @@ import { NewsArticleDB } from '@/components/articles/NewsArticleDB';
 import { JackArticleDB } from '@/components/articles/JackArticleDB';
 import { ArticlePageDB } from '@/components/articles/ArticlePageDB';
 import { CreatorArticleDB } from '@/components/articles/CreatorArticleDB';
+import { ContentRenderer } from '@/components/articles/ContentRenderer';
 import { buildArticleSchema } from '@/lib/article-schema';
+import {
+  estimateReadTime,
+  extractInlineFaqs,
+  normalizeArticleSources,
+} from '@/lib/article-format';
 import type { Citation } from '@/lib/types';
 import type { TopicTagType } from '@/components/articles/NewsArticle';
+import type { FAQItem } from '@/components/FAQAccordion';
 
 // Revalidate every 60 seconds — ISR means article edits go live within 1 minute
 // without requiring a full build/deploy cycle.
@@ -130,14 +137,79 @@ export default async function ArticleCatchallPage({ params }: { params: Promise<
         citations: (articleAny.citations as Citation[] | undefined) ?? undefined,
       });
 
-  // Build breadcrumbs from URL segments
-  const breadcrumbs = [{ name: 'Home', item: '/' }];
-  let cumPath = '';
-  for (let i = 0; i < slug.length - 1; i++) {
-    cumPath += '/' + slug[i];
-    breadcrumbs.push({
-      name: slug[i].charAt(0).toUpperCase() + slug[i].slice(1).replace(/-/g, ' '),
-      item: cumPath,
+  // Build breadcrumbs — prefer article's explicit breadcrumbs when present, else derive from URL segments
+  const rawCrumbs = Array.isArray(articleAny.breadcrumbs) ? articleAny.breadcrumbs : null;
+  const breadcrumbs: Array<{ name: string; item: string }> = [];
+  if (rawCrumbs && rawCrumbs.length > 0) {
+    for (const c of rawCrumbs) {
+      if (c && typeof c === 'object') {
+        const name = (c.name ?? c.label) as string | undefined;
+        const item = (c.item ?? c.href) as string | undefined;
+        if (name && item) breadcrumbs.push({ name, item });
+      }
+    }
+  } else {
+    breadcrumbs.push({ name: 'Home', item: '/' });
+    let cumPath = '';
+    for (let i = 0; i < slug.length - 1; i++) {
+      cumPath += '/' + slug[i];
+      breadcrumbs.push({
+        name: slug[i].charAt(0).toUpperCase() + slug[i].slice(1).replace(/-/g, ' '),
+        item: cumPath,
+      });
+    }
+  }
+  const currentPath = `/${slug.join('/')}`;
+  if (breadcrumbs.length === 0 || breadcrumbs[breadcrumbs.length - 1].item !== currentPath) {
+    breadcrumbs.push({ name: article.title, item: currentPath });
+  }
+
+  // Extract inline FAQ accordion (if any) + normalize sources & read time for news_article
+  const { cleanedHtml, faqs: inlineFaqs } = extractInlineFaqs(htmlContent);
+  const explicitFaqs = Array.isArray(articleAny.faq_items) && articleAny.faq_items.length > 0
+    ? (articleAny.faq_items as FAQItem[])
+    : Array.isArray(articleAny.faqs) && articleAny.faqs.length > 0
+    ? (articleAny.faqs as FAQItem[])
+    : [];
+  const faqItems = explicitFaqs.length > 0 ? explicitFaqs : inlineFaqs;
+  const normalizedSources = normalizeArticleSources(articleAny.sources, articleAny.citations);
+  const readTime = (articleAny.read_time as string | undefined) || (htmlContent ? estimateReadTime(htmlContent) : undefined);
+
+  // Build "More from Hub" / "Up Next" items for OriginFlipReader left rail & recirculation strip
+  let moreFromHub: Array<{
+    slug: string;
+    title: string;
+    url: string;
+    publishDate?: string;
+    category?: string;
+    thumbnail?: string;
+  }> = [];
+  if (articleType === 'news_article' || !['jack_article', 'article_page', 'wiki_article', 'creator_article'].includes(articleType)) {
+    const allArticles = await getAllArticles();
+    const sameCat = allArticles.filter(
+      (a) => a.slug !== article.slug && a.category?.toLowerCase() === article.category?.toLowerCase() && a.title,
+    );
+    const fallback = allArticles.filter(
+      (a) => a.slug !== article.slug && a.category?.toLowerCase() !== article.category?.toLowerCase() && a.title,
+    );
+    const combined = [...sameCat, ...fallback].slice(0, 6);
+    moreFromHub = combined.map((a) => {
+      const rawUrl = a.url || `/${a.slug}`;
+      const href = rawUrl.startsWith('http')
+        ? new URL(rawUrl).pathname
+        : rawUrl.startsWith('/')
+        ? rawUrl
+        : `/${rawUrl}`;
+      return {
+        slug: a.slug,
+        title: a.title,
+        url: href,
+        publishDate: a.published_at
+          ? new Date(a.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+          : undefined,
+        category: a.category ?? undefined,
+        thumbnail: a.thumbnail_src ?? undefined,
+      };
     });
   }
 
@@ -168,7 +240,7 @@ export default async function ArticleCatchallPage({ params }: { params: Promise<
                 publishDate={new Date(article.published_at).toLocaleDateString('en-US', {
                   month: 'long', day: 'numeric', year: 'numeric',
                 })}
-                readTime={articleAny.read_time ?? undefined}
+                readTime={readTime}
                 topicTag={articleAny.topic_tag as TopicTagType | undefined}
                 author={article.author_name ? {
                   name: article.author_name,
@@ -179,6 +251,8 @@ export default async function ArticleCatchallPage({ params }: { params: Promise<
                 heroImage={article.thumbnail_src ? {
                   src: article.thumbnail_src,
                   alt: article.thumbnail_alt ?? article.title,
+                  caption: articleAny.hero_image_caption ?? undefined,
+                  credit: articleAny.hero_image_credit ?? undefined,
                 } : undefined}
                 tags={article.tags ?? []}
                 breaking={article.breaking ?? false}
@@ -186,9 +260,19 @@ export default async function ArticleCatchallPage({ params }: { params: Promise<
                 slug={slug.join('-')}
                 url={canonicalUrl}
                 breadcrumbs={breadcrumbs}
+                directAnswer={articleAny.direct_answer ?? undefined}
+                keyTakeaways={Array.isArray(articleAny.key_takeaways) ? articleAny.key_takeaways : undefined}
+                faqItems={faqItems.length > 0 ? faqItems : undefined}
+                sources={normalizedSources.length > 0 ? normalizedSources : undefined}
+                moreFromHub={moreFromHub.length > 0 ? moreFromHub : undefined}
+                moreFromHubLabel={article.category}
+                moreFromHubHref={article.category ? `/${article.category.toLowerCase().replace(/\s+/g, '-')}` : undefined}
+                stageMedia={Array.isArray(articleAny.stage_media) ? articleAny.stage_media : undefined}
+                countdown={articleAny.countdown ?? undefined}
+                poll={articleAny.poll ?? undefined}
               >
-                {htmlContent ? (
-                  <div dangerouslySetInnerHTML={{ __html: htmlContent }} />
+                {cleanedHtml ? (
+                  <ContentRenderer html={cleanedHtml} />
                 ) : (
                   <p className="text-gray-500 italic">Content coming soon.</p>
                 )}

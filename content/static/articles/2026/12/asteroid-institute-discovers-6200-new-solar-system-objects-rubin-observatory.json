@@ -1,0 +1,111 @@
+{
+  "slug": "asteroid-institute-discovers-6200-new-solar-system-objects-rubin-observatory",
+  "url": "https://www.ozonedailynews.com/asteroid-institute-discovers-6200-new-solar-system-objects-rubin-observatory",
+  "type": "news",
+  "category": "Space",
+  "title": "Asteroid Institute Finds 6,200 New Solar System Objects Using Rubin Data",
+  "subtitle": "Using the THOR cloud orbit-linking algorithm on early Vera C. Rubin Observatory datasets, B612 Foundation researchers isolated 6,200 previously uncatalogued solar system bodies.",
+  "author_name": "Max DeLeonardis",
+  "author_slug": "max-deleonardis",
+  "author_role": "Founder, Publisher & Editor-in-Chief",
+  "published_at": "2026-12-11T19:30:00-06:00",
+  "publish_at": "2026-12-11T19:30:00-06:00",
+  "display_date": "December 12, 2026",
+  "thumbnail_src": "https://www.ozonedailynews.com/api/og?slug=asteroid-institute-discovers-6200-new-solar-system-objects-rubin-observatory",
+  "tags": [
+    "Asteroid Institute",
+    "Vera C. Rubin Observatory",
+    "B612 Foundation",
+    "THOR Algorithm",
+    "Planetary Defense",
+    "Solar System",
+    "December 2026"
+  ],
+  "keywords": [
+    "Asteroid Institute 6200 objects",
+    "Vera C. Rubin Observatory asteroid discovery",
+    "THOR algorithm B612 Foundation",
+    "new solar system objects 2026"
+  ],
+  "content_html": "<div class=\"direct-answer\"><p><strong>Quick Answer:</strong> Researchers at the B612 Foundation's Asteroid Institute identified 6,200 previously unknown solar system objects by running their cloud-based THOR (Tracklet-less Heliocentric Orbit Recovery) algorithm on early commissioning and survey data from the NSF-DOE Vera C. Rubin Observatory in Chile.</p></div>\n\n<div class=\"key-takeaways\"><p><strong>Key Takeaways</strong></p><ul><li><strong>New Discoveries:</strong> 6,200+ previously uncatalogued solar system objects, predominantly main-belt asteroids alongside near-Earth and outer solar system candidates.</li><li><strong>Observatory Source:</strong> Early commissioning and survey datasets from the NSF-DOE Vera C. Rubin Observatory at Cerro Pachon, Chile.</li><li><strong>Cloud Pipeline:</strong> Powered by the THOR orbit-linking algorithm running on the ADAM (Asteroid Discovery Analysis and Mapping) cloud platform.</li><li><strong>LSST Readiness:</strong> Validates software pipelines ahead of Rubin's 3.2-gigapixel Legacy Survey of Space and Time, projected to generate 20 terabytes of imaging per night.</li></ul></div>\n\n<p><strong>MILL VALLEY, Calif.:</strong> Researchers at the Asteroid Institute, a program of the nonprofit <a href=\"https://b612foundation.org/asteroid-institute/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline\">B612 Foundation</a>, have announced the discovery of 6,200 previously uncatalogued solar system objects. The discoveries were extracted from early commissioning and survey datasets captured by the NSF-DOE Vera C. Rubin Observatory in Chile, demonstrating the combined analytical capacity of wide-field optical astronomy and cloud-based trajectory modeling.</p>\n\n<p>The newly identified bodies, predominantly main-belt asteroids alongside near-Earth and outer solar system candidates, were isolated by applying specialized orbit-linking algorithms to archival and early-release astronomical imagery. Readers following planetary defense and sky surveys can explore related <a href=\"/space\" class=\"text-blue-600 hover:text-blue-800 underline\">Space coverage</a>, <a href=\"/nasa\" class=\"text-blue-600 hover:text-blue-800 underline\">asteroid missions</a>, and <a href=\"/science\" class=\"text-blue-600 hover:text-blue-800 underline\">Science reporting</a> by <a href=\"/authors/max-deleonardis\" class=\"text-blue-600 hover:text-blue-800 underline\">Max DeLeonardis</a>.</p>\n\n<h2>Computational Architecture: THOR and the ADAM Platform</h2>\n\n<p>Traditional asteroid detection relies on tracklet linking, which requires capturing multiple consecutive images of the same patch of sky within a single night to establish a linear motion vector before linking observations across subsequent nights. That method struggles with faint objects or sparse observation cadences.</p>\n\n<p>To overcome these observational constraints, the Asteroid Institute applied its THOR (Tracklet-less Heliocentric Orbit Recovery) algorithm running on the ADAM (Asteroid Discovery Analysis and Mapping) cloud platform, as documented in <a href=\"https://iopscience.iop.org/journal/1538-3881\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline\">The Astronomical Journal</a>:</p>\n\n<ul><li><strong>Test-Orbit Projection:</strong> Rather than requiring multi-point nightly tracklets, THOR projects thousands of hypothetical test orbits across three-dimensional solar system space.</li><li><strong>Coordinate Transformation:</strong> Individual transient light detections from disparate nights are transformed into a co-moving reference frame aligned with each test orbit.</li><li><strong>Statistical Clustering:</strong> When an unassociated series of detections clusters tightly within a transformed coordinate space, the algorithm mathematically confirms a single physical object following a valid Keplerian trajectory.</li></ul>\n\n<table><thead><tr><th>Parameter</th><th>Discovery &amp; Observatory Metrics</th></tr></thead><tbody><tr><td>Newly Identified Objects</td><td>6,200+ candidate solar system bodies</td></tr><tr><td>Primary Data Source</td><td>NSF-DOE Vera C. Rubin Observatory (Cerro Pachon, Chile)</td></tr><tr><td>Core Detection Algorithm</td><td>THOR (Tracklet-less Heliocentric Orbit Recovery)</td></tr><tr><td>Compute Infrastructure</td><td>ADAM (Asteroid Discovery Analysis and Mapping) cloud platform</td></tr><tr><td>Primary Scientific Impact</td><td>Accelerates planetary defense cataloging and solar system mapping</td></tr></tbody></table>\n\n<div class=\"citation-block\"><p><strong>Survey Scale:</strong> Once fully operational, the <a href=\"https://rubinobservatory.org/explore/objects/solar-system\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline\">Vera C. Rubin Observatory</a> 3.2-gigapixel camera is projected to generate roughly 20 terabytes of raw imaging data per night, cataloging millions of new solar system objects over its 10-year Legacy Survey of Space and Time.</p></div>\n\n<h2>Planetary Defense and Survey Implications</h2>\n\n<p>Cataloging small solar system bodies serves both foundational astrophysics and applied planetary defense. Mapping orbital inclinations, eccentricities, and size-frequency distributions across the main asteroid belt provides empirical constraints on planetary migration models and the collisional history of the early solar system.</p>\n\n<p>Simultaneously, the findings validate the operational readiness of software pipelines designed to handle the immense data volume of the Legacy Survey of Space and Time (LSST). All candidate detections undergo astrometric verification and submission to the International Astronomical Union's <a href=\"https://www.minorplanetcenter.net/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline\">Minor Planet Center (MPC)</a> for formal orbital designation and long-term tracking.</p>\n\n<h2>Frequently Asked Questions</h2>\n<div class=\"faq-accordion\"><p><strong>How many new solar system objects did the Asteroid Institute discover?</strong><br>Researchers identified 6,200 previously uncatalogued solar system objects from early Vera C. Rubin Observatory datasets.</p><p><strong>How does the THOR algorithm differ from traditional asteroid detection?</strong><br>Instead of requiring multiple same-night images to form a tracklet, THOR projects hypothetical 3D test orbits and clusters sparse multi-night detections into valid Keplerian trajectories.</p><p><strong>Where are verified asteroid detections submitted?</strong><br>All candidate detections undergo astrometric verification and are submitted to the IAU Minor Planet Center for formal designation and tracking.</p></div>",
+  "sources": [
+    {
+      "number": 1,
+      "title": "B612 Foundation / Asteroid Institute: Official News & Research",
+      "url": "https://b612foundation.org/asteroid-institute/",
+      "author": "B612 Foundation",
+      "date": "December 2026"
+    },
+    {
+      "number": 2,
+      "title": "Vera C. Rubin Observatory: Solar System Science",
+      "url": "https://rubinobservatory.org/explore/objects/solar-system",
+      "author": "Vera C. Rubin Observatory",
+      "date": "December 2026"
+    },
+    {
+      "number": 3,
+      "title": "International Astronomical Union: Minor Planet Center Database",
+      "url": "https://www.minorplanetcenter.net/",
+      "author": "IAU Minor Planet Center",
+      "date": "December 2026"
+    },
+    {
+      "number": 4,
+      "title": "The Astronomical Journal: Tracklet-less Heliocentric Orbit Recovery (THOR)",
+      "url": "https://iopscience.iop.org/journal/1538-3881",
+      "author": "IOPscience",
+      "date": "December 2026"
+    }
+  ],
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Home"
+    },
+    {
+      "href": "/space",
+      "label": "Space"
+    }
+  ],
+  "footer_tagline": "Space Reporting from OzoneNews",
+  "footer_links": [
+    {
+      "href": "/space",
+      "label": "Space"
+    },
+    {
+      "href": "/about",
+      "label": "About"
+    },
+    {
+      "href": "/editorial-standards",
+      "label": "Editorial Standards"
+    }
+  ],
+  "engagement_slug": "asteroid-institute-discovers-6200-new-solar-system-objects-rubin-observatory",
+  "metadata": {
+    "title": "Asteroid Institute Finds 6,200 New Asteroids in Rubin Data",
+    "description": "Researchers at the B612 Foundation's Asteroid Institute discovered 6,200 new solar system objects using the THOR cloud algorithm on Rubin Observatory data.",
+    "keywords": [
+      "Asteroid Institute 6200 objects",
+      "Vera C. Rubin Observatory asteroid discovery",
+      "THOR algorithm B612 Foundation",
+      "new solar system objects 2026"
+    ],
+    "alternates": {
+      "canonical": "https://www.ozonedailynews.com/asteroid-institute-discovers-6200-new-solar-system-objects-rubin-observatory"
+    },
+    "openGraph": {
+      "title": "Asteroid Institute Finds 6,200 New Asteroids in Rubin Data",
+      "description": "Researchers at the B612 Foundation's Asteroid Institute discovered 6,200 new solar system objects using the THOR cloud algorithm on Rubin Observatory data.",
+      "images": [
+        {
+          "url": "https://www.ozonedailynews.com/api/og?slug=asteroid-institute-discovers-6200-new-solar-system-objects-rubin-observatory",
+          "width": 1200,
+          "height": 630
+        }
+      ]
+    }
+  }
+}

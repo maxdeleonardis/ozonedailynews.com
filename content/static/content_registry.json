@@ -159,7 +159,8 @@
     "articleType": "NewsArticle",
     "lifecycle": "news",
     "breaking": false,
-    "imageUrl": "https://www.ozonedailynews.com/api/og?slug=space-nasa-nancy-grace-roman-space-telescope-first-images-2026"
+    "imageUrl": "https://www.ozonedailynews.com/api/og?slug=space-nasa-nancy-grace-roman-space-telescope-first-images-2026",
+    "thumbnail_src": "https://www.ozonedailynews.com/api/og?slug=space-nasa-nancy-grace-roman-space-telescope-first-images-2026"
   },
   {
     "slug": "/science-p38-protein-oscillations-cellular-signaling-nature-2026",

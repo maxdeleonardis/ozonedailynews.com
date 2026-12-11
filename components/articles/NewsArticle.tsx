@@ -695,9 +695,9 @@ export function NewsArticle({
 
   const upNextItems: UpNextItem[] = (moreFromHub || []).slice(0, 2).map((item) => ({
     label: item.title,
-    href: item.href,
+    href: item.url,
     description: item.category,
-    image: item.image ?? null,
+    image: item.thumbnail ?? null,
   }));
 
   return (

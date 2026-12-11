@@ -7,6 +7,15 @@ import ArticleFooter from '@/components/articles/ArticleFooter';
 import { HubBacklink } from '@/components/HubBacklink';
 import ArticleTOC from '@/components/articles/ArticleTOC';
 import BookFlipReader from '@/components/articles/BookFlipReader';
+import OriginFlipReader, { type StageMediaItem, type UpNextItem } from '@/components/articles/OriginFlipReader';
+import {
+  CountdownBanner,
+  ArticleShareBar,
+  InteractiveFAQList,
+  CommunityPulsePoll,
+  type CountdownConfig,
+  type PulsePollConfig,
+} from '@/components/articles/ArticleEngagementWidgets';
 import { ReadingProgress } from '@/components/articles/ReadingProgress';
 import { Breadcrumb } from '@/components/nav/Breadcrumb';
 import type { BreadcrumbItem } from '@/components/nav/Breadcrumb';
@@ -75,6 +84,12 @@ export interface NewsArticleProps {
   /** Optional hub label + href for the MoreFromHub heading. */
   moreFromHubLabel?: string;
   moreFromHubHref?: string;
+  /** Optional extra media slides for the pinned OriginFlipReader left stage */
+  stageMedia?: StageMediaItem[];
+  /** Optional live countdown & local-time converter banner */
+  countdown?: CountdownConfig;
+  /** Optional custom 1-click reader pulse poll */
+  poll?: PulsePollConfig;
 }
 
 // =============================================================================
@@ -665,96 +680,211 @@ export function NewsArticle({
   moreFromHub,
   moreFromHubLabel,
   moreFromHubHref,
+  stageMedia,
+  countdown,
+  poll,
 }: NewsArticleProps) {
+  const stageHeroSrc = heroImage?.src || thumbnail?.src;
+  const stageHeroAlt = heroImage?.alt || thumbnail?.alt || title;
+  const stageHeroCredit =
+    heroImage?.caption && heroImage?.credit
+      ? `${heroImage.caption} - Photo: ${heroImage.credit}`
+      : heroImage?.credit
+      ? `Photo: ${heroImage.credit}`
+      : heroImage?.caption;
+
+  const upNextItems: UpNextItem[] = (moreFromHub || []).slice(0, 2).map((item) => ({
+    label: item.title,
+    href: item.href,
+    description: item.category,
+    image: item.image ?? null,
+  }));
+
   return (
     <main className="min-h-screen bg-white dark:bg-gray-950">
-      {/* Floating reading progress tracker */}
-      <ReadingProgress />
-
       {/* Record view in reading history (localStorage for everyone, server for signed-in users) */}
       {slug && url && (
         <ArticleViewTracker
           slug={slug}
           title={title}
           url={url}
-          image={heroImage?.src}
+          image={stageHeroSrc}
           category={category}
           tags={tags}
         />
       )}
-      {/* Breadcrumbs */}
-      {breadcrumbs && breadcrumbs.length > 0 && (
-        <div className="container mx-auto max-w-7xl px-4 sm:px-6 pt-4">
-          <Breadcrumb items={breadcrumbs} />
-        </div>
-      )}
 
-      {/* Header */}
-      <NewsHeader
-        title={title}
-        subtitle={subtitle}
-        category={category}
-        categoryColor={categoryColor}
-        publishDate={publishDate}
-        readTime={readTime}
-        author={author}
-        heroImage={heroImage}
-        thumbnail={thumbnail}
-        trending={trending}
-        breaking={breaking}
-        exclusive={exclusive}
-      />
+      <article
+        data-origin-flip-root="true"
+        className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8"
+      >
+        <div className="lg:grid lg:grid-cols-12 lg:gap-10 xl:gap-12 items-start">
+          {/* ── Left Column (lg+): Pinned Media Stage + OriginFlipReader ── */}
+          <OriginFlipReader
+            heroImageUrl={stageHeroSrc}
+            heroImageAlt={stageHeroAlt}
+            heroImageCredit={stageHeroCredit}
+            title={title}
+            category={category}
+            stageMedia={stageMedia}
+            upNextItems={upNextItems}
+          />
 
-      {/* Article Content — CSS Grid 3-column: [TOC] [body] [related].
-          Grid (not flex) is used because every grid cell spans the full grid
-          row height automatically, giving both sticky sidebars guaranteed room
-          to scroll without any self-start / flex-stretch gymnastics.
-
-          On mobile the grid collapses to a single column via Tailwind responsive
-          grid-cols overrides below. */}
-      <div className="container mx-auto px-4 sm:px-6 py-8 md:py-12 max-w-7xl">
-        <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr_220px] gap-8 lg:gap-10">
-
-          {/* Left rail — sticky TOC (lg+ only, hidden on mobile).
-              No overflow, no self-start — the grid cell spans the full row
-              height automatically so sticky:top-6 has room to scroll. */}
-          <aside className="hidden lg:block">
-            <div className="sticky top-6">
-              <ArticleTOC />
-            </div>
-          </aside>
-
-          {/* Main body — center column. No self-start needed in grid. */}
-          <article className="w-full min-w-0">
-            <div data-article-body="true" className="max-w-none font-serif text-gray-900 dark:text-gray-100
-              [&_p]:!font-serif [&_p]:!text-[18px] [&_p]:!leading-[1.75] [&_p]:!text-gray-800 [&_p]:!mb-6 lg:[&_p]:!text-justify lg:[&_p]:!hyphens-auto dark:[&_p]:!text-gray-200
-              [&>div>p:first-of-type]:!text-[20px] [&>div>p:first-of-type]:!font-medium
-              [&>div>p:first-of-type]:first-letter:float-left [&>div>p:first-of-type]:first-letter:text-[5.5rem] [&>div>p:first-of-type]:first-letter:font-bold [&>div>p:first-of-type]:first-letter:mr-3 [&>div>p:first-of-type]:first-letter:mt-2 [&>div>p:first-of-type]:first-letter:leading-[0.85] [&>div>p:first-of-type]:first-letter:font-serif
-              [&_h1,&_h2,&_h3,&_h4]:!font-serif [&_h1,&_h2,&_h3,&_h4]:!font-bold [&_h1,&_h2,&_h3,&_h4]:!tracking-tight [&_h1,&_h2,&_h3,&_h4]:!text-gray-900 dark:[&_h1,&_h2,&_h3,&_h4]:!text-gray-100
-              [&_h2]:!text-[1.875rem] [&_h2]:!leading-[1.2] [&_h2]:!mt-12 [&_h2]:!mb-4 [&_h2]:!border-0 [&_h2]:!pl-0 [&_h2]:!pt-0
-              [&_h3]:!text-[1.375rem] [&_h3]:!mt-8 [&_h3]:!mb-3
-              [&_a]:!text-gray-900 [&_a]:!underline [&_a]:!underline-offset-[3px] [&_a]:!decoration-1 [&_a]:!font-medium hover:[&_a]:!decoration-2 dark:[&_a]:!text-gray-100
-              [&_blockquote]:!not-italic [&_blockquote]:!border-l-0 [&_blockquote]:!border-y [&_blockquote]:!border-gray-400 [&_blockquote]:!bg-transparent [&_blockquote]:!rounded-none [&_blockquote]:!py-6 [&_blockquote]:!px-0 [&_blockquote]:!my-10 [&_blockquote]:!text-2xl [&_blockquote]:!font-serif [&_blockquote]:!italic [&_blockquote]:!text-center [&_blockquote]:!text-gray-800 [&_blockquote]:!leading-snug dark:[&_blockquote]:!text-gray-200 dark:[&_blockquote]:!border-gray-600
-              [&_strong]:!text-gray-900 [&_strong]:!font-semibold dark:[&_strong]:!text-gray-100
-              [&_img]:!rounded-xl [&_img]:!shadow-lg [&_img]:!my-8
-              [&_ul]:!font-serif [&_ul]:!text-[18px] [&_ul]:!leading-[1.75] [&_li]:!text-gray-800 dark:[&_li]:!text-gray-200 [&_li]:!my-2
-              [&_hr]:!border-gray-300 [&_hr]:!my-12
-            ">
-              {children}
-            </div>
-
-            {/* Book-flip reader — page-turn animation + JS proximity scroll-snap per H2. */}
-            <BookFlipReader />
-
-            {/* FAQ Section — inside article column so sticky rails extend past it. */}
-            {faqItems && faqItems.length > 0 && (
-              <div className="mt-12 max-w-3xl">
-                <FAQSchema items={faqItems} />
-                <FAQAccordion items={faqItems} heading="Frequently Asked Questions" color="blue" />
+          {/* ── Right Column: Scrolling Article Content ─────────────────── */}
+          <div className="lg:col-span-6 xl:col-span-5 min-w-0 max-w-3xl mx-auto lg:max-w-none lg:mx-0">
+            {/* Breadcrumbs */}
+            {breadcrumbs && breadcrumbs.length > 0 && (
+              <div className="mb-4">
+                <Breadcrumb items={breadcrumbs} />
               </div>
             )}
 
-            {/* Server-rendered MoreFromHub — inside article column so sticky rails stay locked. */}
+            {/* Category + Status Badges */}
+            <div className="flex flex-wrap items-center gap-3 mb-3">
+              <span className="font-serif italic text-sm text-gray-600 dark:text-gray-400">
+                {category}
+              </span>
+              {breaking && (
+                <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.15em] bg-red-600 text-white">
+                  Breaking
+                </span>
+              )}
+              {exclusive && (
+                <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.15em] bg-yellow-500 text-black">
+                  Exclusive
+                </span>
+              )}
+              {trending && (
+                <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.15em] bg-gray-900 text-white dark:bg-white dark:text-gray-900">
+                  Trending
+                </span>
+              )}
+            </div>
+
+            {/* Headline */}
+            <h1 className="font-serif font-bold tracking-tight leading-[1.06] text-3xl sm:text-4xl md:text-5xl lg:text-4xl xl:text-[2.65rem] text-gray-900 dark:text-gray-100 mb-3">
+              {title}
+            </h1>
+
+            {/* 60px black rule */}
+            <div className="w-16 h-1 bg-black dark:bg-white mb-4" />
+
+            {/* Subtitle / Standfirst */}
+            {subtitle && (
+              <p className="font-serif italic text-lg md:text-xl text-gray-700 dark:text-gray-300 leading-relaxed mb-5">
+                {subtitle}
+              </p>
+            )}
+
+            {/* Meta Info + Share Bar */}
+            <div className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.12em] font-semibold text-gray-700 dark:text-gray-300 border-t border-b border-gray-300 dark:border-gray-800 py-3 mb-6">
+              {author && (
+                <div className="flex items-center gap-2 normal-case tracking-normal">
+                  {author.avatar ? (
+                    <img
+                      src={author.avatar}
+                      alt={author.name}
+                      className="w-7 h-7 rounded-full border border-gray-200 dark:border-gray-700"
+                    />
+                  ) : (
+                    <div className="w-7 h-7 rounded-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-200 font-bold text-xs">
+                      {author.name.charAt(0)}
+                    </div>
+                  )}
+                  {author.authorSlug ? (
+                    <Link
+                      href={`/authors/${author.authorSlug}`}
+                      rel="author"
+                      className="font-medium text-gray-900 dark:text-gray-100 hover:underline transition-colors"
+                    >
+                      {author.name}
+                    </Link>
+                  ) : (
+                    <span className="font-medium text-gray-900 dark:text-gray-100">{author.name}</span>
+                  )}
+                </div>
+              )}
+              {author && <span className="text-gray-300 dark:text-gray-700">|</span>}
+              <time dateTime={publishDate} className="tabular-nums">{publishDate}</time>
+              {readTime && (
+                <>
+                  <span className="text-gray-300 dark:text-gray-700">|</span>
+                  <span className="tabular-nums">{readTime}</span>
+                </>
+              )}
+              <ArticleShareBar url={url} title={title} />
+            </div>
+
+            {/* Mobile & Tablet Hero Image (< lg) */}
+            {stageHeroSrc && (
+              <div className="mb-6 -mx-4 sm:-mx-0 lg:hidden">
+                <div className="w-full aspect-video overflow-hidden bg-gray-100 dark:bg-gray-900 sm:rounded-lg">
+                  <img
+                    src={stageHeroSrc}
+                    alt={stageHeroAlt}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                {stageHeroCredit && (
+                  <p className="text-xs text-gray-500 px-4 sm:px-0 pt-1.5 font-mono">
+                    {stageHeroCredit}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {/* Live Countdown + Automatic Local Timezone Table Highlighter */}
+            <CountdownBanner countdown={countdown} />
+
+            {/* Article Body */}
+            <div
+              data-article-body="true"
+              className="max-w-none font-serif text-gray-900 dark:text-gray-100
+                [&_p]:!font-serif [&_p]:!text-[17px] [&_p]:!leading-[1.75] [&_p]:!text-gray-800 [&_p]:!mb-6 dark:[&_p]:!text-gray-200
+                [&>div>p:first-of-type]:!text-[19px] [&>div>p:first-of-type]:!font-medium
+                [&_h1,&_h2,&_h3,&_h4]:!font-serif [&_h1,&_h2,&_h3,&_h4]:!font-bold [&_h1,&_h2,&_h3,&_h4]:!tracking-tight [&_h1,&_h2,&_h3,&_h4]:!text-gray-900 dark:[&_h1,&_h2,&_h3,&_h4]:!text-gray-100
+                [&_h2]:!text-[1.65rem] [&_h2]:!leading-[1.2] [&_h2]:!mt-10 [&_h2]:!mb-4 [&_h2]:!border-0 [&_h2]:!pl-0 [&_h2]:!pt-0
+                [&_h3]:!text-[1.25rem] [&_h3]:!mt-8 [&_h3]:!mb-3
+                [&_a]:!text-blue-600 [&_a]:!underline [&_a]:!underline-offset-[3px] [&_a]:!decoration-1 [&_a]:!font-medium hover:[&_a]:!text-blue-800 dark:[&_a]:!text-blue-400
+                [&_blockquote]:!not-italic [&_blockquote]:!border-l-0 [&_blockquote]:!border-y [&_blockquote]:!border-gray-400 [&_blockquote]:!bg-transparent [&_blockquote]:!rounded-none [&_blockquote]:!py-6 [&_blockquote]:!px-0 [&_blockquote]:!my-10 [&_blockquote]:!text-xl [&_blockquote]:!font-serif [&_blockquote]:!italic [&_blockquote]:!text-center [&_blockquote]:!text-gray-800 [&_blockquote]:!leading-snug dark:[&_blockquote]:!text-gray-200 dark:[&_blockquote]:!border-gray-600
+                [&_strong]:!text-gray-900 [&_strong]:!font-semibold dark:[&_strong]:!text-gray-100
+                [&_img]:!rounded-xl [&_img]:!shadow-lg [&_img]:!my-8
+                [&_ul]:!font-serif [&_ul]:!text-[17px] [&_ul]:!leading-[1.75] [&_li]:!text-gray-800 dark:[&_li]:!text-gray-200 [&_li]:!my-2
+                [&_hr]:!border-gray-300 [&_hr]:!my-10
+              "
+            >
+              {children}
+            </div>
+
+            {/* 1-Click Reader Pulse Poll */}
+            <CommunityPulsePoll slug={slug || title} category={category} poll={poll} />
+
+            {/* Mobile/Tablet Quick Recirculation Card (< lg) */}
+            {upNextItems.length > 0 && (
+              <div className="lg:hidden mt-8 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">
+                <p className="text-[10px] font-black uppercase tracking-[.2em] text-[#bf1313] mb-2 font-serif">
+                  Up Next
+                </p>
+                <Link href={upNextItems[0].href} className="block group">
+                  <span className="text-sm font-bold text-gray-900 dark:text-gray-100 group-hover:text-blue-600 group-hover:underline font-serif">
+                    {upNextItems[0].label} →
+                  </span>
+                </Link>
+              </div>
+            )}
+
+            {/* Interactive FAQ Accordion + FAQPage Schema */}
+            {faqItems && faqItems.length > 0 && (
+              <section className="mt-12 border-t border-gray-200 dark:border-gray-800 pt-8">
+                <FAQSchema items={faqItems} />
+                <h2 className="text-xs font-black uppercase tracking-[.3em] text-gray-500 dark:text-gray-400 mb-6 font-serif">
+                  Frequently Asked Questions
+                </h2>
+                <InteractiveFAQList faqs={faqItems} />
+              </section>
+            )}
+
+            {/* Server-rendered MoreFromHub */}
             {moreFromHub && moreFromHub.length > 0 && (
               <MoreFromHub
                 items={moreFromHub}
@@ -762,37 +892,30 @@ export function NewsArticle({
                 hubHref={moreFromHubHref}
               />
             )}
-          </article>
-
-          {/* Right rail — sticky Related Articles + Hub backlink. */}
-          <aside>
-            <div className="sticky top-6">
-              <HubBacklink category={category} topicTag={topicTag} />
-              <RelatedCarousel
-                currentSlug={slug ?? ''}
-                category={category}
-                tags={tags}
-              />
-            </div>
-          </aside>
-
+          </div>
         </div>
 
-        {/* Engagement stack — renders in a full-width row BELOW the grid.
-            Both sticky rails naturally release here, right before comments. */}
-        <div className="mt-12">
+        {/* Full-width Discovery + Footer Strip below the split stage */}
+        <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800">
+          <div className="mb-8">
+            <HubBacklink category={category} topicTag={topicTag} />
+            <RelatedCarousel
+              currentSlug={slug ?? ''}
+              category={category}
+              tags={tags}
+            />
+          </div>
           <ArticleFooter
             slug={slug ?? ''}
             title={title}
             url={url}
-            image={heroImage?.src}
+            image={stageHeroSrc}
             category={category}
             tags={tags}
             author={author}
           />
         </div>
-      </div>
-
+      </article>
     </main>
   );
 }

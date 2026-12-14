@@ -17,6 +17,7 @@ import fs from 'fs';
 import path from 'path';
 import { createClient, createServiceClient } from '@/lib/supabase/server';
 import { getAllEntries } from '@/lib/registry-service';
+import registryData from '@/content/static/content_registry.json';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -134,10 +135,24 @@ export async function GET(req: NextRequest) {
     return new NextResponse('Missing ?slug=', { status: 400 });
   }
 
-  // 1. Find article metadata from disk, registry, or Supabase
+  // 1. Find article metadata from disk, bundled registry, registry-service, or Supabase
   let article = findArticle(slug);
+  const cleanSlug = slug.replace(/^\/+/, '');
+  if (!article && Array.isArray(registryData)) {
+    const hit = (registryData as Array<Record<string, unknown>>).find(
+      (e) => String(e.slug ?? '').replace(/^\/+/, '') === cleanSlug,
+    );
+    if (hit) {
+      article = {
+        title: String(hit.title ?? ''),
+        subtitle: hit.subtitle ? String(hit.subtitle) : hit.description ? String(hit.description) : undefined,
+        category: String(hit.category ?? 'News'),
+        author_name: hit.author ? String(hit.author) : undefined,
+        breaking: Boolean(hit.breaking ?? false),
+      };
+    }
+  }
   if (!article) {
-    const cleanSlug = slug.replace(/^\/+/, '');
     const regEntries = await getAllEntries().catch(() => []);
     const regHit = regEntries.find((e) => e.slug.replace(/^\/+/, '') === cleanSlug);
     if (regHit) {

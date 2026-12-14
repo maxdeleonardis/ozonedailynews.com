@@ -15,7 +15,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
-import { createClient } from '@/lib/supabase/server';
+import { createClient, createServiceClient } from '@/lib/supabase/server';
+import { getAllEntries } from '@/lib/registry-service';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -133,8 +134,35 @@ export async function GET(req: NextRequest) {
     return new NextResponse('Missing ?slug=', { status: 400 });
   }
 
-  // 1. Find article metadata from disk (title, subtitle, category for Satori params)
-  const article = findArticle(slug);
+  // 1. Find article metadata from disk, registry, or Supabase
+  let article = findArticle(slug);
+  if (!article) {
+    const cleanSlug = slug.replace(/^\/+/, '');
+    const regEntries = await getAllEntries().catch(() => []);
+    const regHit = regEntries.find((e) => e.slug.replace(/^\/+/, '') === cleanSlug);
+    if (regHit) {
+      article = {
+        title: regHit.title,
+        subtitle: regHit.description,
+        category: regHit.category,
+        author_name: regHit.author,
+        breaking: regHit.breaking,
+      };
+    }
+  }
+  if (!article) {
+    const sb = createServiceClient() ?? (await createClient());
+    if (sb) {
+      const { data } = await sb
+        .from('articles')
+        .select('id, title, subtitle, category, author_name, breaking')
+        .eq('slug', slug.replace(/^\/+/, ''))
+        .maybeSingle();
+      if (data) {
+        article = data as ArticleMeta;
+      }
+    }
+  }
   if (!article) {
     return new NextResponse(`Article not found: ${slug}`, { status: 404 });
   }

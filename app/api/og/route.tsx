@@ -50,12 +50,30 @@ interface ArticleMeta {
   hero_image?: { src?: string };
 }
 
+function findFileRecursive(dir: string, targetFilename: string): string | null {
+  if (!fs.existsSync(dir)) return null;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      const hit = findFileRecursive(full, targetFilename);
+      if (hit) return hit;
+    } else if (entry.isFile() && entry.name === targetFilename) {
+      return full;
+    }
+  }
+  return null;
+}
+
 function findArticle(slug: string): ArticleMeta | null {
+  const safeSlug = slug.replace(/^\/+/, '');
+  const targetFilename = `${safeSlug}.json`;
   for (const store of STORES) {
-    const file = path.join(STATIC_BASE, store, `${slug}.json`);
-    if (fs.existsSync(file)) {
+    const storeDir = path.join(STATIC_BASE, store);
+    const flatFile = path.join(storeDir, targetFilename);
+    const hit = fs.existsSync(flatFile) ? flatFile : findFileRecursive(storeDir, targetFilename);
+    if (hit) {
       try {
-        return JSON.parse(fs.readFileSync(file, 'utf8')) as ArticleMeta;
+        return JSON.parse(fs.readFileSync(hit, 'utf8')) as ArticleMeta;
       } catch {
         return null;
       }

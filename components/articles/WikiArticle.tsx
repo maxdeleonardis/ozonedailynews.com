@@ -13,7 +13,6 @@
 import fs from 'fs';
 import path from 'path';
 import { notFound } from 'next/navigation';
-import { createClient } from '@/lib/supabase/server';
 import { Breadcrumb } from '@/components/nav/Breadcrumb';
 
 const STATIC_DIR = path.join(process.cwd(), 'content', 'static', 'wiki_articles');
@@ -34,19 +33,7 @@ interface WikiArticleProps {
 }
 
 export async function WikiArticle({ slug }: WikiArticleProps) {
-  // Try static file first, fallback to Supabase
-  let articleRaw: Record<string, unknown> | null = loadStaticRow(slug);
-  if (!articleRaw) {
-    const supabase = await createClient();
-    if (supabase) {
-      const { data } = await supabase
-        .from('wiki_articles')
-        .select('*')
-        .eq('slug', slug)
-        .single();
-      articleRaw = data ?? null;
-    }
-  }
+  const articleRaw: Record<string, unknown> | null = loadStaticRow(slug);
   if (!articleRaw) notFound();
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const article = articleRaw as any;

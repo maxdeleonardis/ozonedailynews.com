@@ -1,16 +1,20 @@
 /**
  * lib/telegram-oz.ts
  *
- * Ozone Daily Bot ("OZ") — Alfred / Alfanso / Alfasa SEO & Writer Draft Engine.
+ * Ozone Daily Bot ("OZ") — Alfred / Alfanso / Alfasa SEO, Topic Queue,
+ * Site Library Browser, and Writer Draft Engine.
  *
  * Commands:
  *   /start, help               — command list + OStandard writer rules
  *   alfred [N], last [N]       — last N published articles (default 3, max 10)
- *   alfasa, status, briefing   — Alfasa session & registry briefing
- *   drafts                     — pending Supabase drafts awaiting manual review
+ *   alfasa, status, briefing   — upcoming queued topics + registry briefing
+ *   queue <date>|<cat>|<topic> — queue a topic/outline into content/pipeline/topics.json (GitHub PAT)
+ *   topics, queue              — list queued topics sorted by target_date
+ *   done <id>                  — mark queued topic (e.g. Q-001) as written
+ *   library [query|category]   — browse site articles with meta titles & descriptions
+ *   meta <slug>                — inspect full SEO metadata for an article slug
  *   authors                    — registered E-E-A-T authors from lib/authors.ts
- *   { ...json } or .json file  — validate with Alfred Core; if passed, save as
- *                                Supabase draft (status='draft') for manual review
+ *   { ...json } or .json file  — validate article JSON with Alfred Core
  */
 
 import fs from 'fs';
@@ -18,9 +22,21 @@ import path from 'path';
 import { AUTHORS, KNOWN_AUTHOR_SLUGS } from './authors';
 import { evaluateArticle } from './alfred-core';
 import { SITE_CONFIG } from './site-config';
-import { createServiceClient } from './supabase/server';
+import { commitFilesAtomically, ghFetch } from './github-commit';
 
 const VALID_CATEGORIES = ['Science', 'Space', 'Earth', 'Tech', 'News', 'World'] as const;
+const TOPICS_REL_PATH = 'content/pipeline/topics.json';
+const TOPICS_ABS_PATH = path.join(process.cwd(), 'content', 'pipeline', 'topics.json');
+
+const CATEGORY_DEFAULT_AUTHOR: Record<string, string> = {
+  Space: 'max-deleonardis',
+  Earth: 'tina-boyle',
+  Science: 'teagen-salty',
+  Tech: 'kaustubh-madiraju',
+  News: 'max-deleonardis',
+  World: 'max-deleonardis',
+};
+
 const STOP_WORDS = new Set([
   'a', 'an', 'the', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of',
   'with', 'by', 'from', 'is', 'was', 'are', 'were', 'has', 'have', 'had',
@@ -36,10 +52,29 @@ export interface OzRequest {
   writerAuthorSlug?: string;
 }
 
+export interface TopicItem {
+  id: string;
+  topic: string;
+  target_date: string;
+  category: string;
+  author_slug: string;
+  outline?: string;
+  status: 'queued' | 'written';
+  added_by?: string;
+  created_at: string;
+  completed_at?: string;
+}
+
+interface TopicsFile {
+  topics: TopicItem[];
+}
+
 interface RegistryItem {
   slug?: string;
   url?: string;
   title?: string;
+  subtitle?: string;
+  description?: string;
   category?: string;
   type?: string;
   author?: string;
@@ -49,6 +84,8 @@ interface RegistryItem {
   published_at?: string;
   modifiedDate?: string;
   lifecycle?: string;
+  filePath?: string;
+  thumbnail_src?: string;
 }
 
 interface WriterPayload {
@@ -107,6 +144,17 @@ function loadRegistry(): RegistryItem[] {
   }
 }
 
+function loadArticleJsonByFilePath(relFilePath?: string): Record<string, unknown> | null {
+  if (!relFilePath) return null;
+  try {
+    const full = path.join(process.cwd(), 'content', 'static', relFilePath);
+    if (!fs.existsSync(full)) return null;
+    return JSON.parse(fs.readFileSync(full, 'utf8')) as Record<string, unknown>;
+  } catch {
+    return null;
+  }
+}
+
 function extractJsonPayload(text: string): string | null {
   const trimmed = text.trim();
   const fenced = trimmed.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
@@ -115,22 +163,85 @@ function extractJsonPayload(text: string): string | null {
   return null;
 }
 
+function getGitHubConfig() {
+  const token = process.env.GITHUB_TOKEN;
+  const owner = process.env.GITHUB_OWNER;
+  const repo = process.env.GITHUB_REPO;
+  const branch = process.env.GITHUB_DEFAULT_BRANCH ?? 'master';
+  if (!token || !owner || !repo) return null;
+  return { token, owner, repo, branch };
+}
+
+function loadTopicsFromDisk(): TopicsFile {
+  try {
+    if (!fs.existsSync(TOPICS_ABS_PATH)) return { topics: [] };
+    const parsed = JSON.parse(fs.readFileSync(TOPICS_ABS_PATH, 'utf8')) as Partial<TopicsFile>;
+    return { topics: Array.isArray(parsed.topics) ? parsed.topics : [] };
+  } catch {
+    return { topics: [] };
+  }
+}
+
+async function loadTopics(): Promise<TopicsFile> {
+  const gh = getGitHubConfig();
+  if (gh) {
+    try {
+      const res = await ghFetch<{ content?: string; encoding?: string }>(
+        `/repos/${gh.owner}/${gh.repo}/contents/${TOPICS_REL_PATH}?ref=${encodeURIComponent(gh.branch)}`,
+        gh.token,
+      );
+      if (res.content && res.encoding === 'base64') {
+        const decoded = Buffer.from(res.content.replace(/\n/g, ''), 'base64').toString('utf8');
+        const parsed = JSON.parse(decoded) as Partial<TopicsFile>;
+        return { topics: Array.isArray(parsed.topics) ? parsed.topics : [] };
+      }
+    } catch {
+      // Fallback to local disk if file not yet on remote or offline
+    }
+  }
+  return loadTopicsFromDisk();
+}
+
+function nextTopicId(topics: TopicItem[]): string {
+  let maxNum = 0;
+  for (const t of topics) {
+    const m = /^Q-(\d+)$/i.exec(t.id);
+    if (m) maxNum = Math.max(maxNum, parseInt(m[1], 10));
+  }
+  return `Q-${String(maxNum + 1).padStart(3, '0')}`;
+}
+
+function isDueWithin48h(dateStr: string): boolean {
+  const ts = new Date(`${dateStr}T23:59:59`).getTime();
+  if (Number.isNaN(ts)) return false;
+  return ts - Date.now() <= 48 * 60 * 60 * 1000;
+}
+
+function normalizeCategory(raw?: string): string {
+  const clean = (raw ?? '').trim().toLowerCase();
+  return VALID_CATEGORIES.find((c) => c.toLowerCase() === clean) ?? 'Science';
+}
+
 function formatHelp(): string {
   return [
     '🤖 *Ozone Daily Bot (OZ)* — Alfred / Alfanso / Alfasa',
     '',
-    '*Commands:*',
-    '• `alfred 3` or `last 5` — Last N published articles',
-    '• `alfasa` or `status` — Registry & E-E-A-T briefing',
-    '• `drafts` — Pending drafts awaiting manual review',
+    '*Topic Queue Commands (Repo-Backed):*',
+    '• `queue 2026-12-16 | Space | Topic Title` — Queue a topic',
+    '• Multi-line: `topic:`, `date:`, `category:`, `author:`, `outline:`',
+    '• `topics` or `queue` — View queued topics by target date',
+    '• `done Q-001` — Mark a queued topic as written',
+    '',
+    '*Site Library & SEO Commands:*',
+    '• `library [keyword|category]` — Browse meta titles & descriptions',
+    '• `meta <slug>` — Inspect full SEO metadata for an article',
+    '• `alfred [N]` or `last [N]` — Last N published articles',
+    '• `alfasa` or `status` — Queued topics + registry briefing',
     '• `authors` — Registered E-E-A-T author slugs',
     '• `help` — Show this command guide',
     '',
-    '*Submit a Draft Article:*',
-    'Paste a JSON payload (or upload a `.json` file) with:',
-    '`title`, `category`, `author_slug`, `tags`, `metadata.title`, `metadata.description`, `content_html`, `sources`.',
-    '',
-    'OZ runs the Alfred SEO gate (300+ words, zero em dashes, zero AI boilerplate, zero placeholders, unbiased tone, primary-source links). Passing articles are saved as *drafts* in Supabase for manual review before publishing.',
+    '*Validate Article JSON:*',
+    'Paste a JSON payload or upload a `.json` file to run the Alfred Gate.',
   ].join('\n');
 }
 
@@ -173,28 +284,328 @@ function handleLastCommand(count: number): string {
   return lines.join('\n');
 }
 
+async function handleTopicsList(): Promise<string> {
+  const data = await loadTopics();
+  const queued = data.topics
+    .filter((t) => t.status === 'queued')
+    .sort((a, b) => a.target_date.localeCompare(b.target_date));
+
+  if (queued.length === 0) {
+    return '📭 *Topic Queue is empty.*\n\nAdd one with:\n`queue 2026-12-16 | Space | Your Article Topic`';
+  }
+
+  const lines = [`📋 *Queued Topics (${queued.length})*`, ''];
+  queued.slice(0, 15).forEach((t) => {
+    const urgent = isDueWithin48h(t.target_date) ? '⚠️ DUE SOON · ' : '';
+    lines.push(
+      `• \`${t.id}\` — *${t.topic}*`,
+      `  ${urgent}${t.target_date} | ${t.category} | \`${t.author_slug}\``,
+    );
+    if (t.outline) {
+      lines.push(`  _${t.outline.replace(/\s+/g, ' ').slice(0, 100)}_`);
+    }
+  });
+  lines.push('', 'Mark complete with `done Q-001`.');
+  return lines.join('\n');
+}
+
+function parseQueueInput(raw: string, req: OzRequest): {
+  topic: string;
+  target_date: string;
+  category: string;
+  author_slug: string;
+  outline?: string;
+} | { error: string } {
+  const body = raw.replace(/^\/?(?:oz|ozone)?\s*(?:queue|topic)\b[:\s]*/i, '').trim();
+
+  // Pipe-delimited single line: "2026-12-16 | Space | Topic | optional outline"
+  if (body.includes('|') && !/^\s*(?:topic|date)\s*:/im.test(body)) {
+    const parts = body.split('|').map((p) => p.trim());
+    const datePart = parts[0];
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(datePart)) {
+      return { error: 'Use `queue YYYY-MM-DD | Category | Topic` (e.g. `queue 2026-12-16 | Space | NASA Dragonfly`).' };
+    }
+    const category = normalizeCategory(parts[1]);
+    const topic = parts[2] ?? '';
+    const outline = parts.slice(3).join(' | ').trim() || undefined;
+    if (!topic) return { error: 'Missing topic title after second `|`.' };
+
+    const defaultAuthor = CATEGORY_DEFAULT_AUTHOR[category] ?? req.writerAuthorSlug ?? 'max-deleonardis';
+    return { topic, target_date: datePart, category, author_slug: defaultAuthor, outline };
+  }
+
+  // Multi-line outline: topic: ... date: ... category: ... author: ... outline: ...
+  const lines = raw.split('\n');
+  let topic = '';
+  let targetDate = '';
+  let categoryRaw = '';
+  let authorRaw = '';
+  const outlineLines: string[] = [];
+  let inOutline = false;
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (/^outline\s*:/i.test(trimmed)) {
+      inOutline = true;
+      const rest = trimmed.replace(/^outline\s*:/i, '').trim();
+      if (rest) outlineLines.push(rest);
+      continue;
+    }
+    if (inOutline) {
+      if (trimmed) outlineLines.push(trimmed);
+      continue;
+    }
+    if (/^topic\s*:/i.test(trimmed)) {
+      topic = trimmed.replace(/^topic\s*:/i, '').trim();
+    } else if (/^date\s*:/i.test(trimmed)) {
+      targetDate = trimmed.replace(/^date\s*:/i, '').trim();
+    } else if (/^(?:cat|category)\s*:/i.test(trimmed)) {
+      categoryRaw = trimmed.replace(/^(?:cat|category)\s*:/i, '').trim();
+    } else if (/^author\s*:/i.test(trimmed)) {
+      authorRaw = trimmed.replace(/^author\s*:/i, '').trim();
+    }
+  }
+
+  if (!topic) {
+    return { error: 'Could not find `topic:` or `queue YYYY-MM-DD | Category | Topic`.' };
+  }
+  if (!targetDate) {
+    targetDate = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  } else if (!/^\d{4}-\d{2}-\d{2}$/.test(targetDate)) {
+    return { error: `Invalid date \`${targetDate}\`. Use \`YYYY-MM-DD\`.` };
+  }
+
+  const category = normalizeCategory(categoryRaw);
+  const authorSlug =
+    authorRaw && AUTHORS[authorRaw]
+      ? authorRaw
+      : CATEGORY_DEFAULT_AUTHOR[category] ?? req.writerAuthorSlug ?? 'max-deleonardis';
+
+  if (authorRaw && !AUTHORS[authorRaw]) {
+    return { error: `Unknown author \`${authorRaw}\`. Valid: ${KNOWN_AUTHOR_SLUGS.join(', ')}` };
+  }
+
+  return {
+    topic,
+    target_date: targetDate,
+    category,
+    author_slug: authorSlug,
+    outline: outlineLines.length > 0 ? outlineLines.join('\n') : undefined,
+  };
+}
+
+async function handleQueueAdd(raw: string, req: OzRequest): Promise<string> {
+  const parsed = parseQueueInput(raw, req);
+  if ('error' in parsed) return `⚠️ ${parsed.error}`;
+
+  const gh = getGitHubConfig();
+  const data = await loadTopics();
+  const id = nextTopicId(data.topics);
+  const newItem: TopicItem = {
+    id,
+    topic: parsed.topic,
+    target_date: parsed.target_date,
+    category: parsed.category,
+    author_slug: parsed.author_slug,
+    ...(parsed.outline ? { outline: parsed.outline } : {}),
+    status: 'queued',
+    ...(req.telegramUserId ? { added_by: String(req.telegramUserId) } : {}),
+    created_at: toISO(new Date()),
+  };
+
+  // Re-fetch latest right before atomic commit when GitHub PAT is configured
+  let commitSha: string | undefined;
+  if (gh) {
+    const latest = await loadTopics();
+    const idLatest = nextTopicId(latest.topics);
+    newItem.id = idLatest;
+    latest.topics.push(newItem);
+    const content = JSON.stringify(latest, null, 2) + '\n';
+    const commitRes = await commitFilesAtomically(
+      gh.owner,
+      gh.repo,
+      gh.branch,
+      gh.token,
+      [{ path: TOPICS_REL_PATH, content }],
+      `chore(pipeline): queue topic ${idLatest} (${parsed.target_date}) via OZ`,
+    );
+    if (!commitRes.ok) {
+      return `❌ Failed to commit topic to GitHub: ${commitRes.error}`;
+    }
+    commitSha = commitRes.commitSha;
+    try {
+      fs.mkdirSync(path.dirname(TOPICS_ABS_PATH), { recursive: true });
+      fs.writeFileSync(TOPICS_ABS_PATH, content, 'utf8');
+    } catch {
+      /* read-only FS on Vercel is expected */
+    }
+  } else {
+    data.topics.push(newItem);
+    fs.mkdirSync(path.dirname(TOPICS_ABS_PATH), { recursive: true });
+    fs.writeFileSync(TOPICS_ABS_PATH, JSON.stringify(data, null, 2) + '\n', 'utf8');
+  }
+
+  return [
+    `✅ *Topic Queued (${newItem.id})*`,
+    '',
+    `• *Topic:* ${newItem.topic}`,
+    `• *Target Date:* ${newItem.target_date}`,
+    `• *Category:* ${newItem.category} | *Author:* \`${newItem.author_slug}\``,
+    ...(newItem.outline ? [`• *Outline:* ${newItem.outline.slice(0, 200)}`] : []),
+    ...(commitSha ? [`• *GitHub Commit:* \`${commitSha.slice(0, 7)}\``] : ['• *Saved:* Local disk']),
+  ].join('\n');
+}
+
+async function handleDoneCommand(idArg: string): Promise<string> {
+  const targetId = idArg.trim().toUpperCase();
+  if (!targetId) return '⚠️ Specify a topic ID, e.g. `done Q-001`.';
+
+  const gh = getGitHubConfig();
+  const data = await loadTopics();
+  const idx = data.topics.findIndex((t) => t.id.toUpperCase() === targetId);
+  if (idx === -1) {
+    return `❓ Topic \`${targetId}\` not found in \`${TOPICS_REL_PATH}\`.`;
+  }
+
+  data.topics[idx] = {
+    ...data.topics[idx],
+    status: 'written',
+    completed_at: toISO(new Date()),
+  };
+  const content = JSON.stringify(data, null, 2) + '\n';
+
+  let commitSha: string | undefined;
+  if (gh) {
+    const commitRes = await commitFilesAtomically(
+      gh.owner,
+      gh.repo,
+      gh.branch,
+      gh.token,
+      [{ path: TOPICS_REL_PATH, content }],
+      `chore(pipeline): mark ${targetId} as written via OZ`,
+    );
+    if (!commitRes.ok) {
+      return `❌ Failed to update GitHub: ${commitRes.error}`;
+    }
+    commitSha = commitRes.commitSha;
+    try {
+      fs.writeFileSync(TOPICS_ABS_PATH, content, 'utf8');
+    } catch {
+      /* read-only FS on Vercel */
+    }
+  } else {
+    fs.writeFileSync(TOPICS_ABS_PATH, content, 'utf8');
+  }
+
+  return `✅ Marked \`${targetId}\` (*${data.topics[idx].topic}*) as *written*.${commitSha ? ` (\`${commitSha.slice(0, 7)}\`)` : ''}`;
+}
+
+function handleLibraryCommand(queryArg: string): string {
+  const registry = loadRegistry();
+  if (registry.length === 0) return '⚠️ Could not load `content_registry.json`.';
+
+  const q = queryArg.trim().toLowerCase();
+  const sorted = [...registry].sort((a, b) => {
+    const da = a.publishedAt ?? a.published_at ?? a.publishDate ?? a.modifiedDate ?? 0;
+    const db = b.publishedAt ?? b.published_at ?? b.publishDate ?? b.modifiedDate ?? 0;
+    return (new Date(db).getTime() || 0) - (new Date(da).getTime() || 0);
+  });
+
+  const matches = q
+    ? sorted.filter((item) => {
+        const hay = `${item.slug ?? ''} ${item.title ?? ''} ${item.description ?? ''} ${item.subtitle ?? ''} ${item.category ?? ''} ${item.author ?? ''}`.toLowerCase();
+        return hay.includes(q);
+      })
+    : sorted;
+
+  if (matches.length === 0) {
+    return `🔍 No articles matched \`${queryArg}\` across ${registry.length} entries.`;
+  }
+
+  const top = matches.slice(0, 5);
+  const siteUrl = SITE_CONFIG.url.replace(/\/+$/, '');
+  const lines = [
+    q
+      ? `📚 *Site Library: "${queryArg}"* (${matches.length} matches, showing ${top.length})`
+      : `📚 *Site Library* (${registry.length} total, latest ${top.length})`,
+    '',
+  ];
+
+  top.forEach((item, idx) => {
+    const slug = (item.slug ?? '').replace(/^\/+/, '');
+    const jsonDoc = loadArticleJsonByFilePath(item.filePath);
+    const meta = (jsonDoc?.metadata ?? {}) as { title?: string; description?: string };
+    const metaTitle = meta.title ?? item.title ?? slug;
+    const metaDesc = meta.description ?? item.description ?? item.subtitle ?? 'No description';
+
+    lines.push(
+      `${idx + 1}. *${metaTitle}*`,
+      `   *Slug:* \`${slug}\` (${item.category ?? 'News'})`,
+      `   *Desc:* ${metaDesc.slice(0, 155)}`,
+      `   ${item.url ?? `${siteUrl}/${slug}`}`,
+    );
+  });
+
+  lines.push('', 'Tip: Send `meta <slug>` for full SEO character counts.');
+  return lines.join('\n');
+}
+
+function handleMetaCommand(slugArg: string): string {
+  const clean = slugArg.trim().replace(/^\/+/, '').toLowerCase();
+  if (!clean) return '⚠️ Provide a slug, e.g. `meta science-p38-protein-oscillations-cellular-signaling-nature-2026`.';
+
+  const registry = loadRegistry();
+  const hit = registry.find((e) => (e.slug ?? '').replace(/^\/+/, '').toLowerCase() === clean);
+  if (!hit) {
+    return `❓ Slug \`${clean}\` not found in \`content_registry.json\`. Try \`library ${clean}\` to search.`;
+  }
+
+  const jsonDoc = loadArticleJsonByFilePath(hit.filePath);
+  const meta = (jsonDoc?.metadata ?? {}) as { title?: string; description?: string; keywords?: string[] };
+  const h1 = String(jsonDoc?.title ?? hit.title ?? clean);
+  const metaTitle = String(meta.title ?? h1);
+  const metaDesc = String(meta.description ?? hit.description ?? hit.subtitle ?? '');
+  const thumb = String(jsonDoc?.thumbnail_src ?? hit.thumbnail_src ?? 'None');
+  const siteUrl = SITE_CONFIG.url.replace(/\/+$/, '');
+
+  return [
+    `🔎 *SEO Metadata — \`${clean}\`*`,
+    '',
+    `• *H1 (${h1.length} chars):* ${h1}`,
+    `• *Meta Title (${metaTitle.length}/60):* ${metaTitle}`,
+    `• *Meta Desc (${metaDesc.length}/155):* ${metaDesc || 'Missing'}`,
+    `• *Category:* ${hit.category ?? 'News'} | *Author:* ${hit.author ?? 'Editorial'}`,
+    `• *Thumbnail:* ${thumb}`,
+    `• *URL:* ${hit.url ?? `${siteUrl}/${clean}`}`,
+  ].join('\n');
+}
+
 async function handleAlfasaStatus(): Promise<string> {
   const registry = loadRegistry();
   const news = registry.filter((e) => e.lifecycle === 'news').length;
   const review = registry.filter((e) => e.lifecycle === 'review').length;
   const featured = registry.filter((e) => e.lifecycle === 'feature').length;
 
-  let draftCount: number | string = 'N/A';
-  const service = createServiceClient();
-  if (service) {
-    const { count } = await service
-      .from('articles')
-      .select('id', { count: 'exact', head: true })
-      .eq('brand_slug', 'ozone')
-      .eq('status', 'draft');
-    if (typeof count === 'number') draftCount = count;
+  const topicsData = await loadTopics();
+  const queued = topicsData.topics
+    .filter((t) => t.status === 'queued')
+    .sort((a, b) => a.target_date.localeCompare(b.target_date));
+
+  const lines = ['📊 *Alfasa Session Briefing — OzoneNews*', ''];
+
+  if (queued.length > 0) {
+    lines.push(`*Upcoming Queued Topics (${queued.length}):*`);
+    queued.slice(0, 5).forEach((t) => {
+      const dueFlag = isDueWithin48h(t.target_date) ? '⚠️ DUE ' : '';
+      lines.push(`• \`${t.id}\` ${dueFlag}[${t.target_date}] *${t.topic}* (${t.category})`);
+    });
+    lines.push('');
+  } else {
+    lines.push('• *Topic Queue:* 0 queued (`queue YYYY-MM-DD | Category | Topic`)', '');
   }
 
-  return [
-    '📊 *Alfasa Session Briefing — OzoneNews*',
-    '',
+  lines.push(
     `• Registry: *${registry.length}* total (${news} news | ${review} in review | ${featured} featured)`,
-    `• Pending Supabase Drafts: *${draftCount}*`,
     `• Registered Authors: *${KNOWN_AUTHOR_SLUGS.length}*`,
     '',
     '*OStandard Quick Rules:*',
@@ -202,40 +613,8 @@ async function handleAlfasaStatus(): Promise<string> {
     '• H1 ≤ 70 chars | Meta title ≤ 60 chars | Meta desc 130–155 chars',
     '• Min 4 internal links + 1 primary scientific source link',
     '• Unbiased, fact-based reporting (no hype/clickbait)',
-  ].join('\n');
-}
+  );
 
-async function handleDraftsCommand(): Promise<string> {
-  const service = createServiceClient();
-  if (!service) {
-    return '⚠️ Supabase service client not configured.';
-  }
-
-  const { data, error } = await service
-    .from('articles')
-    .select('slug, title, category, author_name, updated_at')
-    .eq('brand_slug', 'ozone')
-    .eq('status', 'draft')
-    .order('updated_at', { ascending: false })
-    .limit(10);
-
-  if (error) {
-    return `⚠️ Failed to fetch drafts: ${error.message}`;
-  }
-
-  if (!data || data.length === 0) {
-    return '✅ No pending drafts in Supabase right now.';
-  }
-
-  const siteUrl = SITE_CONFIG.url.replace(/\/+$/, '');
-  const lines = [`📝 *Pending Drafts (${data.length})*`, ''];
-  data.forEach((d, idx) => {
-    lines.push(
-      `${idx + 1}. *${d.title || d.slug}*`,
-      `   ${d.category ?? 'Science'} | ${d.author_name ?? 'Unknown'}`,
-      `   Review: ${siteUrl}/admin/articles/edit/${d.slug}`,
-    );
-  });
   return lines.join('\n');
 }
 
@@ -291,6 +670,7 @@ async function handleDraftSubmission(jsonRaw: string, req: OzRequest): Promise<s
 
   const siteUrl = SITE_CONFIG.url.replace(/\/+$/, '');
   const canonicalUrl = `${siteUrl}/${slug}`;
+  const thumbnailSrc = payload.thumbnail_src?.trim() || `${siteUrl}/api/og?slug=${slug}`;
   const iso = toISO(now);
   const displayDate = now.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
@@ -315,8 +695,8 @@ async function handleDraftSubmission(jsonRaw: string, req: OzRequest): Promise<s
     author_slug: author.slug,
     published_at: iso,
     publish_date: displayDate,
-    thumbnail_src: payload.thumbnail_src?.trim() ?? null,
-    thumbnail_alt: payload.thumbnail_alt?.trim() ?? null,
+    thumbnail_src: thumbnailSrc,
+    thumbnail_alt: payload.thumbnail_alt?.trim() ?? payload.title.trim(),
     tags,
     content_html: payload.content_html,
     metadata: {
@@ -327,9 +707,7 @@ async function handleDraftSubmission(jsonRaw: string, req: OzRequest): Promise<s
       openGraph: {
         title: metaTitle,
         description: metaDesc,
-        ...(payload.thumbnail_src
-          ? { images: [{ url: payload.thumbnail_src.trim(), width: 1200, height: 630 }] }
-          : {}),
+        images: [{ url: thumbnailSrc, width: 1200, height: 630 }],
       },
     },
   };
@@ -349,42 +727,14 @@ async function handleDraftSubmission(jsonRaw: string, req: OzRequest): Promise<s
     return lines.join('\n');
   }
 
-  const service = createServiceClient();
-  if (!service) {
-    return '⚠️ Alfred Gate passed, but Supabase service client is not configured to save drafts.';
-  }
-
-  const { error } = await service
-    .from('articles')
-    .upsert(
-      {
-        ...articleDoc,
-        status: 'draft',
-        brand_slug: 'ozone',
-        extra: {
-          author_role: author.jobTitle,
-          keywords,
-          ...(payload.sources ? { sources: payload.sources } : {}),
-          submitted_via: 'telegram_oz',
-          ...(req.telegramUserId ? { telegram_user_id: String(req.telegramUserId) } : {}),
-        },
-      },
-      { onConflict: 'slug' },
-    );
-
-  if (error) {
-    return `⚠️ Alfred Gate passed (${result.score}/100), but Supabase draft save failed: ${error.message}`;
-  }
-
   const lines = [
-    `✅ *Draft Saved for Editorial Review*`,
+    `✅ *Alfred Gate Passed*`,
     '',
     `• *Title:* ${articleDoc.title}`,
     `• *Slug:* \`${slug}\``,
     `• *Author:* ${author.name} (\`${author.slug}\`)`,
     `• *Alfred E-E-A-T Score:* *${result.score}/100 (Grade ${result.grade})*`,
     `• *Stats:* ${result.wordCount} words | ${result.internalLinks} internal | ${result.externalLinks} external (${result.primarySourceLinks} primary)`,
-    `• *Review in CMS:* ${siteUrl}/admin/articles/edit/${slug}`,
   ];
 
   if (result.warnings.length > 0) {
@@ -407,7 +757,11 @@ export async function handleOzMessage(req: OzRequest): Promise<string> {
     return handleDraftSubmission(jsonPayload, req);
   }
 
-  // Strip leading slash or "oz" / "ozone" prefix
+  // Multi-line topic outline ("topic: ..." + "date: ...")
+  if (/^\s*topic\s*:/im.test(text)) {
+    return handleQueueAdd(text, req);
+  }
+
   const cleaned = text
     .replace(/^\/+/, '')
     .replace(/^(oz|ozone)\s+/i, '')
@@ -422,20 +776,36 @@ export async function handleOzMessage(req: OzRequest): Promise<string> {
     return handleAlfasaStatus();
   }
 
-  if (lower === 'drafts') {
-    return handleDraftsCommand();
+  if (lower === 'topics' || lower === 'queue') {
+    return handleTopicsList();
+  }
+
+  if (/^queue\s+/i.test(cleaned)) {
+    return handleQueueAdd(cleaned, req);
+  }
+
+  if (/^done\s+/i.test(cleaned)) {
+    return handleDoneCommand(cleaned.replace(/^done\s+/i, ''));
+  }
+
+  if (lower === 'library' || lower === 'browse' || /^(?:library|browse|search)\s+/i.test(cleaned)) {
+    const queryArg = cleaned.replace(/^(?:library|browse|search)\s*/i, '');
+    return handleLibraryCommand(queryArg);
+  }
+
+  if (/^meta\s+/i.test(cleaned)) {
+    return handleMetaCommand(cleaned.replace(/^meta\s+/i, ''));
   }
 
   if (lower === 'authors') {
     return handleAuthorsCommand();
   }
 
-  // Matches: "alfred 3", "alfanso 5", "last 3", "alfred", "last", "3"
   const lastMatch = lower.match(/^(?:alfred|alfanso|last)?\s*(\d+)?$/);
   if (lastMatch && (/^(?:alfred|alfanso|last)\b/.test(lower) || /^\d+$/.test(lower))) {
     const n = lastMatch[1] ? parseInt(lastMatch[1], 10) : 3;
     return handleLastCommand(n);
   }
 
-  return `❓ Unrecognized command: \`${text.slice(0, 60)}\`\n\nSend \`help\` for OZ commands, or paste a JSON article payload to submit a draft.`;
+  return `❓ Unrecognized command: \`${text.slice(0, 60)}\`\n\nSend \`help\` for OZ commands, or \`queue YYYY-MM-DD | Category | Topic\`.`;
 }

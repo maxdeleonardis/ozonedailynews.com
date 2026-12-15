@@ -4,6 +4,9 @@
 // For admin writes, use SUPABASE_SERVICE_ROLE_KEY (never NEXT_PUBLIC_).
 
 import { createClient as createSupabaseClient } from '@supabase/supabase-js';
+import { createSSRClient } from './ssr';
+
+export const createAuthClient = createSSRClient;
 
 export async function createClient() {
   const url  = process.env.NEXT_PUBLIC_SUPABASE_URL;

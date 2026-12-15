@@ -15,7 +15,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
-import { createClient, createServiceClient } from '@/lib/supabase/server';
 import { getAllEntries } from '@/lib/registry-service';
 import registryData from '@/content/static/content_registry.json';
 
@@ -84,27 +83,6 @@ function findArticle(slug: string): ArticleMeta | null {
   return null;
 }
 
-// Supabase: check for journalist-approved thumbnail from Media Factory
-
-async function getApprovedThumbnailUrl(articleId: string): Promise<string | null> {
-  try {
-    const supabase = await createClient();
-    if (!supabase) return null;
-
-    const { data } = await supabase
-      .from('article_thumbnails')
-      .select('generated_url')
-      .eq('source_table', 'articles')
-      .eq('source_id', articleId)
-      .eq('status', 'ready')
-      .maybeSingle();
-
-    return data?.generated_url ?? null;
-  } catch {
-    return null;
-  }
-}
-
 // Build Satori generate URL from article metadata
 
 function buildSatoriUrl(article: ArticleMeta, slug: string): string {
@@ -166,34 +144,7 @@ export async function GET(req: NextRequest) {
     }
   }
   if (!article) {
-    const sb = createServiceClient() ?? (await createClient());
-    if (sb) {
-      const { data } = await sb
-        .from('articles')
-        .select('id, title, subtitle, category, author_name, breaking')
-        .eq('slug', slug.replace(/^\/+/, ''))
-        .maybeSingle();
-      if (data) {
-        article = data as ArticleMeta;
-      }
-    }
-  }
-  if (!article) {
     return new NextResponse(`Article not found: ${slug}`, { status: 404 });
-  }
-
-  // 2. Check Supabase for a journalist-approved thumbnail from Media Factory
-  if (article.id) {
-    const approvedUrl = await getApprovedThumbnailUrl(article.id);
-    if (approvedUrl) {
-      return NextResponse.redirect(approvedUrl, {
-        status: 302,
-        headers: {
-          'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
-          'X-OG-Source': 'media-factory',
-        },
-      });
-    }
   }
 
   // 3. Proxy to Satori Media Factory API — returns PNG directly

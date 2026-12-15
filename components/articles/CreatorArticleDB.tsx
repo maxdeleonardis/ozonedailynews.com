@@ -18,7 +18,6 @@
 import fs from 'fs';
 import path from 'path';
 import { notFound } from 'next/navigation';
-import { createClient } from '@/lib/supabase/server';
 import CreatorArticle from './CreatorArticle';
 import { ContentRenderer } from './ContentRenderer';
 
@@ -78,19 +77,7 @@ interface CreatorArticleDBProps {
 }
 
 export async function CreatorArticleDB({ slug }: CreatorArticleDBProps) {
-  let rowRaw: Record<string, unknown> | null = loadStaticRow(slug);
-  if (!rowRaw) {
-    const supabase = await createClient();
-    if (supabase) {
-      const { data } = await supabase
-        .from('creator_articles')
-        .select('*')
-        .eq('slug', slug)
-        .eq('status', 'published')
-        .single();
-      rowRaw = data ?? null;
-    }
-  }
+  const rowRaw: Record<string, unknown> | null = loadStaticRow(slug);
   if (!rowRaw) notFound();
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const row = rowRaw as any;

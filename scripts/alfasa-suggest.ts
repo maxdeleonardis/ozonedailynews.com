@@ -8,6 +8,7 @@ import path from 'path';
 
 const SESSION_LOG = path.join(process.cwd(), '.alfasa', 'session_log.json');
 const REGISTRY_PATH = path.join(process.cwd(), 'content', 'static', 'content_registry.json');
+const TOPICS_PATH = path.join(process.cwd(), 'content', 'pipeline', 'topics.json');
 
 // ─── Load data ────────────────────────────────────────────────────────────────
 
@@ -43,6 +44,33 @@ try {
 console.log('\n╔══════════════════════════════════════════════════════════════╗');
 console.log('║              ALFASA SESSION BRIEFING                        ║');
 console.log('╚══════════════════════════════════════════════════════════════╝');
+
+// Queued Topics (from content/pipeline/topics.json)
+interface QueuedTopic {
+  id: string;
+  topic: string;
+  target_date: string;
+  category: string;
+  author_slug: string;
+  status: string;
+}
+try {
+  const topicsRaw = JSON.parse(fs.readFileSync(TOPICS_PATH, 'utf8')) as { topics?: QueuedTopic[] };
+  const queued = (topicsRaw.topics ?? [])
+    .filter((t) => t.status === 'queued')
+    .sort((a, b) => a.target_date.localeCompare(b.target_date));
+  if (queued.length > 0) {
+    console.log(`\n  Upcoming Queued Topics (${queued.length}):`);
+    for (const t of queued.slice(0, 8)) {
+      const ts = new Date(`${t.target_date}T23:59:59`).getTime();
+      const dueSoon = !Number.isNaN(ts) && ts - Date.now() <= 48 * 60 * 60 * 1000;
+      const badge = dueSoon ? '⚠️ DUE ' : '  •   ';
+      console.log(`    ${badge}[${t.id}] ${t.target_date}  ${t.category.padEnd(7)}  ${t.topic} (${t.author_slug})`);
+    }
+  }
+} catch {
+  /* ignore if topics.json missing */
+}
 
 // Recent publishes
 const recent = sessionLog.slice(-5).reverse();

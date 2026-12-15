@@ -30,12 +30,16 @@ Writers and editors can query published articles, inspect registry/draft status,
 
 | Command | Aliases | What It Does |
 |---|---|---|
-| `alfred 3` | `alfred [N]`, `last [N]`, `ozone alfred [N]`, `/alfred` | Lists the last `N` published articles from `content_registry.json` (`default: 3`, `max: 10`) with category, author, date, and URL. |
-| `alfasa` | `status`, `briefing`, `/alfasa` | Shows the Alfasa session briefing: total registry count, news/review/featured breakdown, pending Supabase draft count, registered authors, and OStandard quick rules. |
-| `drafts` | `/drafts` | Lists up to 10 pending `status = 'draft'` articles in Supabase awaiting manual review, with `/admin/articles/edit/<slug>` links. |
+| `queue 2026-12-16 \| Space \| Topic` | multi-line `topic:` / `date:` / `outline:` | Queues a topic + target date + outline into `content/pipeline/topics.json` via GitHub PAT. |
+| `topics` | `queue` | Lists all `queued` topics sorted by `target_date` (highlights items due within 48h). |
+| `done Q-001` | — | Marks a queued topic ID as `written` in `content/pipeline/topics.json`. |
+| `library [query]` | `browse`, `search` | Searches/browses site articles showing **meta titles, meta descriptions, slugs, and URLs**. |
+| `meta <slug>` | — | Displays full SEO metadata (H1, meta title/desc lengths, thumbnail, URL) for a slug. |
+| `alfred 3` | `alfred [N]`, `last [N]`, `ozone alfred [N]`, `/alfred` | Lists the last `N` published articles from `content_registry.json` (`default: 3`, `max: 10`). |
+| `alfasa` | `status`, `briefing`, `/alfasa` | Shows upcoming queued topics, registry counts, registered authors, and OStandard quick rules. |
 | `authors` | `/authors` | Lists all registered E-E-A-T author slugs and roles from `lib/authors.ts`. |
-| `help` | `/start`, `/help` | Displays the OZ command guide and writer submission rules. |
-| `{ ... }` or `.json` file | — | Validates an article JSON payload through Alfred Core and saves passing articles as Supabase drafts. |
+| `help` | `/start`, `/help` | Displays the OZ command guide. |
+| `{ ... }` or `.json` file | — | Validates an article JSON payload through Alfred Core. |
 
 ---
 

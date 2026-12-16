@@ -33,6 +33,8 @@ Writers and editors can query published articles, inspect registry/draft status,
 | `queue 2026-12-16 \| Space \| Topic` | multi-line `topic:` / `date:` / `outline:` | Queues a topic + target date + outline into `content/pipeline/topics.json` via GitHub PAT. |
 | `topics` | `queue` | Lists all `queued` topics sorted by `target_date` (highlights items due within 48h). |
 | `done Q-001` | — | Marks a queued topic ID as `written` in `content/pipeline/topics.json`. |
+| `draft Q-001` | `draft Q-001 force` | Scaffolds an OStandard + GEO skeleton into `content/drafts/<slug>.json` (never rendered on site) with schedule, 5 pre-wired internal links, outline H2s, and outline sources. Topic moves to `drafting`. |
+| `drafts` | — | Lists topics currently in `drafting` with their draft file paths. |
 | `library [query]` | `browse`, `search` | Searches/browses site articles showing **meta titles, meta descriptions, slugs, and URLs**. |
 | `meta <slug>` | — | Displays full SEO metadata (H1, meta title/desc lengths, thumbnail, URL) for a slug. |
 | `alfred 3` | `alfred [N]`, `last [N]`, `ozone alfred [N]`, `/alfred` | Lists the last `N` published articles from `content_registry.json` (`default: 3`, `max: 10`). |

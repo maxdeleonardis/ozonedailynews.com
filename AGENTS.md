@@ -204,13 +204,14 @@ This persists across reboots. If it ever reverts (DHCP overwrite), run again.
 
 ---
 
-## Satori Thumbnail API
+## Satori Thumbnail API (Cinematic Artwork + Branded Composite)
 
-- **When to mint:** Mint thumbnails **at the time of writing** (immediately after creating the article JSON), not when publishing.
-- **Endpoint:** `POST https://satori-neon.vercel.app/api/v1/fetch-article`
-- **Body:** `{ "url": "https://www.ozonedailynews.com/category/slug" }`
-- **Returns:** `{ title, subtitle, imageUrl, slug, brandSlug }`
-- **`imageUrl`** is written to `thumbnail_src`, `hero_image.src`, and OG images array
-- **No auth required**
+- **When to mint:** Generate and wire the thumbnail **at the time of writing** (immediately after creating the article JSON), not when publishing.
+- **Step 1 — Generate 16:9 Editorial Artwork:** Create a text-free 16:9 editorial illustration (via `image-generator` / Nano Banana) and upload it to Supabase Storage `media` bucket at `thumbnails/<slug>/hero.jpg` (with optional local backup at `public/thumbnails/<slug>.jpg`).
+- **Step 2 — Wire into Article JSON:**
+  - `hero_image`: `{ "src": "https://vgxzkkigomwmdxtwazeg.supabase.co/storage/v1/object/public/media/thumbnails/<slug>/hero.jpg", "alt": "<article title>" }`
+  - `thumbnail_src`: `"/api/og?slug=<slug>"` (relative path so it resolves on both `localhost:3000` and production; append `&v=2` if busting a cached render).
+- **Step 3 — Satori Cinematic Composite (`app/api/og/route.tsx`):** When `hero_image.src` is a public `https://` URL, `/api/og` automatically passes `image_url=<hero_image.src>` and `layout=cinematic` to `https://satori-neon.vercel.app/api/v1/generate`, compositing the artwork with OzoneNews branding and the article headline (falling back to `layout=standard` only if `hero_image.src` is absent).
+- **Legacy / Live Fetch Endpoint:** `POST https://satori-neon.vercel.app/api/v1/fetch-article` (`{ "url": "https://www.ozonedailynews.com/category/slug" }`) — only works after the article URL is live in production.
 - **CLI:** `npm run mint:thumbnails [--slug <slug>] [--force] [--dry]`
 - **CMS:** Purple ⚡ button in Thumbnail section of the article editor

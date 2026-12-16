@@ -98,8 +98,10 @@ function buildSatoriUrl(article: ArticleMeta, slug: string): string {
   const heroSrc = article.hero_image?.src;
   if (heroSrc && !heroSrc.includes('/api/og') && heroSrc.startsWith('http')) {
     u.searchParams.set('image_url', heroSrc);
+    u.searchParams.set('layout', 'cinematic');
+  } else {
+    u.searchParams.set('layout', 'standard');
   }
-  u.searchParams.set('layout', 'standard');
   return u.toString();
 }
 

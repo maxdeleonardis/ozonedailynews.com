@@ -53,19 +53,21 @@ interface QueuedTopic {
   category: string;
   author_slug: string;
   status: string;
+  draft_path?: string;
 }
 try {
   const topicsRaw = JSON.parse(fs.readFileSync(TOPICS_PATH, 'utf8')) as { topics?: QueuedTopic[] };
   const queued = (topicsRaw.topics ?? [])
-    .filter((t) => t.status === 'queued')
+    .filter((t) => t.status === 'queued' || t.status === 'drafting')
     .sort((a, b) => a.target_date.localeCompare(b.target_date));
   if (queued.length > 0) {
-    console.log(`\n  Upcoming Queued Topics (${queued.length}):`);
+    console.log(`\n  Open Topics (${queued.length}):`);
     for (const t of queued.slice(0, 8)) {
       const ts = new Date(`${t.target_date}T23:59:59`).getTime();
       const dueSoon = !Number.isNaN(ts) && ts - Date.now() <= 48 * 60 * 60 * 1000;
       const badge = dueSoon ? '⚠️ DUE ' : '  •   ';
-      console.log(`    ${badge}[${t.id}] ${t.target_date}  ${t.category.padEnd(7)}  ${t.topic} (${t.author_slug})`);
+      const stage = t.status === 'drafting' ? `  ✏️  ${t.draft_path ?? ''}` : '';
+      console.log(`    ${badge}[${t.id}] ${t.target_date}  ${t.category.padEnd(7)}  ${t.topic} (${t.author_slug})${stage}`);
     }
   }
 } catch {

@@ -55,6 +55,9 @@ interface WriterPayload {
     description?: string;
     keywords?: string[];
   };
+  _draft?: {
+    topic_id?: string;
+  };
 }
 
 function getFlag(args: string[], flag: string): string | undefined {
@@ -151,7 +154,7 @@ function main() {
 
   const siteUrl = SITE_CONFIG.url.replace(/\/+$/, '');
   const canonicalUrl = `${siteUrl}/${slug}`;
-  const thumbnailSrc = payload.thumbnail_src?.trim() || `${siteUrl}/api/og?slug=${slug}`;
+  const thumbnailSrc = payload.thumbnail_src?.trim() || `/api/og?slug=${slug}`;
   const iso = toISO(now);
   const displayDate = now.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
@@ -237,6 +240,35 @@ function main() {
     });
   }
 
+  // Promoted from content/drafts/? Close the loop: mark topic written + remove draft.
+  let promotedTopicId: string | null = null;
+  if (!dry && payload._draft?.topic_id) {
+    promotedTopicId = payload._draft.topic_id;
+    const topicsPath = path.join(process.cwd(), 'content', 'pipeline', 'topics.json');
+    try {
+      const topicsData = JSON.parse(fs.readFileSync(topicsPath, 'utf8')) as {
+        topics?: Array<Record<string, unknown>>;
+      };
+      const list = Array.isArray(topicsData.topics) ? topicsData.topics : [];
+      const hit = list.find((t) => String(t.id).toUpperCase() === promotedTopicId!.toUpperCase());
+      if (hit) {
+        hit.status = 'written';
+        hit.published_slug = slug;
+        hit.completed_at = iso;
+        fs.writeFileSync(topicsPath, JSON.stringify({ topics: list }, null, 2) + '\n', 'utf8');
+      }
+    } catch {
+      /* topics.json missing is non-fatal */
+    }
+    if (inputPath) {
+      const resolvedInput = path.resolve(inputPath);
+      const draftsDir = path.join(process.cwd(), 'content', 'drafts') + path.sep;
+      if (resolvedInput.startsWith(draftsDir) && fs.existsSync(resolvedInput)) {
+        fs.unlinkSync(resolvedInput);
+      }
+    }
+  }
+
   console.log(
     JSON.stringify(
       {
@@ -246,6 +278,7 @@ function main() {
         filePath: relPath,
         url: canonicalUrl,
         author: author.slug,
+        ...(promotedTopicId ? { promotedTopicId } : {}),
         ...result,
       },
       null,

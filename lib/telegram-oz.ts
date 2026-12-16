@@ -11,6 +11,8 @@
  *   queue <date>|<cat>|<topic> — queue a topic/outline into content/pipeline/topics.json (GitHub PAT)
  *   topics, queue              — list queued topics sorted by target_date
  *   done <id>                  — mark queued topic (e.g. Q-001) as written
+ *   draft <id> [force]         — scaffold OStandard + GEO skeleton into content/drafts/<slug>.json
+ *   drafts                     — list topics currently in drafting
  *   library [query|category]   — browse site articles with meta titles & descriptions
  *   meta <slug>                — inspect full SEO metadata for an article slug
  *   authors                    — registered E-E-A-T authors from lib/authors.ts
@@ -23,6 +25,7 @@ import { AUTHORS, KNOWN_AUTHOR_SLUGS } from './authors';
 import { evaluateArticle } from './alfred-core';
 import { SITE_CONFIG } from './site-config';
 import { commitFilesAtomically, ghFetch } from './github-commit';
+import { buildDraftScaffold } from './draft-scaffold';
 
 const VALID_CATEGORIES = ['Science', 'Space', 'Earth', 'Tech', 'News', 'World'] as const;
 const TOPICS_REL_PATH = 'content/pipeline/topics.json';
@@ -59,10 +62,14 @@ export interface TopicItem {
   category: string;
   author_slug: string;
   outline?: string;
-  status: 'queued' | 'written';
+  status: 'queued' | 'drafting' | 'written';
   added_by?: string;
   created_at: string;
   completed_at?: string;
+  draft_path?: string;
+  draft_slug?: string;
+  drafted_at?: string;
+  published_slug?: string;
 }
 
 interface TopicsFile {
@@ -231,6 +238,8 @@ function formatHelp(): string {
     '• Multi-line: `topic:`, `date:`, `category:`, `author:`, `outline:`',
     '• `topics` or `queue` — View queued topics by target date',
     '• `done Q-001` — Mark a queued topic as written',
+    '• `draft Q-001` — Scaffold an OStandard + GEO draft skeleton',
+    '• `drafts` — List topics currently being drafted',
     '',
     '*Site Library & SEO Commands:*',
     '• `library [keyword|category]` — Browse meta titles & descriptions',
@@ -287,25 +296,143 @@ function handleLastCommand(count: number): string {
 async function handleTopicsList(): Promise<string> {
   const data = await loadTopics();
   const queued = data.topics
-    .filter((t) => t.status === 'queued')
+    .filter((t) => t.status === 'queued' || t.status === 'drafting')
     .sort((a, b) => a.target_date.localeCompare(b.target_date));
 
   if (queued.length === 0) {
     return '📭 *Topic Queue is empty.*\n\nAdd one with:\n`queue 2026-12-16 | Space | Your Article Topic`';
   }
 
-  const lines = [`📋 *Queued Topics (${queued.length})*`, ''];
+  const lines = [`📋 *Open Topics (${queued.length})*`, ''];
   queued.slice(0, 15).forEach((t) => {
     const urgent = isDueWithin48h(t.target_date) ? '⚠️ DUE SOON · ' : '';
+    const stage = t.status === 'drafting' ? '✏️ DRAFTING · ' : '';
     lines.push(
       `• \`${t.id}\` — *${t.topic}*`,
-      `  ${urgent}${t.target_date} | ${t.category} | \`${t.author_slug}\``,
+      `  ${stage}${urgent}${t.target_date} | ${t.category} | \`${t.author_slug}\``,
     );
     if (t.outline) {
       lines.push(`  _${t.outline.replace(/\s+/g, ' ').slice(0, 100)}_`);
     }
   });
-  lines.push('', 'Mark complete with `done Q-001`.');
+  lines.push('', 'Scaffold with `draft Q-001`, mark complete with `done Q-001`.');
+  return lines.join('\n');
+}
+
+async function handleDraftCommand(argRaw: string): Promise<string> {
+  const parts = argRaw.trim().split(/\s+/);
+  const targetId = (parts[0] ?? '').toUpperCase();
+  const force = parts.slice(1).some((p) => p.toLowerCase() === 'force');
+  if (!targetId) return '⚠️ Specify a topic ID, e.g. `draft Q-001`.';
+
+  const gh = getGitHubConfig();
+  // Always re-read the latest queue right before committing (SHA safety)
+  const data = await loadTopics();
+  const idx = data.topics.findIndex((t) => t.id.toUpperCase() === targetId);
+  if (idx === -1) {
+    return `❓ Topic \`${targetId}\` not found. Send \`topics\` to see open IDs.`;
+  }
+  const topic = data.topics[idx];
+
+  if (topic.status === 'written') {
+    return `ℹ️ \`${targetId}\` is already marked *written*${topic.published_slug ? ` (\`${topic.published_slug}\`)` : ''}.`;
+  }
+  if (topic.status === 'drafting' && topic.draft_path && !force) {
+    return `✏️ \`${targetId}\` already has a draft at \`${topic.draft_path}\`.\nSend \`draft ${targetId} force\` to regenerate it.`;
+  }
+
+  const scaffold = buildDraftScaffold({
+    id: topic.id,
+    topic: topic.topic,
+    target_date: topic.target_date,
+    category: topic.category,
+    author_slug: topic.author_slug,
+    outline: topic.outline,
+  });
+
+  data.topics[idx] = {
+    ...topic,
+    status: 'drafting',
+    draft_path: scaffold.relPath,
+    draft_slug: scaffold.slug,
+    drafted_at: toISO(new Date()),
+  };
+
+  const draftContent = JSON.stringify(scaffold.json, null, 2) + '\n';
+  const topicsContent = JSON.stringify(data, null, 2) + '\n';
+
+  let commitSha: string | undefined;
+  if (gh) {
+    const commitRes = await commitFilesAtomically(
+      gh.owner,
+      gh.repo,
+      gh.branch,
+      gh.token,
+      [
+        { path: scaffold.relPath, content: draftContent },
+        { path: TOPICS_REL_PATH, content: topicsContent },
+      ],
+      `chore(drafts): scaffold ${targetId} ${scaffold.slug} via OZ`,
+    );
+    if (!commitRes.ok) {
+      return `❌ Failed to commit draft to GitHub: ${commitRes.error}`;
+    }
+    commitSha = commitRes.commitSha;
+  }
+
+  // Mirror to local disk (no-op failure on read-only Vercel FS)
+  try {
+    const draftAbs = path.join(process.cwd(), scaffold.relPath);
+    fs.mkdirSync(path.dirname(draftAbs), { recursive: true });
+    fs.writeFileSync(draftAbs, draftContent, 'utf8');
+    fs.mkdirSync(path.dirname(TOPICS_ABS_PATH), { recursive: true });
+    fs.writeFileSync(TOPICS_ABS_PATH, topicsContent, 'utf8');
+  } catch {
+    if (!gh) return '❌ Could not write draft to local disk.';
+  }
+
+  const ghLink = gh
+    ? `https://github.com/${gh.owner}/${gh.repo}/blob/${gh.branch}/${scaffold.relPath}`
+    : null;
+
+  return [
+    `✏️ *Draft Scaffolded (${targetId})*`,
+    '',
+    `• *Topic:* ${topic.topic}`,
+    `• *Slug:* \`${scaffold.slug}\``,
+    `• *File:* \`${scaffold.relPath}\``,
+    `• *Scheduled:* ${topic.target_date} 9:00 AM CST | *Author:* \`${topic.author_slug}\``,
+    `• *Sections:* ${scaffold.sectionCount} H2s | *Sources:* ${scaffold.sourceCount} from outline`,
+    '',
+    `*Internal Links Pre-Wired (${scaffold.internalLinks.length}):*`,
+    ...scaffold.internalLinks.map((l) => `• ${l.title} (\`${l.href}\`)`),
+    '',
+    ...(commitSha ? [`• *GitHub Commit:* \`${commitSha.slice(0, 7)}\``] : ['• *Saved:* Local disk']),
+    ...(ghLink ? [ghLink] : []),
+    '',
+    '*Next:* fill every `[FILL: ...]` marker, then run:',
+    `\`npm run writer -- --input ${scaffold.relPath}\``,
+  ].join('\n');
+}
+
+async function handleDraftsList(): Promise<string> {
+  const data = await loadTopics();
+  const drafting = data.topics
+    .filter((t) => t.status === 'drafting')
+    .sort((a, b) => a.target_date.localeCompare(b.target_date));
+
+  if (drafting.length === 0) {
+    return '📭 *No topics in drafting.*\n\nStart one with `draft Q-001`.';
+  }
+
+  const lines = [`✏️ *Drafts In Progress (${drafting.length})*`, ''];
+  drafting.forEach((t) => {
+    const urgent = isDueWithin48h(t.target_date) ? '⚠️ DUE SOON · ' : '';
+    lines.push(
+      `• \`${t.id}\` — *${t.topic}*`,
+      `  ${urgent}${t.target_date} | \`${t.draft_path ?? 'no file'}\``,
+    );
+  });
   return lines.join('\n');
 }
 
@@ -588,16 +715,18 @@ async function handleAlfasaStatus(): Promise<string> {
 
   const topicsData = await loadTopics();
   const queued = topicsData.topics
-    .filter((t) => t.status === 'queued')
+    .filter((t) => t.status === 'queued' || t.status === 'drafting')
     .sort((a, b) => a.target_date.localeCompare(b.target_date));
 
   const lines = ['📊 *Alfasa Session Briefing — OzoneNews*', ''];
 
   if (queued.length > 0) {
-    lines.push(`*Upcoming Queued Topics (${queued.length}):*`);
+    const draftingCount = queued.filter((t) => t.status === 'drafting').length;
+    lines.push(`*Open Topics (${queued.length}, ${draftingCount} drafting):*`);
     queued.slice(0, 5).forEach((t) => {
       const dueFlag = isDueWithin48h(t.target_date) ? '⚠️ DUE ' : '';
-      lines.push(`• \`${t.id}\` ${dueFlag}[${t.target_date}] *${t.topic}* (${t.category})`);
+      const stage = t.status === 'drafting' ? '✏️ ' : '';
+      lines.push(`• \`${t.id}\` ${stage}${dueFlag}[${t.target_date}] *${t.topic}* (${t.category})`);
     });
     lines.push('');
   } else {
@@ -786,6 +915,14 @@ export async function handleOzMessage(req: OzRequest): Promise<string> {
 
   if (/^done\s+/i.test(cleaned)) {
     return handleDoneCommand(cleaned.replace(/^done\s+/i, ''));
+  }
+
+  if (lower === 'drafts') {
+    return handleDraftsList();
+  }
+
+  if (/^draft\s+/i.test(cleaned)) {
+    return handleDraftCommand(cleaned.replace(/^draft\s+/i, ''));
   }
 
   if (lower === 'library' || lower === 'browse' || /^(?:library|browse|search)\s+/i.test(cleaned)) {

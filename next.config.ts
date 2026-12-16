@@ -6,7 +6,8 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "**" },
     ],
     localPatterns: [
-      { pathname: "/api/og/**", search: "?slug=*" },
+      { pathname: "/api/og" },
+      { pathname: "/api/og/**" },
       { pathname: "/thumbnails/**" },
     ],
   },

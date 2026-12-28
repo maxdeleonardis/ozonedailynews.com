@@ -2,7 +2,6 @@ import Link from "next/link";
 import React from "react";
 import ArticleViewTracker from '@/components/articles/ArticleViewTracker';
 import RelatedArticles from '@/components/discovery/RelatedArticles';
-import { RelatedCarousel } from '@/components/discovery/RelatedCarousel';
 import ArticleFooter from '@/components/articles/ArticleFooter';
 import { HubBacklink } from '@/components/HubBacklink';
 import ArticleTOC from '@/components/articles/ArticleTOC';
@@ -969,11 +968,6 @@ export function NewsArticle({
         <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800">
           <div className="mb-8">
             <HubBacklink category={category} topicTag={topicTag} />
-            <RelatedCarousel
-              currentSlug={slug ?? ''}
-              category={category}
-              tags={tags}
-            />
           </div>
           <ArticleFooter
             slug={slug ?? ''}

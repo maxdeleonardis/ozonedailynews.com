@@ -168,6 +168,7 @@ export async function POST(req: NextRequest) {
     parentId?: string | null;
     replyToUsername?: string;
     tag?: 'source' | 'context' | 'question' | 'discussion';
+    discordOnly?: boolean;
   };
   try {
     body = await req.json();
@@ -198,15 +199,15 @@ export async function POST(req: NextRequest) {
   const { data: { user } } = await authSupabase.auth.getUser();
 
   if (!user?.id || user.is_anonymous) {
-    return NextResponse.json({ error: 'Sign in with Discord to comment.' }, { status: 401 });
+    return NextResponse.json({ error: 'Sign in to comment.' }, { status: 401 });
   }
 
   const discordIdentity = user.identities?.find((id: { provider?: string }) => id.provider === 'discord');
   const isDiscordAuthed = user.app_metadata?.provider === 'discord' || !!discordIdentity;
 
-  if (!isDiscordAuthed) {
+  if (body.discordOnly && !isDiscordAuthed) {
     return NextResponse.json(
-      { error: 'Commenting is exclusively a Discord feature. Connect your Discord account to comment.' },
+      { error: 'Commenting on this thread requires a connected Discord account.' },
       { status: 403 },
     );
   }

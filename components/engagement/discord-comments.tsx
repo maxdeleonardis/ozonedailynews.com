@@ -141,6 +141,7 @@ interface Props {
   slug: string;
   articleTitle?: string;
   compact?: boolean;
+  discordOnly?: boolean;
 }
 
 // ── Icons ─────────────────────────────────────────────────────────────────────
@@ -310,10 +311,12 @@ function SignInGate({
   onDiscord,
   discordLoading,
   signedInName,
+  discordOnly = false,
 }: {
   onDiscord: () => void;
   discordLoading: boolean;
   signedInName?: string;
+  discordOnly?: boolean;
 }) {
   return (
     <div className="rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 p-5 text-center mb-6">
@@ -325,29 +328,42 @@ function SignInGate({
       </h3>
       <p className="text-xs text-gray-500 dark:text-gray-400 mb-4 leading-relaxed">
         {signedInName
-          ? `Signed in as ${signedInName}. Comments are a Discord-only feature and sync directly to this article's Discord thread.`
-          : 'Comments require a Discord connection and post live to this article’s matching Discord channel thread.'}
+          ? `Signed in as ${signedInName}. This thread requires a connected Discord account to comment.`
+          : discordOnly
+            ? 'Comments on this thread require a Discord connection and sync live to Discord.'
+            : 'Sign in with Discord, Google, or Email to comment on this article.'}
       </p>
 
-      <button
-        onClick={onDiscord}
-        disabled={discordLoading}
-        className="inline-flex items-center gap-2 bg-[#5865F2] hover:bg-[#4752C4] text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg transition-colors disabled:opacity-60 w-full justify-center"
-      >
-        <DiscordIcon className="w-4 h-4" />
-        {discordLoading
-          ? 'Connecting…'
-          : signedInName
-            ? 'Connect Discord Account'
-            : 'Sign in with Discord'}
-      </button>
+      <div className="space-y-2">
+        <button
+          onClick={onDiscord}
+          disabled={discordLoading}
+          className="inline-flex items-center gap-2 bg-[#5865F2] hover:bg-[#4752C4] text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg transition-colors disabled:opacity-60 w-full justify-center"
+        >
+          <DiscordIcon className="w-4 h-4" />
+          {discordLoading
+            ? 'Connecting…'
+            : signedInName
+              ? 'Connect Discord Account'
+              : 'Sign in with Discord'}
+        </button>
+
+        {!signedInName && !discordOnly && (
+          <a
+            href={`/login?redirect=${encodeURIComponent(typeof window !== 'undefined' ? window.location.pathname + '#discord-comments' : '/')}`}
+            className="inline-flex items-center justify-center w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-100 text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
+          >
+            Sign in with Google or Email
+          </a>
+        )}
+      </div>
     </div>
   );
 }
 
 // ── Main Component ────────────────────────────────────────────────────────────
 
-export default function DiscordComments({ slug, articleTitle, compact = false }: Props) {
+export default function DiscordComments({ slug, articleTitle, compact = false, discordOnly = false }: Props) {
   const [comments, setComments] = useState<Comment[]>([]);
   const [loadingComments, setLoadingComments] = useState(true);
 
@@ -813,29 +829,42 @@ export default function DiscordComments({ slug, articleTitle, compact = false }:
             {compact ? (
               <>Synced to <strong className="font-semibold text-gray-800 dark:text-gray-100">Discord</strong></>
             ) : (
-              <>Comments post live to the <strong className="font-semibold text-gray-800 dark:text-gray-100">ObjectWire Discord</strong> server.</>
+              <>Comments post live to the <strong className="font-semibold text-gray-800 dark:text-gray-100">OzoneNews Discord</strong> server.</>
             )}
           </span>
         </div>
-        <a
-          href="https://discord.gg/wBsgkU4uAf"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="shrink-0 text-xs font-semibold text-[#5865F2] hover:text-[#4752C4] hover:underline whitespace-nowrap"
-        >
-          Join →
-        </a>
+        <div className="flex items-center gap-3 shrink-0">
+          {user && !user.hasDiscord && (
+            <button
+              type="button"
+              onClick={handleDiscordLogin}
+              disabled={discordLoading}
+              className="text-xs font-semibold text-[#5865F2] hover:text-[#4752C4] hover:underline whitespace-nowrap"
+            >
+              {discordLoading ? 'Connecting…' : 'Connect Discord'}
+            </button>
+          )}
+          <a
+            href="https://discord.gg/wBsgkU4uAf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs font-semibold text-[#5865F2] hover:text-[#4752C4] hover:underline whitespace-nowrap"
+          >
+            Join →
+          </a>
+        </div>
       </div>
 
       {/* Sign-in gate or comment form */}
       {authLoading ? (
         <div className="h-24 rounded-xl bg-gray-100 dark:bg-gray-800 animate-pulse mb-6" />
-      ) : !user?.hasDiscord ? (
-        /* ── Locked: must have Discord connected to comment ── */
+      ) : (!user || (discordOnly && !user.hasDiscord)) ? (
+        /* ── Gate: sign in (or connect Discord if discordOnly) ── */
         <SignInGate
           onDiscord={handleDiscordLogin}
           discordLoading={discordLoading}
           signedInName={user ? user.name : undefined}
+          discordOnly={discordOnly}
         />
       ) : (
         /* ── Comment form (logged in OR anon mode) ── */

@@ -20,6 +20,7 @@
 
 import Link from 'next/link';
 import ReactionBar from '@/components/engagement/ReactionBar';
+import ObjectiveMeter from '@/components/engagement/ObjectiveMeter';
 import DiscordComments from '@/components/engagement/discord-comments';
 import FooterAuthorBroadcast from '@/components/authors/FooterAuthorBroadcast';
 import { BeehiivSignup } from '@/components/newsletter/BeehiivSignup';
@@ -163,7 +164,7 @@ export default function ArticleFooter({
       {/* 1. Tags */}
       {tags && tags.length > 0 && <TagsSection tags={tags} />}
 
-      {/* 2. ReactionBar */}
+      {/* 2. ReactionBar & ObjectiveMeter */}
       <ReactionBar
         slug={slug}
         title={title}
@@ -171,6 +172,7 @@ export default function ArticleFooter({
         image={image}
         category={category}
       />
+      <ObjectiveMeter slug={slug} />
 
       {/* 3. Inline Newsletter Signup */}
       <BeehiivSignup variant="inline" category={category} slug={slug} />

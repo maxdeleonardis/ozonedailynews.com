@@ -83,6 +83,8 @@ The CMS (`/admin`) is fully brand-aware. The header, canonical URL auto-fill, Sa
 
 ### Writing a New Article
 
+> **Mandatory Reference:** Read [writerseo.md](file:///Users/thelegendofzjui/Documents/GitHub/0zonetwork/ozonedailynews/writerseo.md) (and [satori_how_to.md](file:///Users/thelegendofzjui/Documents/GitHub/0zonetwork/ozonedailynews/satori_how_to.md) for Satori thumbnail minting) before drafting or formatting any article.
+
 1. Drop JSON into the correct `content/static/` store (or run `npm run writer -- --input <file.json>`):
    - `jack_articles/` — long-form (JackArticleDB renderer)
    - `articles/` — standard news (NewsArticleDB renderer)
@@ -159,6 +161,16 @@ scripts/
   validate-eeat.ts       # E-E-A-T audit
   alfasa-suggest.ts      # SEO session briefing
 ```
+
+---
+
+## Editorial Lens — Earth, Space & Ozone Health
+
+- **Data Centers, Chip Fabs & TeraFab on OzoneNews:** Always frame industrial tech, AI data centers, and semiconductor manufacturing through an **Earth Science, Watershed, Energy/Climate Emissions, and Environmental/Human Health (`Ozone Health`)** lens (pure business/capex/cyber coverage belongs on sister site `obsidianpaper.com`).
+- **Dual-Title Strategy (High-CTR H1 + Accurate `metadata.title`):**
+  - **On-page `title` (H1, <= 70 chars):** Use a punchy, high-curiosity, tension-driven hook (e.g., *"TeraFab's Water, Power & PFAS Footprint: How Texas's $16.8B Fab Strains the Grid"*), while ensuring the **article body delivers the full, balanced, primary-source truth**.
+  - **SEO `metadata.title` (<= 60 chars):** Keep it strictly **accurate, descriptive, and keyword-aligned** without clickbait exaggeration (e.g., *"TeraFab Texas Chip Fab: Water, Power & PFAS Impact"*).
+- **Core Desks:** Space & Texas Aerospace, Earth & Climate, Animal Kingdom, and **Ozone Health** (public health, indoor air, wastewater surveillance, environmental toxicology).
 
 ---
 

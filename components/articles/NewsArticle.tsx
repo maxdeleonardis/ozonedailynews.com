@@ -5,6 +5,7 @@ import RelatedArticles from '@/components/discovery/RelatedArticles';
 import ArticleFooter from '@/components/articles/ArticleFooter';
 import { HubBacklink } from '@/components/HubBacklink';
 import ArticleTOC from '@/components/articles/ArticleTOC';
+import SidebarMedia, { type SidebarMediaItem } from '@/components/articles/SidebarMedia';
 import BookFlipReader from '@/components/articles/BookFlipReader';
 import OriginFlipReader, { type StageMediaItem, type UpNextItem } from '@/components/articles/OriginFlipReader';
 import {
@@ -96,6 +97,8 @@ export interface NewsArticleProps {
   keyTakeaways?: string[];
   /** External sources cited at the bottom of the article */
   sources?: ArticleSourceItem[];
+  /** Optional media items (YouTube, X/Twitter, TikTok, primary links) */
+  sidebarMedia?: SidebarMediaItem[];
 }
 
 // =============================================================================
@@ -692,6 +695,7 @@ export function NewsArticle({
   directAnswer,
   keyTakeaways,
   sources,
+  sidebarMedia,
 }: NewsArticleProps) {
   const stageHeroSrc = heroImage?.src || thumbnail?.src;
   const stageHeroAlt = heroImage?.alt || thumbnail?.alt || title;
@@ -913,6 +917,9 @@ export function NewsArticle({
                 </Link>
               </div>
             )}
+
+            {/* Watch & Follow Media */}
+            <SidebarMedia items={sidebarMedia} />
 
             {/* Interactive FAQ Accordion + FAQPage Schema */}
             {faqItems && faqItems.length > 0 && (

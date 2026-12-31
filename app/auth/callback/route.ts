@@ -20,11 +20,17 @@ function resolveOriginSite(request: NextRequest): string {
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get('code');
-  const next = searchParams.get('next') ?? '/account';
+  const rawCookieNext = request.cookies.get('ow_auth_next')?.value;
+  let cookieNext: string | null = null;
+  if (rawCookieNext) {
+    try { cookieNext = decodeURIComponent(rawCookieNext); } catch { cookieNext = rawCookieNext; }
+  }
+  const next = searchParams.get('next') ?? cookieNext ?? '/account';
 
   if (code) {
     const redirectPath = next.startsWith('/') ? `${origin}${next}` : origin;
     const response = NextResponse.redirect(redirectPath);
+    response.cookies.delete('ow_auth_next');
 
     const supabase = createServerClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,

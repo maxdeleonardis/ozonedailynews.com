@@ -363,7 +363,7 @@ function SignInGate({
 
 // ── Main Component ────────────────────────────────────────────────────────────
 
-export default function DiscordComments({ slug, articleTitle, compact = false, discordOnly = false }: Props) {
+export default function DiscordComments({ slug, articleTitle, compact = false, discordOnly = true }: Props) {
   const [comments, setComments] = useState<Comment[]>([]);
   const [loadingComments, setLoadingComments] = useState(true);
 
@@ -599,7 +599,8 @@ export default function DiscordComments({ slug, articleTitle, compact = false, d
     }
     const nextPath = location.pathname + '#discord-comments';
     try { sessionStorage.setItem('ow_auth_next', nextPath); } catch { /* ignore */ }
-    const redirectTo = `${location.origin}/auth/callback?next=${encodeURIComponent(nextPath)}`;
+    document.cookie = `ow_auth_next=${encodeURIComponent(nextPath)}; path=/; max-age=600; SameSite=Lax`;
+    const redirectTo = `${location.origin}/auth/callback`;
 
     // If already signed in via Google/email, link Discord to their existing account
     if (user && !user.hasDiscord) {

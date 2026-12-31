@@ -55,7 +55,8 @@ function LoginContent() {
     }
 
     const safeNext = redirectTo.startsWith('/') ? redirectTo : '/';
-    const callbackUrl = `${window.location.origin}/auth/callback?next=${encodeURIComponent(safeNext)}`;
+    document.cookie = `ow_auth_next=${encodeURIComponent(safeNext)}; path=/; max-age=600; SameSite=Lax`;
+    const callbackUrl = `${window.location.origin}/auth/callback`;
 
     const { error: oauthError } = await supabase.auth.signInWithOAuth({
       provider,

@@ -205,7 +205,7 @@ export async function POST(req: NextRequest) {
   const discordIdentity = user.identities?.find((id: { provider?: string }) => id.provider === 'discord');
   const isDiscordAuthed = user.app_metadata?.provider === 'discord' || !!discordIdentity;
 
-  if (body.discordOnly && !isDiscordAuthed) {
+  if (body.discordOnly !== false && !isDiscordAuthed) {
     return NextResponse.json(
       { error: 'Commenting on this thread requires a connected Discord account.' },
       { status: 403 },
